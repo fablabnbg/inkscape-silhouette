@@ -1,11 +1,13 @@
 #! /bin/bash
 # Make a debian/ubuntu distribution
+#
+# Installs into a staging directory with `make install DESTDIR=...` and packs
+# it with dpkg-deb. (checkinstall, which was used before, cannot run
+# `make install` on Ubuntu 24.04.)
 
 name=$1
 vers=$2
 url=http://github.com/fablabnbg/$name
-# versioned dependencies need \ escapes to survive checkinstall mangling.
-# requires="python3-usb\ \(\>=1.0.0\), bash"
 
 ## not even ubuntu 16.04 has python-usb 1.0,  we requre any python-usb
 ## and check at runtime again.
@@ -15,15 +17,37 @@ url=http://github.com/fablabnbg/$name
 requires="python3-usb, python3-wxgtk4.0, python3-numpy, python3-lxml, python3-xmltodict, python3-cssselect, python3-tinycss2, python3-matplotlib, bash"
 
 tmp=../out
+root=$(pwd)/pkgroot
 
 [ -d $tmp ] && rm -rf $tmp/*.deb
 mkdir -p $tmp
-cp *-pak files/
-cd files
-fakeroot checkinstall --fstrans --reset-uid --type debian \
-  --install=no -y --pkgname $name --pkgversion $vers --arch all \
-  --pkglicense GPL-2 --pkggroup other --pakdir ../$tmp --pkgsource $url \
-  --pkgaltsource "https://fablab-nuernberg.de" \
-  --maintainer "'Juergen Weigert (juewei@fabmail.org)'" \
-  --requires "$requires" make install \
-  -e PREFIX=/usr || { echo "fakeroot checkinstall error "; exit 1; }
+rm -rf "$root"
+
+(cd files && make install PREFIX=/usr DESTDIR="$root") || { echo "make install error"; exit 1; }
+
+mkdir -p "$root/usr/share/doc/$name"
+cp files/README files/LICENSE* "$root/usr/share/doc/$name/"
+
+# description-pak: the first line is the summary, the rest is the long
+# description, which the control file wants indented by one space.
+summary=$(head -n 1 description-pak)
+long=$(tail -n +2 description-pak | grep -v '^$' | sed -e 's/^/ /')
+size=$(du -sk "$root" | cut -f1)
+
+mkdir -p "$root/DEBIAN"
+cat > "$root/DEBIAN/control" <<EOF
+Package: $name
+Version: $vers-1
+Section: other
+Priority: optional
+Architecture: all
+Maintainer: Juergen Weigert <juewei@fabmail.org>
+Depends: $requires
+Installed-Size: $size
+Homepage: $url
+Description: $summary
+$long
+EOF
+
+dpkg-deb --root-owner-group --build "$root" "$tmp/${name}_${vers}-1_all.deb" || { echo "dpkg-deb error"; exit 1; }
+rm -rf "$root"
