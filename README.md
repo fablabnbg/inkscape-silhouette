@@ -36,7 +36,7 @@ This extension should work with the following devices:
 
 ## Installation
 
-### Ubuntu 23.04 and newer
+### Ubuntu 23.04 and newer / Debian
 
 <details>
 <summary>Click for Ubuntu 23.04 and newer steps</summary>
