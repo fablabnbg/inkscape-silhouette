@@ -167,6 +167,7 @@ PRODUCT_LINE_CAMEO4 = [
 
 PRODUCT_LINE_CAMEO3_ON = PRODUCT_LINE_CAMEO4 + [PRODUCT_ID_SILHOUETTE_CAMEO3]
 PRODUCTS_WITH_TWO_TOOLS = [p for p in PRODUCT_LINE_CAMEO3_ON if p != PRODUCT_ID_SILHOUETTE_PORTRAIT3 and p != PRODUCT_ID_SILHOUETTE_PORTRAIT4]
+PRODUCTS_WITH_AUTOBLADE_DEPTH = PRODUCT_LINE_CAMEO3_ON + [PRODUCT_ID_SILHOUETTE_PORTRAIT2]
 
 # End Of Text - marks the end of a command
 CMD_ETX = b'\x03'
@@ -273,6 +274,7 @@ DEVICE = [
 # Bluetooth connection resolves to the same hardware definition (and therefore
 # the same command behaviour) as the equivalent USB device.
 #
+# The names are regular expressions, searched in the upper-cased model string.
 # Order matters: more specific names must come first so that e.g.
 # "CAMEO 5 ALPHA PLUS" is matched before "CAMEO 5 ALPHA" before "CAMEO 5".
 BLUETOOTH_NAME_TO_PRODUCT_ID = [
@@ -283,11 +285,11 @@ BLUETOOTH_NAME_TO_PRODUCT_ID = [
   ("CAMEO PRO MARK2",    PRODUCT_ID_SILHOUETTE_CAMEO_PRO_MK_II),
   ("CAMEO 4 PLUS",       PRODUCT_ID_SILHOUETTE_CAMEO4PLUS),
   ("CAMEO 4 PRO",        PRODUCT_ID_SILHOUETTE_CAMEO4PRO),
-  ("CAMEO 4",            PRODUCT_ID_SILHOUETTE_CAMEO4),
-  ("CAMEO3",             PRODUCT_ID_SILHOUETTE_CAMEO3),
-  ("PORTRAIT4",          PRODUCT_ID_SILHOUETTE_PORTRAIT4),
-  ("PORTRAIT3",          PRODUCT_ID_SILHOUETTE_PORTRAIT3),
-  ("PORTRAIT2",          PRODUCT_ID_SILHOUETTE_PORTRAIT2),
+  (r"CAMEO ?4",          PRODUCT_ID_SILHOUETTE_CAMEO4),
+  (r"CAMEO ?3",          PRODUCT_ID_SILHOUETTE_CAMEO3),     # FG reply "CAMEO 3 V1.60"
+  (r"PORTRAIT ?4",       PRODUCT_ID_SILHOUETTE_PORTRAIT4),  # FG reply "Portrait 4 V1.05", BLE name "Portrait4"
+  (r"PORTRAIT ?3",       PRODUCT_ID_SILHOUETTE_PORTRAIT3),
+  (r"PORTRAIT ?2",       PRODUCT_ID_SILHOUETTE_PORTRAIT2),  # FG reply "Portrait 2 V1.20", BLE name "Portrait2-..."
 ]
 
 
@@ -310,7 +312,7 @@ def _match_bluetooth_hardware(model_string):
     return None
   needle = model_string.strip().upper()
   for name, product_id in BLUETOOTH_NAME_TO_PRODUCT_ID:
-    if needle.startswith(name) or name in needle:
+    if re.search(name, needle):
       return _hardware_by_product_id(product_id)
   return None
 
@@ -718,6 +720,10 @@ Alternatively, you can add yourself to group 'lp' and logout/login.""" % (self.h
     CMD_ESC+CMD_ENQ: RESP_READY+CMD_ETX,
     QUERY_FIRMWARE_VERSION+CMD_ETX: b'None '+CMD_ETX
   }
+  # Registration mark searches carry the job's dimensions, so they are
+  # matched by prefix and answered as found:
+  mock_regmark_prefixes = (b'TB123,', b'TB124,', b'TB23,')
+  mock_regmark_response = b'    0'+CMD_ETX
 
   def product_id(self):
     return self.hardware['product_id'] if 'product_id' in self.hardware else None
@@ -737,6 +743,8 @@ Alternatively, you can add yourself to group 'lp' and logout/login.""" % (self.h
     if self.transport is None:
       if data in SilhouetteCameo.mock_responses:
         self.mock_response = SilhouetteCameo.mock_responses[data]
+      elif data.startswith(SilhouetteCameo.mock_regmark_prefixes):
+        self.mock_response = SilhouetteCameo.mock_regmark_response
       return None
 
     # If it is a dry run and not a query, we also do nothing:
@@ -1258,7 +1266,7 @@ Alternatively, you can add yourself to group 'lp' and logout/login.""" % (self.h
         else:
           self.send_command("FC%d" % _mm_2_SU(bladediameter))
 
-    if self.product_id() in PRODUCT_LINE_CAMEO3_ON:
+    if self.product_id() in PRODUCTS_WITH_AUTOBLADE_DEPTH:
       if autoblade and depth is not None:
         if current_tool not in (None, SILHOUETTE_CAMEO4_TOOL_AUTOBLADE, SILHOUETTE_CAMEO4_TOOL_EMPTY):
           print("Expected the tool to be an AutoBlade, found %s. Not setting depth." % (current_tool,), file=self.log)
@@ -1267,6 +1275,10 @@ Alternatively, you can add yourself to group 'lp' and logout/login.""" % (self.h
         else:
           if depth < 0: depth = 0
           if depth > 10: depth = 10
+          if self.product_id() == PRODUCT_ID_SILHOUETTE_PORTRAIT2:
+            # On a Portrait 2, TF alone left the blade at the wrong depth;
+            # J1 sent just before it set the requested depth.
+            self.send_command(tool.select())
           self.send_command(tool.depth(depth))
           print("depth: %d" % depth, file=self.log)
 
