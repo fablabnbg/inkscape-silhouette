@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-20.04
 
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
     - name: 🐧 Install Inkscape
       run: |
         sudo add-apt-repository ppa:inkscape.dev/stable -y  # inkscape 1.2 from https://launchpad.net/~inkscape.dev/+archive/ubuntu/stable
@@ -48,7 +48,7 @@ jobs:
 #        name: inkscape-silhouette_${{ steps.branch_name.outputs.SOURCE_SOURCE_VERSION }}-1_all.deb
 #        path: distribute/out/inkscape-silhouette_${{ steps.branch_name.outputs.SOURCE_SOURCE_VERSION }}-1_all.deb
     - name: Release
-      uses: softprops/action-gh-release@v3
+      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60  # v3
       if: startsWith(github.ref, 'refs/tags/')
       with:
         draft: true

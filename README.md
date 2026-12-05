@@ -20,25 +20,58 @@ This extension should work with the following devices:
 * Silhouette Cameo 3
 * Silhouette Cameo 4
 * Silhouette Cameo 4 Plus
-* Silhouette Cameo 4 Pro
+* Silhouette Cameo 4 Pro (working confirmed)
 * Silhouette Cameo 5
 * Silhouette Cameo 5 Plus
-* Silhouette Cameo Pro Mark 2
+* Silhouette Cameo 5 Alpha
+* Silhouette Cameo 5 Alpha Plus (working confirmed)
+* Silhouette Cameo Pro MK-II (working confirmed)
 * Silhouette Curio (partial success confirmed in #36)
 * Craft Robo CC200-20
 * Craft Robo CC300-20
 * Silhouette SD 1
 * Silhouette SD 2
 
-**Note for Cameo Pro Mark 2:** Basic cutting and movement are supported, but Registration Mark sensing (Print & Cut) is currently disabled and under development.
 ---
 
 ## Installation
 
-### Ubuntu and Debian
+### Ubuntu 23.04 and newer / Debian
 
 <details>
-<summary>Click to get steps</summary>
+<summary>Click for Ubuntu 23.04 and newer steps</summary>
+
+WARNING: SNAP packages may cause issues. We use deb file shown later in this section.
+Install Inkscape and other requirements
+
+```bash
+# Add inkscape dev team's PPA key to APT.
+# This project require minimum of inkscape V1.0+
+# But we want to always keep to latest inkscape version
+sudo add-apt-repository ppa:inkscape.dev/stable
+
+# Install Inkscape
+sudo apt-get update
+sudo apt install inkscape
+
+# Install Inkscape with newer version directly from inkscape dev team
+# even if newer than what Ubuntu's package management team is willing
+# to certify at the moment
+sudo apt-get --with-new-pkgs upgrade inkscape
+```
+
+Install inkscape-silhouette
+
+So now we shall install inkscape-silhouette, so scroll down the latest releases and head to the Assets section of releases and click on the *.deb file. You can then use sudo apt-get install ./*.deb where *.deb is the name of your newly downloaded file. This .deb will `apt install` the required python packages from Ubuntu's apt repository.
+
+    https://github.com/fablabnbg/inkscape-silhouette/releases
+
+</details>
+
+### Ubuntu 22.10 and older
+
+<details>
+<summary>Click for Ubuntu 22.10 and older steps</summary>
 
 WARNING: SNAP packages may cause issues. We use deb file shown later in this section.
 
@@ -156,6 +189,7 @@ Finally, load the file with:
   * `./install_osx.sh`
   * Add the suggested python interpreter for user extensions in `~/Library/Application Support/org.inkscape.Inkscape/config/inkscape/preferences.xml` on `<group id="extensions" python-interpreter="/..." />`. For details on selecting a specific interpreter version see [Inkscape Wiki - Extension Interpreters](https://inkscape.gitlab.io/extensions/documentation/authors/interpreters.html):
     * e.g. `python-interpreter="/Users/username/.local/share/venvs/inkscape/bin/python3"`
+  * The installer includes `bleak`, which provides Bluetooth Low Energy support. On the first BLE scan, macOS may ask for Bluetooth permission for Inkscape; allow it to discover and connect to the cutter.
 
 </details>
 
@@ -234,6 +268,15 @@ Refer to the [userguide instructions](./USERGUIDE.md) for further details.
 
 Run `sendto_silhouette.py --help` for information on CLI usage.
 
+### Bluetooth
+
+Bluetooth-capable cutters (Cameo 3 and newer, Portrait 2 and newer, Curio 2, and similar) can be driven wirelessly instead of over USB. The **Bluetooth** tab offers two transports:
+
+- **Bluetooth Classic (RFCOMM)** on Linux and Windows. Pair the cutter with the operating system and select it by MAC address.
+- **Bluetooth Low Energy (BLE)** through `bleak`. BLE does not require Bluetooth Classic pairing and selects the cutter by its advertised name or an optional platform-local identifier. The macOS installer includes this dependency.
+
+The complete BLE flow has been verified with Inkscape 1.4.4 on macOS and a Silhouette Cameo 5 Alpha using the pen attachment. Other platforms supported by `bleak` may also work, but the current physical hardware verification is on macOS. See [Connecting over Bluetooth](./USERGUIDE.md#connecting-over-bluetooth) for step-by-step instructions.
+
 ---
 
 ## Templates
@@ -276,6 +319,10 @@ This fails on win32/64 with 'module has no attribute 'version info' which then c
   the bounding box instead of plotting all strokes.
   This can be used (with low pressure=1 or removed knive) to just
   check, where the plot would be.
+* Test cut. The "Test cut" option on the Options tab (`--testcut=True`) cuts
+  a 10 mm square with a triangle inside instead of the document, to check
+  pressure, speed and blade depth. It is cut 1.5 mm in from the position set
+  by the X and Y offsets, along the same path as Silhouette Studio's test cut.
 * The standalone script `arrow_test.py` can be used to test drive
   the `SilhoutteCameo` class.
 * Robust communication with the device. Small writes and timeouts are
@@ -286,6 +333,9 @@ This fails on win32/64 with 'module has no attribute 'version info' which then c
 * reverse toggle options, to cut the opposite direction. This might also be
   helpful with mat-free cutting via multipass.
 * honors hidden layers.
+* Bluetooth support. Cutters can use Bluetooth Classic after operating-system
+  pairing, or Bluetooth Low Energy without Classic pairing. See
+  [Connecting over Bluetooth](./USERGUIDE.md#connecting-over-bluetooth).
 
 ## Misfeatures of InkCut that we do not 'feature'
 
@@ -295,8 +345,6 @@ This fails on win32/64 with 'module has no attribute 'version info' which then c
 * always plots all layers, even if hidden.
 
 ## TODO
-
-* Implement the triangle in a square test cut.
 
 * Test MatFree cutting strategy with the WC-Wunderbach-Wimpern font, which is especially
   well suited as a test-case.

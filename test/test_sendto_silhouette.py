@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 # coding=utf-8
 
-from sendto_silhouette import SendtoSilhouette, __version__
+import math
+import os
+import subprocess
+from unittest import mock
+
+from sendto_silhouette import SendtoSilhouette, __version__, testcut_paths
+from render_silhouette_regmarks import InsertRegmark
 from inkex import Transform
 from inkex.tester import TestCase
 from inkex.tester.mock import Capture
@@ -24,6 +30,98 @@ class SendtoSilhouetteTest(TestCase):
 
 
 class ParameterTest(SendtoSilhouetteTest):
+    @mock.patch("sendto_silhouette.subprocess.Popen")
+    @mock.patch("sendto_silhouette.sys_platform", "darwin")
+    def test_macos_sleep_inhibitor_tracks_and_stops_child(self, popen):
+        self.e.parse_arguments([])
+        self.e.report = mock.Mock()
+        process = popen.return_value
+        process.poll.return_value = None
+
+        self.assertTrue(self.e.start_macos_sleep_inhibitor())
+
+        popen.assert_called_once_with(
+            ["/usr/bin/caffeinate", "-i", "-w", str(os.getpid())],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        self.assertIs(self.e.caffeinate_process, process)
+
+        self.e.stop_macos_sleep_inhibitor()
+
+        self.assertIsNone(self.e.caffeinate_process)
+        process.terminate.assert_called_once_with()
+        process.wait.assert_called_once_with(timeout=2)
+        process.kill.assert_not_called()
+
+    @mock.patch("sendto_silhouette.subprocess.Popen")
+    @mock.patch("sendto_silhouette.sys_platform", "darwin")
+    def test_macos_sleep_inhibitor_skips_dry_run(self, popen):
+        self.e.parse_arguments(["--dry_run=true"])
+
+        self.assertFalse(self.e.start_macos_sleep_inhibitor())
+
+        popen.assert_not_called()
+
+    @mock.patch("sendto_silhouette.subprocess.Popen",
+                side_effect=OSError("unavailable"))
+    @mock.patch("sendto_silhouette.sys_platform", "darwin")
+    def test_macos_sleep_inhibitor_failure_does_not_abort(self, popen):
+        self.e.parse_arguments([])
+        self.e.report = mock.Mock()
+
+        self.assertFalse(self.e.start_macos_sleep_inhibitor())
+
+        popen.assert_called_once()
+        self.assertIsNone(self.e.caffeinate_process)
+        self.assertIn("unavailable", self.e.report.call_args.args[0])
+
+    def test_macos_sleep_inhibitor_kills_child_after_timeout(self):
+        process = mock.Mock()
+        process.poll.return_value = None
+        process.wait.side_effect = [
+            subprocess.TimeoutExpired(cmd="caffeinate", timeout=2),
+            None,
+        ]
+        self.e.caffeinate_process = process
+
+        self.e.stop_macos_sleep_inhibitor()
+
+        process.terminate.assert_called_once_with()
+        process.kill.assert_called_once_with()
+        self.assertEqual(process.wait.call_count, 2)
+        self.assertIsNone(self.e.caffeinate_process)
+
+    def test_macos_sleep_inhibitor_cleanup_failure_is_suppressed(self):
+        process = mock.Mock()
+        process.poll.return_value = None
+        process.terminate.side_effect = OSError("already gone")
+        self.e.caffeinate_process = process
+        self.e.report = mock.Mock()
+
+        self.e.stop_macos_sleep_inhibitor()
+
+        self.assertIsNone(self.e.caffeinate_process)
+        self.assertIn("already gone", self.e.report.call_args.args[0])
+
+    def test_effect_stops_sleep_inhibitor_when_cutting_fails(self):
+        process = mock.Mock()
+        process.poll.return_value = None
+        self.e.caffeinate_process = process
+
+        with mock.patch.object(self.e, "_effect",
+                               side_effect=RuntimeError("cut failed")):
+            with self.assertRaisesRegex(RuntimeError, "cut failed"):
+                self.e.effect()
+
+        process.terminate.assert_called_once_with()
+        self.assertIsNone(self.e.caffeinate_process)
+
+    def test_ble_name_defaults_to_cameo(self):
+        self.e.parse_arguments([])
+        self.assertEqual(self.e.options.bluetooth_name, "CAMEO")
+
     def test_run_help(self):
         """Ensure we can run `--help`"""
         with Capture("stdout") as stdout:
@@ -39,6 +137,77 @@ class ParameterTest(SendtoSilhouetteTest):
                 self.e.run(["--version"])
             self.assertIn(__version__, stdout.getvalue())
             self.assertEqual(e.exception.code, 0)
+
+    def test_ble_connection_parameters(self):
+        self.e.parse_arguments([
+            "--connection_type=ble",
+            "--bluetooth_name=CAMEO 5 ALPHA-TEST",
+            "--bluetooth_identifier=LOCAL-ID",
+        ])
+        self.assertEqual(self.e.options.connection_type, "ble")
+        self.assertEqual(self.e.options.bluetooth_name, "CAMEO 5 ALPHA-TEST")
+        self.assertEqual(self.e.options.bluetooth_identifier, "LOCAL-ID")
+
+    @mock.patch("silhouette.BLETransport.BLETransport.is_available",
+                return_value=True)
+    @mock.patch("silhouette.BLETransport.BLETransport.discover",
+                return_value=[("MOUSE-ID", "Nearby Mouse"),
+                              ("CUTTER-ID", "CAMEO 5 ALPHA-TEST")])
+    def test_ble_scan_is_unfiltered(self, discover, is_available):
+        del is_available
+        self.e.parse_arguments(["--connection_type=ble"])
+        self.e.report = mock.Mock()
+
+        self.e.report_bluetooth_scan()
+
+        discover.assert_called_once_with(name_filter=None)
+        message, level = self.e.report.call_args.args
+        self.assertEqual(level, "error")
+        self.assertIn("Nearby Mouse", message)
+        self.assertIn("CAMEO 5 ALPHA-TEST", message)
+
+    def test_loaded_media_can_continue(self):
+        dev = mock.Mock()
+        dev.status.return_value = "ready"
+        self.e.report = mock.Mock()
+
+        self.assertEqual(self.e.require_media_loaded(dev), "ready")
+
+        dev.transport.close.assert_not_called()
+        self.e.report.assert_called_once_with("status=ready", "log")
+
+        dev.status.return_value = "moving"
+        self.assertEqual(self.e.require_media_loaded(dev), "moving")
+        dev.transport.close.assert_not_called()
+
+    def test_unloaded_device_fails_early_and_closes_transport(self):
+        dev = mock.Mock()
+        dev.status.return_value = "unloaded"
+        self.e.report = mock.Mock()
+
+        with self.assertRaisesRegex(ValueError, "No media is loaded"):
+            self.e.require_media_loaded(dev)
+
+        dev.transport.close.assert_called_once_with()
+
+    def test_unknown_media_status_fails_early_and_closes_transport(self):
+        dev = mock.Mock()
+        dev.status.return_value = b"unknown"
+        self.e.report = mock.Mock()
+
+        with self.assertRaisesRegex(ValueError, "Cannot determine"):
+            self.e.require_media_loaded(dev)
+
+        dev.transport.close.assert_called_once_with()
+
+    def test_status_query_failure_closes_transport(self):
+        dev = mock.Mock()
+        dev.status.side_effect = OSError("connection lost")
+
+        with self.assertRaisesRegex(ValueError, "Could not query cutter status"):
+            self.e.require_media_loaded(dev)
+
+        dev.transport.close.assert_called_once_with()
 
 
 class PlusTest(SendtoSilhouetteTest):
@@ -240,6 +409,69 @@ class TransformTest(SendtoSilhouetteTest):
         )
 
 
+class MultiPageTest(SendtoSilhouetteTest):
+    source_file = "multipage_regmarks.svg"
+
+    def load_page_paths(self, *element_ids):
+        self.e.parse_arguments([self.data_file(self.source_file)])
+        self.e.load_raw()
+        self.e.clean_up()
+        self.e.initDocScale()
+        for element_id in element_ids:
+            self.e.recursivelyTraverseSvg([
+                self.e.svg.getElementById(element_id)
+            ])
+        self.e.sync_page_settings()
+
+    def test_second_page_path_is_converted_to_page_local_coordinates(self):
+        self.load_page_paths("page2-cut")
+
+        self.assertDeepAlmostEqual(
+            self.e.paths,
+            [[(20, 40), (40, 40), (40, 60), (20, 60), (20, 40)]],
+        )
+        self.assertEqual(self.e.active_page_indices, [1])
+        self.assertAlmostEqual(self.e.media_width_mm, 210)
+        self.assertAlmostEqual(self.e.media_height_mm, 297)
+
+    def test_paths_on_multiple_pages_are_normalized_independently(self):
+        self.load_page_paths("page1-cut", "page2-cut")
+
+        expected = [(20, 40), (40, 40), (40, 60), (20, 60), (20, 40)]
+        self.assertDeepAlmostEqual(self.e.paths, [expected, expected])
+        self.assertEqual(self.e.active_page_indices, [0, 1])
+
+    def test_registration_marks_are_detected_on_selected_page(self):
+        self.load_page_paths("page2-cut")
+        self.e.sync_regmark_settings()
+
+        self.assertEqual(self.e.reg_origin_X, 10)
+        self.assertEqual(self.e.reg_origin_Y, 10)
+        self.assertEqual(self.e.reg_width, 190)
+        self.assertEqual(self.e.reg_length, 277)
+
+
+class GeneratedMultiPageRegmarksTest(SendtoSilhouetteTest):
+    source_file = "multipage_pages.svg"
+
+    def test_page_groups_are_detected_inside_the_regmark_layer(self):
+        renderer = InsertRegmark()
+        renderer.parse_arguments([self.data_file(self.source_file)])
+        renderer.load_raw()
+        renderer.effect()
+        renderer.clean_up()
+
+        self.e.parse_arguments([self.data_file(self.source_file)])
+        self.e.svg = renderer.svg
+        self.e.document = renderer.document
+        self.assertEqual(
+            self.e.page_regmark_settings(0), (10, 10, 190, 277)
+        )
+        self.assertEqual(
+            self.e.page_regmark_settings(1), (10, 10, 190, 277)
+        )
+
+
 #@mark.xfail(__inkex_version__[0:3] < "1.2", reason="earlier versions generate other curves")
 class CurvesTest(SendtoSilhouetteTest):
     source_file = "curved_dashes.test.svg"
@@ -357,3 +589,46 @@ class SyncDetectRegmarksCorrupted(SendtoSilhouetteTest):
         self.assertEqual(self.e.reg_width,   190.0)
         self.assertEqual(self.e.reg_length,  277.0)
 
+
+class TestCutPaths(SendtoSilhouetteTest):
+    def test_shape(self):
+        triangle, square = testcut_paths()
+
+        # The square: 10 mm, inset 1.5 mm from the origin. The path starts
+        # 1 mm before the first corner and visits all four corners.
+        self.assertEqual(square[1:5], [(1.5, 1.5), (1.5, 11.5), (11.5, 11.5), (11.5, 1.5)])
+        self.assertAlmostEqual(math.dist(square[0], square[1]), 1.0, places=3)
+
+        # The triangle: equilateral, bounding box centred in the square, apex
+        # towards y = 0. The path starts 1 mm before the apex.
+        corners = triangle[1:4]
+        for i in range(3):
+            self.assertAlmostEqual(math.dist(corners[i], corners[(i + 1) % 3]), 6.442, places=2)
+        xs = [p[0] for p in corners]
+        ys = [p[1] for p in corners]
+        self.assertAlmostEqual(min(xs) + max(xs), 13.0, places=3)
+        self.assertAlmostEqual(min(ys) + max(ys), 13.0, places=3)
+        self.assertEqual(corners[0][1], min(ys))
+        self.assertAlmostEqual(math.dist(triangle[0], triangle[1]), 1.0, places=3)
+
+    def test_outline_closes_then_runs_past_the_first_corner(self):
+        # Each path comes back to its first corner along the edge the lead-in
+        # is on, then ends 1 mm along the edge that follows. The paths stay
+        # open, and the overcut option therefore adds nothing to them.
+        for path in testcut_paths():
+            corner, second = path[1], path[2]
+            end = path[-1]
+            self.assertEqual(path[-2], corner)
+            last_corner = path[-3]
+            self.assertAlmostEqual(
+                math.dist(last_corner, path[0]) + math.dist(path[0], corner),
+                math.dist(last_corner, corner), places=3)
+            self.assertAlmostEqual(math.dist(corner, end), 1.0, places=3)
+            self.assertAlmostEqual(
+                math.dist(corner, end) + math.dist(end, second),
+                math.dist(corner, second), places=3)
+            self.assertFalse(SendtoSilhouette.is_closed_path(path))
+
+    def test_paths_are_fresh_copies(self):
+        testcut_paths()[0].reverse()
+        self.assertEqual(testcut_paths()[0][0], (6.0, 4.577))
