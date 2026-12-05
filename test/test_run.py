@@ -200,6 +200,27 @@ class TestRun(unittest.TestCase):
                     # The Cameo 3 selects the tool earlier in setup, not again here.
                     self.assertNotIn("J1\x03TF1,1", cmds)
 
+    def regmark_cmds(self, *options):
+        try:
+            subprocess.check_output([sys.executable, "sendto_silhouette.py", "--dry_run=True", "--preview=False", "--cmdfile=regmark.cmd", "--force_hardware=Silhouette_Portrait2", "--regmark=True", "--regsearch=True", "--regoriginx=10", "--regoriginy=10", "--regwidth=190", "--reglength=277"] + list(options) + ["test/data/regmark_cut.svg"], stderr=subprocess.STDOUT)
+        except subprocess.CalledProcessError as e:
+            print(e.output.decode())
+            self.fail(e)
+        with open("regmark.cmd", 'r') as filehandle:
+            return filehandle.read().split("\x03")
+
+    def test_08regsearch_start(self):
+        # The search starts 10 mm before the marks; --regsearchx/y move it
+        # further in without moving the cut. 1 mm is 20 device units.
+        default = self.regmark_cmds()
+        moved = self.regmark_cmds("--regsearchx=5", "--regsearchy=20")
+        self.assertIn("TB123,5540,3800,0,0", default)
+        self.assertIn("TB123,5540,3800,400,100", moved)
+        self.assertEqual(
+            [c for c in default if not c.startswith("TB123,")],
+            [c for c in moved if not c.startswith("TB123,")],
+        )
+
     def test_09dry_run(self):
         try:
             result = subprocess.check_output([sys.executable, "sendto_silhouette.py", "--dry_run=True", "--preview=False", "--strategy=matfree", "--logfile=silhouette.log", "examples/testcut_matfree.svg"], stderr=subprocess.STDOUT)

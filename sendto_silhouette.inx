@@ -94,6 +94,10 @@
       <param name="regoriginy" type="float" min="0.0" max="10000" gui-text="Position of regmark from document top [mm]">10</param>
       <label indent="2">Distance of the registration mark edges</label>
       <label indent="2">Note: If mark offset from document top and left spacing is zero, then it is calculated from Regmark layer.</label>
+      <param name="regsearchx" type="float" min="-1000" max="1000" gui-text="Start mark search further from left [mm]">0</param>
+      <param name="regsearchy" type="float" min="-1000" max="1000" gui-text="Start mark search further from top [mm]">0</param>
+      <label indent="2">The automatic search starts 10 mm before the marks. If it gives up before reaching them (for example, a sheet on a cutting mat starts past the mat's border), move the start further in. The cut does not move.</label>
+      <label indent="2">For several jobs on one loaded sheet, set "Position After Cutting" to "Start Position": "Below Cut-Out" moves the origin to the bottom of each cut, and the next search starts that much further in.</label>
       <param name="regwidth" type="float" min="0.0" max="10000" gui-text="X mark to mark distance [mm]">0</param>
       <param name="reglength" type="float" min="0.0" max="10000" gui-text="Y mark to mark distance [mm]">0</param>
       <label indent="2">Distance between registration mark edges</label>
