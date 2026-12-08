@@ -1228,11 +1228,20 @@ class SendtoSilhouette(EffectExtension):
             state = self._progress.setdefault(
                 key, {"start": now, "buffer": 0.0})
             perc = 100. * done / total if total else 0.0
+            state["perc"] = perc
             if now - state["start"] < 1.0:
                 state["buffer"] = perc
             buf = ""
             if state["buffer"] > 1.0:
                 buf = " (+%d%%)" % (state["buffer"] + .5)
+            if len(self._progress) > 1:
+                # One terminal line: two carousels would overwrite each
+                # other, so show every cutter's percentage side by side.
+                show = "  ".join(
+                    "[%s] %d%%" % (name, st.get("perc", 0))
+                    for name, st in self._progress.items())
+                self.report("%s %s\r" % (show, msg), 'tty')
+                return
             prefix = "[%s] " % device_label if device_label else ""
             self.report("%s%d%%%s %s\r" % (
                 prefix, perc - state["buffer"] + .5, buf, msg), 'tty')
@@ -1608,10 +1617,12 @@ class SendtoSilhouette(EffectExtension):
                     dev.job_control = None
 
             failed_labels = set()
+            cancelled_labels = set()
             for key, error in plot_errors.items():
                 # A single cutter has no label; keep its messages unchanged.
                 label = None if key == "cutter" else key
                 if isinstance(error, JobCancelled):
+                    cancelled_labels.add(label)
                     self._report_device(
                         label, "Cut cancelled by user (%s)." % error, 'error')
                 else:
@@ -1635,6 +1646,8 @@ class SendtoSilhouette(EffectExtension):
         states = dict(initial_states)
         for label in failed_labels:
             states[label] = "error"
+        for label in cancelled_labels:
+            states[label] = "cancelled"
 
         if len(bbox["bbox"].keys()) == 0:
             self.report("empty page?", 'error')

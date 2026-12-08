@@ -365,6 +365,18 @@ class SecondCutterTest(SendtoSilhouetteTest):
         self.assertIs(dev1.plot.call_args.kwargs["pathlist"], pathlist)
         self.assertIs(dev2.plot.call_args.kwargs["pathlist"], pathlist)
 
+    def test_progress_of_two_cutters_shares_one_line(self):
+        self.e.report = mock.Mock()
+
+        self.e.writeProgress(10, 100, "sent", device_label="cutter 1")
+        self.e.writeProgress(20, 100, "sent", device_label="cutter 2")
+
+        line = self.e.report.call_args.args[0]
+        self.assertEqual(self.e.report.call_args.args[1], 'tty')
+        self.assertIn("[cutter 1] 10%", line)
+        self.assertIn("[cutter 2] 20%", line)
+        self.assertTrue(line.endswith("\r"))
+
     def test_plot_devices_keeps_going_when_one_cutter_fails(self):
         dev1 = mock.Mock()
         dev2 = mock.Mock()
