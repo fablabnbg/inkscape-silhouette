@@ -75,6 +75,8 @@ class JobControlWindow(JobControl):
   def __init__(self, title="Silhouette", log=None):
     JobControl.__init__(self)
     self.log = log
+    # Both cutters report progress through the same window.
+    self._write_lock = threading.Lock()
     self.proc = subprocess.Popen(
         [sys.executable, os.path.abspath(__file__), title],
         stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -94,8 +96,9 @@ class JobControlWindow(JobControl):
 
   def _send(self, line):
     try:
-      self.proc.stdin.write(line + "\n")
-      self.proc.stdin.flush()
+      with self._write_lock:
+        self.proc.stdin.write(line + "\n")
+        self.proc.stdin.flush()
     except (OSError, ValueError):
       pass  # window gone: keep cutting, just without controls
 
