@@ -84,15 +84,54 @@ class MatchBluetoothHardwareTest(unittest.TestCase):
         self.assertIsNotNone(hw)
         self.assertEqual(hw["product_id"], PRODUCT_ID_SILHOUETTE_CAMEO5ALPHA)
 
-    def test_specificity_ordering(self):
-        # "CAMEO 5 ALPHA PLUS" must not be shadowed by "CAMEO 5 ALPHA".
+    def test_alpha_plus_not_matched_as_alpha(self):
         hw = _match_bluetooth_hardware("CAMEO 5 ALPHA PLUS V1.0")
         self.assertEqual(hw["name"], "Silhouette_Cameo5_Alpha_Plus")
+
+    def test_advertised_name_with_serial(self):
+        self.assertEqual(
+            _match_bluetooth_hardware("CAMEO 5 ALPHA-000000")["name"],
+            "Silhouette_Cameo5_Alpha")
+        self.assertEqual(
+            _match_bluetooth_hardware("CAMEO3-1234567")["product_id"],
+            PRODUCT_ID_SILHOUETTE_CAMEO3)
+
+    def test_portrait4_advertised_name(self):
+        # The Portrait 4 advertises "Portrait4" but its FG reply has a space.
+        self.assertEqual(
+            _match_bluetooth_hardware("Portrait4")["name"],
+            "Silhouette_Portrait4")
+        self.assertEqual(
+            _match_bluetooth_hardware("Portrait 4 V1.05")["name"],
+            "Silhouette_Portrait4")
+
+    def test_model_names_with_suffix(self):
+        for name, expected in [
+                ("CAMEO 4 PRO V1.20", "Silhouette_Cameo4_Pro"),
+                ("CAMEO 5 PLUS V1.07", "Silhouette_Cameo5_Plus"),
+                ("CAMEO PRO MARK2 V1.10", "Silhouette_Cameo_Pro_MK-II"),
+                ("Portrait 4 V1.05", "Silhouette_Portrait4"),
+                ("Portrait 3 V1.05", "Silhouette_Portrait3")]:
+            self.assertEqual(_match_bluetooth_hardware(name)["name"], expected, name)
+
+    def test_unknown_model_of_known_family(self):
+        self.assertIsNone(_match_bluetooth_hardware("CAMEO 6 V1.00"))
 
     def test_plain_cameo5(self):
         self.assertEqual(
             _match_bluetooth_hardware("CAMEO 5 V2.1")["name"],
             "Silhouette_Cameo5")
+        self.assertEqual(
+            _match_bluetooth_hardware("Cameo5")["name"],
+            "Silhouette_Cameo5")
+
+    def test_cameo5plus(self):
+        self.assertEqual(
+            _match_bluetooth_hardware("CAMEO 5 PLUS V2.1")["name"],
+            "Silhouette_Cameo5_Plus")
+        self.assertEqual(
+            _match_bluetooth_hardware("Cameo5Plus")["name"],
+            "Silhouette_Cameo5_Plus")
 
     def test_cameo3_no_space(self):
         self.assertEqual(
