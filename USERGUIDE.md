@@ -57,6 +57,15 @@ Note: You have the option of using the provided template at `examples/registrati
   - Note: In Multi Action, you can select the color you want settings to apply to and then set all the same parameters, but with potentially different settings for each color. You can also change the order in which the colors are cut, and uncheck the box in the "Perform Action?" column to ignore a color altogether.
 7. To start the cut, in "Send to Silhouette, click the "Apply" button; in "Silhouette Multi" click the "Execute" button.
 
+### Pause or cancel a running cut
+
+While "Send to Silhouette" is cutting, a small window with **Pause** and **Cancel** buttons is shown.
+
+- On the Cameo 4 / 5 (including the 5 Alpha) and the Portrait 3 / 4, the cutter is paused, resumed or cancelled immediately with the device's interrupt commands (see [Commands.md](Commands.md#interrupt-commands)). When cancelling, the blade is lifted first, then the head is parked like at the end of a normal job.
+- On other models the job stops after the current segment: when pausing, the tool is lifted where it stopped; when cancelling, the tool is lifted and the head is parked like at the end of a normal job.
+- **Pause/Cancel reaction distance [mm]** (Advanced tab) limits how much tool travel is sent ahead of the device, so that even long strokes can be interrupted quickly. Smaller values react faster but may slow down the cut. 0 disables the limit.
+- The window can be disabled with **Show Pause / Cancel window while cutting** on the Advanced tab. It is never shown for dry runs, and if it cannot be opened (e.g. no `tkinter`), the cut simply runs without it.
+
 
 ### Plot with registration marks steps
 
@@ -145,6 +154,8 @@ The **Second Cutter** tab sends the same paths and cutting settings to a second 
 6. Load the same media into both cutters, confirm the registration-mark setup, and click **Apply**.
 
 The extension prepares both cutters before plotting starts. If either cutter cannot be queried or set up, it closes both connections and aborts before cutting, rather than cutting on only one machine. The same job is then streamed to both cutters concurrently.
+
+The **Pause/Cancel** window (see [Pause or cancel a running cut](#pause-or-cancel-a-running-cut)) controls both cutters at once, so pausing or cancelling stops the whole job instead of one machine.
 
 To cut on only one machine, leave **Send the same job to a second cutter** unchecked and configure that machine as the first cutter. The extension then behaves exactly like a normal single-cutter job. For best results when using both, use the same cutter model, media, and registration-mark geometry on both machines. Two cutters connected over USB cannot be selected separately by the current driver; use USB for the first cutter and Bluetooth for the second, or run the jobs separately.
 

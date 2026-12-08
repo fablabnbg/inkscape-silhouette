@@ -50,6 +50,7 @@ from optparse import SUPPRESS_HELP
 from tempfile import NamedTemporaryFile, gettempdir
 
 from silhouette.Graphtec import SilhouetteCameo, CAMEO_MATS
+from silhouette.JobControl import JobCancelled, JobControlWindow
 from silhouette.Strategy import MatFree
 from silhouette.convert2dashes import convert2dash
 import silhouette.StrategyMinTraveling
@@ -151,6 +152,7 @@ class SendtoSilhouette(EffectExtension):
         self.active_page_indices = []
         self.media_width_mm = None
         self.media_height_mm = None
+        self.job_control = None
 
         self.doc_reg_x = 0
         self.doc_reg_y = 0
@@ -319,6 +321,13 @@ class SendtoSilhouette(EffectExtension):
         pars.add_argument("-w", "--wait", "--wait-done", "--wait_done",
                 dest = "wait_done", type = Boolean, default = False,
                 help="After sending wait til device reports ready")
+        pars.add_argument("--pause_cancel",
+                dest = "pause_cancel", type = Boolean, default = True,
+                help="Show a window with Pause and Cancel buttons while cutting")
+        pars.add_argument("--pause_chunk_mm",
+                dest = "pause_chunk_mm", type = float, default = 50.0,
+                help="With the Pause/Cancel window: maximum tool travel [mm] "
+                     "sent ahead, i.e. reaction distance (0: no limit)")
         pars.add_argument("-x", "--x-off", "--x_off",
                 type = float, dest = "x_off", default = 0.0, help="X-Offset [mm]")
         pars.add_argument("-y", "--y-off", "--y_off",
@@ -1316,10 +1325,29 @@ class SendtoSilhouette(EffectExtension):
             cut.append(multipath)
         return cut
 
+    def start_job_control(self, dev):
+        """Open the Pause/Cancel window. The cut runs without it on failure."""
+        if (not self.options.pause_cancel or self.options.dry_run or
+                getattr(dev, "transport", None) is None):
+            return None
+        try:
+            self.job_control = JobControlWindow(title="Send to Silhouette")
+        except Exception as error:
+            self.report("Pause/Cancel window unavailable: %s" % error, 'log')
+            self.job_control = None
+        return self.job_control
+
+    def stop_job_control(self):
+        control = self.job_control
+        self.job_control = None
+        if control is not None:
+            control.close()
+
     def effect(self):
         try:
             return self._effect()
         finally:
+            self.stop_job_control()
             self.stop_macos_sleep_inhibitor()
 
     def _effect(self):
@@ -1334,7 +1362,8 @@ class SendtoSilhouette(EffectExtension):
 
         log_path = self.options.logfile or self.default_logfile_path
         mode = "a" if self.options.append_logs else "w"
-        self.log = open(log_path, mode)
+        # line buffered: keep the log even if Inkscape kills the extension
+        self.log = open(log_path, mode, buffering=1)
         if self.tty:
             self.log = teeFile(self.tty, self.log)
 
@@ -1559,18 +1588,34 @@ class SendtoSilhouette(EffectExtension):
                 skip_init=self.options.skip_init,
                 skip_reset=self.options.skip_reset)
 
+            # One Pause/Cancel window drives every cutter, so that a pause or
+            # cancel stops the whole job instead of only one machine.
+            control = self.start_job_control(devices[0][1])
+            for _label, dev in devices:
+                dev.job_control = control
+                dev.job_chunk_mm = self.options.pause_chunk_mm
+
             # Start each cutter's buffer estimate fresh for the real plot
             # (autocrop and setup queries may have updated it already).
             for label, _dev in devices:
                 self._progress.pop(label or "", None)
 
-            plot_results, plot_errors = self._plot_devices(
-                devices, plot_kwargs)
+            try:
+                plot_results, plot_errors = self._plot_devices(
+                    devices, plot_kwargs)
+            finally:
+                for _label, dev in devices:
+                    dev.job_control = None
+
             failed_labels = set()
             for key, error in plot_errors.items():
                 # A single cutter has no label; keep its messages unchanged.
                 label = None if key == "cutter" else key
-                self._report_device(label, error, 'error')
+                if isinstance(error, JobCancelled):
+                    self._report_device(
+                        label, "Cut cancelled by user (%s)." % error, 'error')
+                else:
+                    self._report_device(label, error, 'error')
                 failed_labels.add(label)
             if not plot_results:
                 self._close_devices(devices)
@@ -1590,6 +1635,7 @@ class SendtoSilhouette(EffectExtension):
         states = dict(initial_states)
         for label in failed_labels:
             states[label] = "error"
+
         if len(bbox["bbox"].keys()) == 0:
             self.report("empty page?", 'error')
         else:

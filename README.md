@@ -247,7 +247,7 @@ The complete BLE flow has been verified with Inkscape 1.4.4 on macOS and a Silho
 
 ### Two cutters at once
 
-The **Second Cutter** tab can send the same job to a second cutter at the same time. This is useful for running one cutter over USB and another over Bluetooth from a single computer. Both cutters must have media loaded and should use the same model, media, and registration-mark setup. The extension prepares both devices before cutting; if either one cannot be prepared, it aborts without cutting on only one machine.
+The **Second Cutter** tab can send the same job to a second cutter at the same time. This is useful for running one cutter over USB and another over Bluetooth from a single computer. Both cutters must have media loaded and should use the same model, media, and registration-mark setup. The extension prepares both devices before cutting; if either one cannot be prepared, it aborts without cutting on only one machine. The Pause/Cancel window stops both cutters at once.
 
 Two cutters connected over USB cannot be selected separately by the current driver. Use USB for the first cutter and Bluetooth Classic or BLE for the second, or run the jobs one after the other. To use only one machine, leave the second-cutter option unchecked and configure that machine as the first cutter. See [Sending one job to two cutters](./USERGUIDE.md#sending-one-job-to-two-cutters) for GUI and CLI examples.
 

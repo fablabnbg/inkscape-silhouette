@@ -411,8 +411,9 @@ class SecondCutterTest(SendtoSilhouetteTest):
         # let Bluetooth advertise again; the common cleanup closes it again.
         self.assertGreaterEqual(dev2.transport.close.call_count, 1)
 
+    @mock.patch("sendto_silhouette.JobControlWindow")
     @mock.patch("sendto_silhouette.SilhouetteCameo")
-    def test_effect_prepares_and_plots_to_both_cutters(self, cameo):
+    def test_effect_prepares_and_plots_to_both_cutters(self, cameo, window):
         dev1 = mock.Mock()
         dev2 = mock.Mock()
         bbox = {
@@ -447,6 +448,10 @@ class SecondCutterTest(SendtoSilhouetteTest):
         second_kwargs = cameo.call_args_list[1].kwargs
         self.assertNotIn("bluetooth_addr", first_kwargs)
         self.assertEqual(second_kwargs["bluetooth_addr"], self.MAC)
+
+        # One Pause/Cancel window drives both cutters, so that pausing or
+        # cancelling stops the whole job.
+        self.assertEqual(window.call_count, 1)
 
 
 class PlusTest(SendtoSilhouetteTest):
