@@ -61,20 +61,34 @@ class BLETransport(Transport):
         self.name = None
         self.client = None
 
-        self._loop = asyncio.new_event_loop()
-        self._loop_ready = threading.Event()
-        self._thread = threading.Thread(
-            target=self._run_loop, name="inkscape-silhouette-ble", daemon=True
-        )
-        self._thread.start()
-        self._loop_ready.wait()
-
         self._incoming = bytearray()
         self._incoming_condition = threading.Condition()
         self._write_lock = threading.Lock()
         self._closed = False
         self._disconnected = False
         self._disconnect_reason = None
+        self._connecting = False
+
+        self._loop = asyncio.new_event_loop()
+        self._thread = None
+        try:
+            self._loop_ready = threading.Event()
+            self._thread = threading.Thread(
+                target=self._run_loop, name="inkscape-silhouette-ble", daemon=True
+            )
+            self._thread.start()
+            self._loop_ready.wait()
+        except BaseException:
+            try:
+                if self._thread is not None and self._thread.is_alive():
+                    # Queue the stop even if run_forever has not started yet.
+                    self._loop.call_soon_threadsafe(self._loop.stop)
+                    self._thread.join(timeout=5.0)
+                else:
+                    self._loop.close()
+            except BaseException:
+                pass
+            raise
 
     @classmethod
     def is_available(cls):
@@ -246,8 +260,11 @@ class BLETransport(Transport):
                 ),
             )
             return transport
-        except Exception:
-            transport.close()
+        except BaseException:
+            try:
+                transport.close()
+            except BaseException:
+                pass
             raise
 
     def _run_loop(self):
@@ -274,6 +291,9 @@ class BLETransport(Transport):
         except concurrent.futures.TimeoutError:
             future.cancel()
             raise BLETimeoutError("Bluetooth LE operation timed out")
+        except BaseException:
+            future.cancel()
+            raise
 
     async def _async_discover(self, timeout, return_adv=False):
         from bleak import BleakScanner
@@ -393,7 +413,10 @@ class BLETransport(Transport):
         )
 
         client = self._make_client(device, timeout)
+        self.client = client
+        self._connecting = True
         await client.connect()
+        self._connecting = False
         await self._finish_connect(
             client,
             name=self._device_name(device),
@@ -494,7 +517,9 @@ class BLETransport(Transport):
                 self._incoming_condition.wait(remaining)
 
     async def _async_disconnect(self):
-        if self.client is not None and getattr(self.client, "is_connected", False):
+        if self.client is not None and (
+            self._connecting or getattr(self.client, "is_connected", False)
+        ):
             await self.client.disconnect()
 
     def close(self):
@@ -513,7 +538,8 @@ class BLETransport(Transport):
             with self._incoming_condition:
                 self._disconnected = True
                 self._incoming_condition.notify_all()
-            if self._loop.is_running():
+            if not self._loop.is_closed():
+                # _loop_ready is set just before run_forever, not after it starts.
                 self._loop.call_soon_threadsafe(self._loop.stop)
             if (
                 self._thread.is_alive()

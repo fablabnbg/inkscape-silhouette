@@ -160,10 +160,13 @@ class BluetoothTransport(Transport):
       if timeout is not None:
         sock.settimeout(timeout)
       sock.connect((address, channel))
-    except Exception:
-      sock.close()
+      return cls(sock, address=address, channel=channel)
+    except BaseException:
+      try:
+        sock.close()
+      except BaseException:
+        pass
       raise
-    return cls(sock, address=address, channel=channel)
 
   # ---- Discovery ---------------------------------------------------------
   #
