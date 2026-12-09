@@ -1,6 +1,6 @@
 import unittest
 
-from silhouette.Graphtec import (
+from silhouette.DeviceFactory import (
     PRODUCT_ID_SILHOUETTE_CAMEO5ALPHA,
     PRODUCT_ID_SILHOUETTE_CAMEO5ALPHA_PLUS,
     _hardware_by_product_id,

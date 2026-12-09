@@ -13,13 +13,12 @@ import unittest
 from unittest import mock
 
 from silhouette.Transport import BluetoothTransport, Transport
-from silhouette.Graphtec import (
-    SilhouetteCameo,
+from silhouette.DeviceFactory import (
     _match_bluetooth_hardware,
     PRODUCT_ID_SILHOUETTE_CAMEO5ALPHA,
     PRODUCT_ID_SILHOUETTE_CAMEO3,
 )
-
+from silhouette.Graphtec import SilhouetteCameo
 
 class FakeRfcommSocket:
     """Minimal stand-in for an RFCOMM socket speaking the Graphtec protocol."""

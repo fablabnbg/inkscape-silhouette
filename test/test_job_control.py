@@ -7,6 +7,7 @@ import unittest
 from unittest import mock
 
 from silhouette.Graphtec import SilhouetteCameo
+from silhouette.DeviceFactory import ConnectionResult, DeviceConnectionFactory
 from silhouette.JobControl import JobCancelled, JobControl
 from sendto_silhouette import SendtoSilhouette
 
@@ -74,12 +75,8 @@ class BusyTransport(FakeTransport):
 
 
 def make_cameo(job_control=None, chunk_mm=None, hardware="Silhouette_Cameo5_Alpha"):
-    def no_usb_device(self):
-        self.hardware = {}
-        return None
-
-    with mock.patch.object(SilhouetteCameo, "_find_usb_device",
-                           no_usb_device):
+    with mock.patch.object(DeviceConnectionFactory, "connect",
+                           return_value=ConnectionResult(None, {}, None)):
         dev = SilhouetteCameo(log=io.StringIO(), job_control=job_control,
                               force_hardware=hardware)
     dev.transport = FakeTransport()

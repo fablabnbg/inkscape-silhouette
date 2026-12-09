@@ -14,10 +14,8 @@ from typing import ClassVar
 from unittest import mock
 
 from silhouette.BLETransport import BLETimeoutError, BLETransport
-from silhouette.Graphtec import (
-    PRODUCT_ID_SILHOUETTE_CAMEO5ALPHA,
-    SilhouetteCameo,
-)
+from silhouette.Graphtec import SilhouetteCameo
+from silhouette.DeviceFactory import PRODUCT_ID_SILHOUETTE_CAMEO5ALPHA
 from silhouette.Transport import Transport
 
 
