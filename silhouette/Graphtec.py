@@ -306,7 +306,6 @@ class SilhouetteCameo(GraphtecProtocol):
             resp = self.read(timeout=5000)
         except OSError as e:
             print("read error in status():", e, file=self.log)
-            pass
         if resp[-1] != CMD_ETX[0]:
             raise ValueError(f"status response not terminated with 0x03: {resp[-1]!s}")
         return str(RESP_DECODING.get(bytes(resp[:-1]), bytes(resp[:-1])))
@@ -429,9 +428,7 @@ Failed to write the first 3 bytes. Permissions? inf-wizard?""")
             self.set_boundary(0, 0, _inch_2_SU(matparms[1]), _inch_2_SU(matparms[2]))
         else:
             bottom = _mm_2_SU(
-                self.hardware["length_mm"]
-                if "length_mm" in self.hardware
-                else mediaheight
+                self.hardware["length_mm"] if "length_mm" in self.hardware else mediaheight
             )
             right = _mm_2_SU(
                 self.hardware["width_mm"] if "width_mm" in self.hardware else mediawidth
@@ -566,11 +563,9 @@ Failed to write the first 3 bytes. Permissions? inf-wizard?""")
         if has_capability(self.product_id(), "cameo4"):
             if pressure is not None:
                 if "max_pressure" in self.hardware:
-                    if pressure > self.hardware["max_pressure"]:
-                        pressure = self.hardware["max_pressure"]
+                    pressure = min(pressure, self.hardware["max_pressure"])
                 else:
-                    if pressure > 33:
-                        pressure = 33
+                    pressure = min(pressure, 33)
                 self.send_command(tool.pressure(pressure))
                 print(f"pressure: {int(pressure)}", file=self.log)
 
@@ -578,10 +573,8 @@ Failed to write the first 3 bytes. Permissions? inf-wizard?""")
                 self.send_command(self.acceleration_cmd(0))
 
             if speed is not None:
-                if speed < 1:
-                    speed = 1
-                if speed > 30:
-                    speed = 30
+                speed = max(speed, 1)
+                speed = min(speed, 30)
                 self.send_command(tool.speed(speed))
                 print(f"speed: {int(speed)}", file=self.log)
 
@@ -603,10 +596,8 @@ Failed to write the first 3 bytes. Permissions? inf-wizard?""")
 
             # set pressure a second time (don't know why, just reproducing)
             if pressure is not None:
-                if pressure < 1:
-                    pressure = 1
-                if pressure > 33:
-                    pressure = 33
+                pressure = max(pressure, 1)
+                pressure = min(pressure, 33)
                 self.send_command(tool.pressure(pressure))
                 print(f"pressure: {int(pressure)}", file=self.log)
                 self.send_command(self.acceleration_cmd(3))
@@ -618,10 +609,8 @@ Failed to write the first 3 bytes. Permissions? inf-wizard?""")
                 self.send_command(tool.cutter_offset(bladediameter, 0.05))
         else:
             if speed is not None:
-                if speed < 1:
-                    speed = 1
-                if speed > 10:
-                    speed = 10
+                speed = max(speed, 1)
+                speed = min(speed, 10)
                 if self.product_id() == PRODUCT_ID_SILHOUETTE_CAMEO3:
                     self.send_command(tool.speed(speed))
                 else:
@@ -629,10 +618,8 @@ Failed to write the first 3 bytes. Permissions? inf-wizard?""")
                 print(f"speed: {int(speed)}", file=self.log)
 
             if pressure is not None:
-                if pressure < 1:
-                    pressure = 1
-                if pressure > 33:
-                    pressure = 33
+                pressure = max(pressure, 1)
+                pressure = min(pressure, 33)
                 if self.product_id() == PRODUCT_ID_SILHOUETTE_CAMEO3:
                     self.send_command(tool.pressure(pressure))
                 else:
@@ -640,9 +627,8 @@ Failed to write the first 3 bytes. Permissions? inf-wizard?""")
                     # s.write(b"FX%d,0\x03" % pressure);       # oops, graphtecprint does it like this
                 print(f"pressure: {int(pressure)}", file=self.log)
 
-            if self.product_id() == PRODUCT_ID_SILHOUETTE_CAMEO3:
-                if pen:
-                    self.send_command(tool.cutter_offset(0, 0.05))
+            if self.product_id() == PRODUCT_ID_SILHOUETTE_CAMEO3 and pen:
+                self.send_command(tool.cutter_offset(0, 0.05))
 
             if self.leftaligned:
                 print("Loaded media is expected left-aligned.", file=self.log)
@@ -683,33 +669,30 @@ Failed to write the first 3 bytes. Permissions? inf-wizard?""")
                 else:
                     self.send_command(f"FC{_mm_2_SU(bladediameter)}")
 
-        if has_capability(self.product_id(), "autoblade_depth"):
-            if autoblade and depth is not None:
-                if current_tool not in (
-                    None,
-                    SILHOUETTE_CAMEO4_TOOL_AUTOBLADE,
-                    SILHOUETTE_CAMEO4_TOOL_EMPTY,
-                ):
-                    print(
-                        f"Expected the tool to be an AutoBlade, found {current_tool!s}. Not setting depth.",
-                        file=self.log,
-                    )
-                elif toolholder != 1:
-                    print(
-                        f"AutoBlade depth can only be set for tool holder 1, not {toolholder!s}",
-                        file=self.log,
-                    )
-                else:
-                    if depth < 0:
-                        depth = 0
-                    if depth > 10:
-                        depth = 10
-                    if self.product_id() == PRODUCT_ID_SILHOUETTE_PORTRAIT2:
-                        # On a Portrait 2, TF alone left the blade at the wrong depth;
-                        # J1 sent just before it set the requested depth.
-                        self.send_command(tool.select())
-                    self.send_command(tool.depth(depth))
-                    print(f"depth: {int(depth)}", file=self.log)
+        if has_capability(self.product_id(), "autoblade_depth") and autoblade and depth is not None:
+            if current_tool not in (
+                None,
+                SILHOUETTE_CAMEO4_TOOL_AUTOBLADE,
+                SILHOUETTE_CAMEO4_TOOL_EMPTY,
+            ):
+                print(
+                    f"Expected the tool to be an AutoBlade, found {current_tool!s}. Not setting depth.",
+                    file=self.log,
+                )
+            elif toolholder != 1:
+                print(
+                    f"AutoBlade depth can only be set for tool holder 1, not {toolholder!s}",
+                    file=self.log,
+                )
+            else:
+                depth = max(depth, 0)
+                depth = min(depth, 10)
+                if self.product_id() == PRODUCT_ID_SILHOUETTE_PORTRAIT2:
+                    # On a Portrait 2, TF alone left the blade at the wrong depth;
+                    # J1 sent just before it set the requested depth.
+                    self.send_command(tool.select())
+                self.send_command(tool.depth(depth))
+                print(f"depth: {int(depth)}", file=self.log)
 
         self.enable_sw_clipping = sw_clipping
         self.clip_fuzz = clip_fuzz
@@ -987,10 +970,8 @@ Failed to write the first 3 bytes. Permissions? inf-wizard?""")
         height = mediaheight
         top = margintop
         left = marginleft
-        if width < left:
-            width = left
-        if height < top:
-            height = top
+        width = max(width, left)
+        height = max(height, top)
 
         x_off = left
         y_off = top
