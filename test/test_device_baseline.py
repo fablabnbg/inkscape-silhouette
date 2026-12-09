@@ -1,7 +1,7 @@
-"""Characterize the device table and lookup behavior before refactoring.
+"""Characterize the device table and lookup behavior.
 
-These snapshots intentionally include missing keys and table/list order. They
-record the current source, not necessarily the physical devices' specifications.
+These snapshots intentionally include absent optional values and table/list order.
+They record the source, not necessarily the physical devices' specifications.
 """
 
 import io
@@ -11,7 +11,7 @@ from unittest import mock
 from silhouette import DeviceFactory as factory
 
 
-# name, vendor ID, product ID, and all other present fields, in USB scan order.
+# name, vendor ID, product ID, and non-None hardware fields, in USB scan order.
 DEVICE_SNAPSHOT = [
     ('Silhouette_Portrait', 0x0b4d, 0x1123, {'width_mm': 206, 'length_mm': 3000, 'regmark': True}),
     ('Silhouette_Portrait2', 0x0b4d, 0x1132, {'width_mm': 203, 'length_mm': 3000, 'regmark': True}),
@@ -57,39 +57,54 @@ BLUETOOTH_SNAPSHOT = [
 ]
 
 
+HARDWARE_FIELDS = ('name', 'vendor_id', 'product_id', 'width_mm', 'length_mm',
+                   'margin_left_mm', 'margin_top_mm', 'regmark', 'quadregmarks', 'max_pressure')
+
+
+def hardware_values(definition):
+    return tuple(getattr(definition, field) for field in HARDWARE_FIELDS)
+
+
+def snapshot_definition(name, vendor, product, fields):
+    return factory.DeviceDefinition(name=name, vendor_id=vendor, product_id=product, **fields)
+
+
 class DeviceBaselineTest(unittest.TestCase):
     def test_device_entries_and_order(self):
-        expected = [dict(fields, name=name, vendor_id=vendor, product_id=product)
+        expected = [hardware_values(snapshot_definition(name, vendor, product, fields))
                     for name, vendor, product, fields in DEVICE_SNAPSHOT]
-        self.assertEqual(factory.DEVICE, expected)
+        self.assertEqual([hardware_values(entry) for entry in factory.DEVICE_TABLE], expected)
 
     def test_feature_lists_and_membership(self):
         for feature, expected in FEATURE_SNAPSHOT.items():
             with self.subTest(feature=feature):
-                actual = factory._products_with({
-                                    'PRODUCT_LINE_CAMEO4': 'cameo4', 'PRODUCT_LINE_CAMEO3_ON': 'cameo3_on',
-                                    'PRODUCTS_WITH_TWO_TOOLS': 'two_tools',
-                                    'PRODUCTS_WITH_AUTOBLADE_DEPTH': 'autoblade_depth'}[feature])
-                self.assertEqual(actual, expected)
-                for name, _, product, _ in DEVICE_SNAPSHOT:
-                    with self.subTest(device=name):
-                        self.assertEqual(product in actual, product in expected)
+                capability = {
+                    'PRODUCT_LINE_CAMEO4': 'cameo4', 'PRODUCT_LINE_CAMEO3_ON': 'cameo3_on',
+                    'PRODUCTS_WITH_TWO_TOOLS': 'two_tools',
+                    'PRODUCTS_WITH_AUTOBLADE_DEPTH': 'autoblade_depth',
+                }[feature]
+                actual = {entry.product_id for entry in factory.DEVICE_TABLE
+                          if getattr(entry, capability)}
+                self.assertEqual(actual, set(expected))
 
-    def test_product_id_lookup_returns_original_entry(self):
-        for index, (name, _, product, _) in enumerate(DEVICE_SNAPSHOT):
+    def test_product_id_lookup_returns_hardware_values(self):
+        for name, vendor, product, fields in DEVICE_SNAPSHOT:
             with self.subTest(device=name):
-                self.assertIs(factory._hardware_by_product_id(product), factory.DEVICE[index])
+                expected = snapshot_definition(name, vendor, product, fields)
+                actual = factory._hardware_by_product_id(product)
+                self.assertIsInstance(actual, factory.DeviceDefinition)
+                self.assertEqual(hardware_values(actual), hardware_values(expected))
         for unknown in (None, -1, 0xffff, '0x1137'):
             with self.subTest(product=unknown):
                 self.assertIsNone(factory._hardware_by_product_id(unknown))
 
     def test_product_id_lookup_ignores_vendor_and_returns_first_collision(self):
-        first = {'vendor_id': 0x0b4d, 'product_id': 1, 'name': 'first'}
-        second = {'vendor_id': 0x3844, 'product_id': 1, 'name': 'second'}
-        with mock.patch.object(factory, 'DEVICE', [first, second]):
-            self.assertIs(factory._hardware_by_product_id(1), first)
-        with mock.patch.object(factory, 'DEVICE', [second, first]):
-            self.assertIs(factory._hardware_by_product_id(1), second)
+        first = factory.DeviceDefinition(vendor_id=0x0b4d, product_id=1, name='first')
+        second = factory.DeviceDefinition(vendor_id=0x3844, product_id=1, name='second')
+        with mock.patch.object(factory, 'DEVICE_TABLE', [first, second]):
+            self.assertEqual(factory._hardware_by_product_id(1), first)
+        with mock.patch.object(factory, 'DEVICE_TABLE', [second, first]):
+            self.assertEqual(factory._hardware_by_product_id(1), second)
 
     def test_bluetooth_patterns_and_priority_snapshot(self):
         self.assertEqual(factory.BLUETOOTH_NAME_TO_PRODUCT_ID, BLUETOOTH_SNAPSHOT)
@@ -108,8 +123,8 @@ class DeviceBaselineTest(unittest.TestCase):
         for name, product in examples:
             for text in (name, '  ' + name.lower() + ' V1.02  ', 'prefix ' + name + '-serial'):
                 with self.subTest(text=text):
-                    self.assertIs(factory._match_bluetooth_hardware(text),
-                                  factory._hardware_by_product_id(product))
+                    self.assertEqual(factory._match_bluetooth_hardware(text),
+                                     factory._hardware_by_product_id(product))
                     self.assertIsNotNone(factory._match_bluetooth_hardware(text))
 
     def test_bluetooth_global_pattern_priority_not_text_position(self):
@@ -120,18 +135,18 @@ class DeviceBaselineTest(unittest.TestCase):
             ('CAMEO 5 PLUS CAMEO 5 ALPHA', 0x0001),
         ]:
             with self.subTest(text=text):
-                self.assertIs(factory._match_bluetooth_hardware(text),
-                              factory._hardware_by_product_id(product))
+                self.assertEqual(factory._match_bluetooth_hardware(text),
+                                 factory._hardware_by_product_id(product))
 
     def test_bluetooth_unknown_and_unanchored_matches(self):
         for text in (None, '', '   ', 'unknown model', 'CAMEO 2', 'PORTRAIT 1', 'CAMEO  4'):
             with self.subTest(text=text):
                 self.assertIsNone(factory._match_bluetooth_hardware(text))
         # Current regexes have no word or number boundaries.
-        self.assertIs(factory._match_bluetooth_hardware('notcameo 50'),
-                      factory._hardware_by_product_id(0x1140))
-        self.assertIs(factory._match_bluetooth_hardware('PORTRAIT40'),
-                      factory._hardware_by_product_id(0x113f))
+        self.assertEqual(factory._match_bluetooth_hardware('notcameo 50'),
+                         factory._hardware_by_product_id(0x1140))
+        self.assertEqual(factory._match_bluetooth_hardware('PORTRAIT40'),
+                         factory._hardware_by_product_id(0x113f))
 
 
 class UsbLookupBaselineTest(unittest.TestCase):
@@ -153,13 +168,15 @@ class UsbLookupBaselineTest(unittest.TestCase):
         return connection.hardware, result, calls
 
     def test_each_usb_pair_and_scan_order(self):
-        for index, (name, vendor, product, _) in enumerate(DEVICE_SNAPSHOT):
+        for index, (name, vendor, product, fields) in enumerate(DEVICE_SNAPSHOT):
             with self.subTest(device=name):
                 device = mock.MagicMock(bus=1, address=2)
                 device.is_kernel_driver_active.return_value = False
                 hardware, found, calls = self.find_device({(vendor, product): device})
                 self.assertIs(found, device)
-                self.assertIs(hardware, factory.DEVICE[index])
+                self.assertIsInstance(hardware, factory.DeviceDefinition)
+                self.assertEqual(hardware_values(hardware),
+                                 hardware_values(snapshot_definition(name, vendor, product, fields)))
                 self.assertEqual(calls, [dict(idVendor=v, idProduct=p)
                                          for _, v, p, _ in DEVICE_SNAPSHOT[:index + 1]])
 
@@ -170,7 +187,10 @@ class UsbLookupBaselineTest(unittest.TestCase):
         hardware, found, calls = self.find_device({(0x0b4d, 0x111d): last,
                                                    (0x0b4d, 0x1123): first})
         self.assertIs(found, first)
-        self.assertIs(hardware, factory.DEVICE[0])
+        name, vendor, product, fields = DEVICE_SNAPSHOT[0]
+        self.assertIsInstance(hardware, factory.DeviceDefinition)
+        self.assertEqual(hardware_values(hardware),
+                         hardware_values(snapshot_definition(name, vendor, product, fields)))
         self.assertEqual(calls, [{'idVendor': 0x0b4d, 'idProduct': 0x1123}])
 
     def test_cross_vendor_product_collision_uses_unknown_usb_fallback(self):
@@ -178,9 +198,9 @@ class UsbLookupBaselineTest(unittest.TestCase):
         device.is_kernel_driver_active.return_value = False
         hardware, found, calls = self.find_device({(0x0b4d, 0x0001): device})
         self.assertIs(found, device)
-        self.assertEqual(hardware, {'name': 'Unknown Graphtec device  0x0001',
-                                    'vendor_id': 0x0b4d, 'product_id': 0x0001})
-        self.assertEqual(factory._hardware_by_product_id(0x0001)['name'],
+        self.assertEqual(hardware, factory.DeviceDefinition(
+            name='Unknown Graphtec device  0x0001', vendor_id=0x0b4d, product_id=0x0001))
+        self.assertEqual(factory._hardware_by_product_id(0x0001).name,
                          'Silhouette_Cameo5_Alpha')
         self.assertEqual(calls[-1], {'idVendor': 0x0b4d})
         self.assertEqual(len(calls), len(DEVICE_SNAPSHOT) + 1)
@@ -188,7 +208,7 @@ class UsbLookupBaselineTest(unittest.TestCase):
     def test_no_device_uses_dummy_after_fallback(self):
         hardware, found, calls = self.find_device({})
         self.assertIsNone(found)
-        self.assertEqual(hardware, {'name': 'Crashtest Dummy Device'})
+        self.assertEqual(hardware, factory.DeviceDefinition(name='Crashtest Dummy Device'))
         self.assertEqual(calls[-1], {'idVendor': 0x0b4d})
         self.assertEqual(len(calls), len(DEVICE_SNAPSHOT) + 1)
 

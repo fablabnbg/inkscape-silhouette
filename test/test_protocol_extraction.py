@@ -7,7 +7,7 @@ import unittest
 from unittest import mock
 
 from silhouette import Graphtec
-from silhouette.DeviceFactory import ConnectionResult
+from silhouette.DeviceFactory import ConnectionResult, DeviceDefinition
 from silhouette.GraphtecProtocol import GraphtecProtocol
 from test.test_protocol_baseline import FakeTransport, cutter_with
 
@@ -115,7 +115,7 @@ class ProtocolExtractionTest(unittest.TestCase):
         transport.close = mock.Mock()
         transcript = io.BytesIO()
         log = io.StringIO()
-        hardware = {'name': 'CAMEO 5', 'width_mm': 300}
+        hardware = DeviceDefinition(vendor_id=0, product_id=0, name='CAMEO 5', width_mm=300)
         with mock.patch.object(Graphtec, 'DeviceConnectionFactory') as factory_class:
             factory = factory_class.return_value
             factory.connect.return_value = ConnectionResult(transport, None, None, 'Bluetooth')

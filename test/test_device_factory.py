@@ -9,42 +9,68 @@ from silhouette import Graphtec
 
 
 class DeviceFactoryTest(unittest.TestCase):
-    def test_device_table_preserves_usb_order_and_identity(self):
-        self.assertEqual([entry.hardware for entry in factory.DEVICE_TABLE], factory.DEVICE)
+    def test_device_table_is_the_hardware_source(self):
+        self.assertFalse(hasattr(factory, 'DEVICE'))
         for entry in factory.DEVICE_TABLE:
-            hardware = entry.hardware
-            self.assertIs(factory._hardware_by_product_id(hardware['product_id']), hardware)
+            with self.subTest(device=entry.name):
+                self.assertIsInstance(entry, factory.DeviceDefinition)
+                self.assertEqual(factory._hardware_by_product_id(entry.product_id), entry)
+
+    def test_named_fields_preserve_optional_hardware_values(self):
+        entry = factory.DeviceDefinition(vendor_id=1, product_id=2, name='test',
+                                         margin_left_mm=0.0, regmark=False, cameo4=True)
+        self.assertEqual(entry.margin_left_mm, 0.0)
+        self.assertFalse(entry.regmark)
+        self.assertTrue(entry.cameo4)
+        self.assertIsNone(entry.width_mm)
+        legacy = next(device for device in factory.DEVICE_TABLE if device.name == 'Silhouette_SD_1')
+        for field in ('width_mm', 'length_mm', 'margin_left_mm', 'margin_top_mm',
+                      'regmark', 'quadregmarks', 'max_pressure'):
+            with self.subTest(field=field):
+                self.assertIsNone(getattr(legacy, field))
+        cameo2 = next(device for device in factory.DEVICE_TABLE if device.name == 'Silhouette_Cameo2')
+        self.assertEqual(cameo2.margin_left_mm, 0.0)
+        self.assertFalse(cameo2.cameo4)
+        unknown = factory.DeviceDefinition(name='unknown')
+        self.assertIsNone(unknown.vendor_id)
+        self.assertIsNone(unknown.product_id)
+        self.assertEqual(factory.DeviceDefinition().name, '')
+
+    def test_product_lookup_returns_immutable_definition(self):
+        entry = factory.DEVICE_TABLE[0]
+        lookup = factory._hardware_by_product_id(entry.product_id)
+        self.assertEqual(lookup, entry)
+        with self.assertRaises(AttributeError):
+            lookup.name = 'changed'
+        self.assertEqual(factory._hardware_by_product_id(entry.product_id), entry)
 
     def test_product_lookup_returns_first_collision_regardless_of_vendor(self):
-        first = {'vendor_id': 1, 'product_id': 7, 'name': 'first'}
-        second = {'vendor_id': 2, 'product_id': 7, 'name': 'second'}
+        first = factory.DeviceDefinition(vendor_id=1, product_id=7, name='first')
+        second = factory.DeviceDefinition(vendor_id=2, product_id=7, name='second')
         for devices in ([first, second], [second, first]):
-            with mock.patch.object(factory, 'DEVICE', devices):
-                self.assertIs(factory._hardware_by_product_id(7), devices[0])
+            with mock.patch.object(factory, 'DEVICE_TABLE', devices):
+                self.assertEqual(factory._hardware_by_product_id(7), devices[0])
                 self.assertIsNone(factory._hardware_by_product_id(8))
 
-    def test_capabilities_follow_table_for_all_products(self):
-        for capability in ('cameo4', 'cameo3_on', 'two_tools', 'autoblade_depth'):
-            for entry in factory.DEVICE_TABLE:
-                product = entry.hardware['product_id']
-                with self.subTest(capability=capability, product=product):
-                    self.assertEqual(factory.has_capability(product, capability),
-                                     getattr(entry, capability))
-            self.assertFalse(factory.has_capability(None, capability))
-        self.assertFalse(factory.has_capability(factory.PRODUCT_ID_SILHOUETTE_PORTRAIT3, 'two_tools'))
-        self.assertFalse(factory.has_capability(factory.PRODUCT_ID_SILHOUETTE_PORTRAIT4, 'two_tools'))
-        self.assertTrue(factory.has_capability(factory.PRODUCT_ID_SILHOUETTE_PORTRAIT2, 'autoblade_depth'))
-        self.assertTrue(factory.has_capability(factory.PRODUCT_ID_SILHOUETTE_CAMEO3, 'two_tools'))
+    def test_model_capability_fields(self):
+        portrait3 = factory._hardware_by_product_id(factory.PRODUCT_ID_SILHOUETTE_PORTRAIT3)
+        portrait4 = factory._hardware_by_product_id(factory.PRODUCT_ID_SILHOUETTE_PORTRAIT4)
+        portrait2 = factory._hardware_by_product_id(factory.PRODUCT_ID_SILHOUETTE_PORTRAIT2)
+        cameo3 = factory._hardware_by_product_id(factory.PRODUCT_ID_SILHOUETTE_CAMEO3)
+        self.assertFalse(portrait3.two_tools)
+        self.assertFalse(portrait4.two_tools)
+        self.assertTrue(portrait2.autoblade_depth)
+        self.assertTrue(cameo3.two_tools)
 
-    def test_capability_queries_follow_current_table(self):
-        product = factory.PRODUCT_ID_SILHOUETTE_CAMEO4
+    def test_capabilities_follow_selected_hardware(self):
         cutter = Graphtec.SilhouetteCameo.__new__(Graphtec.SilhouetteCameo)
-        cutter.hardware = {'product_id': product, 'name': 'test'}
+        cutter.hardware = factory._hardware_by_product_id(factory.PRODUCT_ID_SILHOUETTE_CAMEO4)
         cutter.commands = None
         self.assertTrue(cutter.supports_interrupts())
         with mock.patch.object(factory, 'DEVICE_TABLE', []):
-            self.assertFalse(factory.has_capability(product, 'cameo4'))
-            self.assertFalse(cutter.supports_interrupts())
+            self.assertTrue(cutter.supports_interrupts())
+        cutter.hardware = cutter.hardware._replace(cameo4=False)
+        self.assertFalse(cutter.supports_interrupts())
 
     def test_bluetooth_priorities_are_global_and_unique(self):
         priorities = [priority for entry in factory.DEVICE_TABLE
@@ -56,8 +82,8 @@ class DeviceFactoryTest(unittest.TestCase):
             ('cameo 5 cameo 5 alpha plus', factory.PRODUCT_ID_SILHOUETTE_CAMEO5ALPHA_PLUS),
         ):
             with self.subTest(text=text):
-                self.assertIs(factory._match_bluetooth_hardware(text),
-                              factory._hardware_by_product_id(product))
+                self.assertEqual(factory._match_bluetooth_hardware(text),
+                                 factory._hardware_by_product_id(product))
         self.assertIsNone(factory._match_bluetooth_hardware('unknown'))
 
     def test_each_bluetooth_model_resolves_to_the_usb_entry_on_both_transports(self):
@@ -87,29 +113,31 @@ class DeviceFactoryTest(unittest.TestCase):
                          mock.patch.object(Graphtec.SilhouetteCameo, 'get_version',
                                            return_value='  ' + model.lower() + ' V1.02  '):
                         cutter = Graphtec.SilhouetteCameo(log=io.StringIO(), **options)
-                    self.assertIs(cutter.hardware, expected)
+                    self.assertEqual(cutter.hardware, expected)
                     cutter.__del__()
                     cutter.transport = None
 
-    def test_unknown_usb_vendor_collision_retains_product_capability_behavior(self):
+    def test_unknown_usb_vendor_collision_does_not_inherit_capabilities(self):
         cutter = Graphtec.SilhouetteCameo.__new__(Graphtec.SilhouetteCameo)
-        cutter.hardware = {'vendor_id': factory.VENDOR_ID_GRAPHTEC,
-                           'product_id': factory.PRODUCT_ID_SILHOUETTE_CAMEO5ALPHA,
-                           'name': 'Unknown Graphtec device'}
+        cutter.hardware = factory.DeviceDefinition(
+            vendor_id=factory.VENDOR_ID_GRAPHTEC,
+            product_id=factory.PRODUCT_ID_SILHOUETTE_CAMEO5ALPHA,
+            name='Unknown Graphtec device')
         cutter.commands = None
-        self.assertTrue(cutter.supports_interrupts())
+        self.assertFalse(cutter.supports_interrupts())
 
     def test_factory_bluetooth_lookup_patch_points(self):
-        hardware = {'product_id': 7, 'vendor_id': 2}
+        entry = factory.DeviceDefinition(product_id=7, vendor_id=2, name='test')
+        hardware = entry
         regex = mock.Mock()
         regex.search.return_value = True
         with mock.patch.object(factory, 're', regex), \
-             mock.patch.object(factory, 'DEVICE', [hardware]), \
+             mock.patch.object(factory, 'DEVICE_TABLE', [entry]), \
              mock.patch.object(factory, 'BLUETOOTH_NAME_TO_PRODUCT_ID', [('TEST', 7)]):
-            self.assertIs(factory._match_bluetooth_hardware(' example '), hardware)
+            self.assertEqual(factory._match_bluetooth_hardware(' example '), hardware)
         regex.search.assert_called_once_with('TEST', 'EXAMPLE')
         with mock.patch.object(factory, '_hardware_by_product_id', return_value=hardware) as lookup:
-            self.assertIs(factory._match_bluetooth_hardware('CAMEO 5'), hardware)
+            self.assertEqual(factory._match_bluetooth_hardware('CAMEO 5'), hardware)
             lookup.assert_called_once_with(factory.PRODUCT_ID_SILHOUETTE_CAMEO5)
 
 

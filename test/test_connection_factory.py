@@ -27,7 +27,7 @@ class ConnectionFactoryTest(unittest.TestCase):
     def make_factory(self, **kwargs):
         dry_run = kwargs.pop('dry_run', False)
         for name, value in kwargs.items():
-            name = {'devices': 'DEVICE', 'platform': 'sys_platform',
+            name = {'devices': 'DEVICE_TABLE', 'platform': 'sys_platform',
                     'usb_transport': 'USBTransport', 'usb_context': 'usb1ctx',
                     'reset_needed': 'usb_reset_needed'}[name]
             patcher = mock.patch.object(factory, name, value, create=True)
@@ -45,7 +45,7 @@ class ConnectionFactoryTest(unittest.TestCase):
 
     def test_connect_uses_own_usb_discovery(self):
         connection = self.make_factory()
-        hardware = {'name': 'test'}
+        hardware = factory.DeviceDefinition(name='test')
         connection.hardware = hardware
         wrapper = mock.Mock()
         with mock.patch.object(connection, 'find_usb_device', return_value=self.device) as find, \
@@ -74,16 +74,16 @@ class ConnectionFactoryTest(unittest.TestCase):
         self.rfcomm.connect.assert_called_once_with('address', 3)
 
     def test_usb_known_order_and_linux_initialization(self):
-        first, second = factory.DEVICE[:2]
+        first, second = factory.DEVICE_TABLE[:2]
         self.usb.core.find.side_effect = [None, self.device]
         self.device.is_kernel_driver_active.return_value = True
         wrapper = mock.Mock()
         result = self.make_factory(devices=[first, second], platform='linux',
                                    usb_transport=wrapper).connect()
         self.assertEqual(self.usb.core.find.call_args_list, [
-            mock.call(idVendor=first['vendor_id'], idProduct=first['product_id']),
-            mock.call(idVendor=second['vendor_id'], idProduct=second['product_id'])])
-        self.assertIs(result.hardware, second)
+            mock.call(idVendor=first.vendor_id, idProduct=first.product_id),
+            mock.call(idVendor=second.vendor_id, idProduct=second.product_id)])
+        self.assertEqual(result.hardware, second)
         self.assertIsNone(result.firmware_label)
         self.assertIs(result.dev, self.device)
         wrapper.assert_called_once_with(self.device, need_interface=False)
@@ -91,15 +91,26 @@ class ConnectionFactoryTest(unittest.TestCase):
         self.device.set_configuration.assert_called_once_with()
         self.device.set_interface_altsetting.assert_called_once_with()
 
+    def test_known_usb_connections_preserve_hardware_definition(self):
+        definition = factory.DEVICE_TABLE[0]
+        self.usb.core.find.return_value = self.device
+        connection = self.make_factory(devices=[definition], platform='linux')
+        first = connection.connect().hardware
+        second = connection.connect().hardware
+        self.assertEqual(first, definition)
+        self.assertEqual(second, definition)
+        self.assertEqual(connection.connect().hardware, definition)
+
     def test_unknown_and_missing_usb(self):
         self.usb.core.find.side_effect = [None, self.device]
-        result = self.make_factory(devices=factory.DEVICE[:1], platform='win32').connect()
-        self.assertEqual(result.hardware['name'], 'Unknown Graphtec device 0x9999')
+        result = self.make_factory(devices=factory.DEVICE_TABLE[:1], platform='win32').connect()
+        self.assertEqual(result.hardware, factory.DeviceDefinition(
+            vendor_id=0x0b4d, product_id=0x9999, name='Unknown Graphtec device 0x9999'))
         self.device.set_configuration.assert_not_called()
         self.usb.core.find.side_effect = None
         self.usb.core.find.return_value = None
         result = self.make_factory(devices=[], dry_run=True, platform='linux').connect()
-        self.assertEqual(result.hardware, {'name': 'Crashtest Dummy Device'})
+        self.assertEqual(result.hardware, factory.DeviceDefinition(name='Crashtest Dummy Device'))
         self.assertIsNone(result.transport)
         self.usb.core.find.side_effect = lambda **kw: [self.device] if kw.get('find_all') else None
         with self.assertRaisesRegex(ValueError, r'Devices: \(0b4d,9999\)'):
@@ -107,21 +118,21 @@ class ConnectionFactoryTest(unittest.TestCase):
 
     def test_no_backend_dry_run(self):
         self.usb.core.find.side_effect = factory.usb.core.NoBackendError('missing')
-        result = self.make_factory(devices=factory.DEVICE[:1], dry_run=True,
+        result = self.make_factory(devices=factory.DEVICE_TABLE[:1], dry_run=True,
                                    platform='linux').connect()
-        self.assertEqual(result.hardware['name'], 'Crashtest Dummy Device')
+        self.assertEqual(result.hardware, factory.DeviceDefinition(name='Crashtest Dummy Device'))
         self.assertEqual(self.usb.core.find.call_count, 2)
 
     def test_no_backend_listing_error_is_not_hidden(self):
         self.usb.core.find.side_effect = factory.usb.core.NoBackendError('missing')
         with self.assertRaises(factory.usb.core.NoBackendError):
-            self.make_factory(devices=factory.DEVICE[:1], platform='linux').connect()
+            self.make_factory(devices=factory.DEVICE_TABLE[:1], platform='linux').connect()
         self.assertEqual(self.usb.core.find.call_count, 3)
 
     def test_configuration_usb_error_is_ignored(self):
         self.usb.core.find.return_value = self.device
         self.device.set_configuration.side_effect = factory.usb.core.USBError('configuration')
-        result = self.make_factory(devices=factory.DEVICE[:1], platform='linux').connect()
+        result = self.make_factory(devices=factory.DEVICE_TABLE[:1], platform='linux').connect()
         self.assertIs(result.dev, self.device)
         self.device.set_interface_altsetting.assert_not_called()
 
@@ -129,7 +140,7 @@ class ConnectionFactoryTest(unittest.TestCase):
         context = mock.Mock()
         context.openByVendorIDAndProductID.return_value = self.device
         wrapper = mock.Mock()
-        f = self.make_factory(devices=factory.DEVICE[:1], platform='darwin',
+        f = self.make_factory(devices=factory.DEVICE_TABLE[:1], platform='darwin',
                               usb_context=context, usb_transport=wrapper)
         result = f.connect()
         self.assertIs(result.dev, self.device)
@@ -151,13 +162,13 @@ class ConnectionFactoryTest(unittest.TestCase):
         self.device.is_kernel_driver_active.side_effect = factory.usb.core.USBError('denied', errno=13)
         stderr = io.StringIO()
         with contextlib.redirect_stderr(stderr), self.assertRaises(SystemExit):
-            self.make_factory(devices=factory.DEVICE[:1], platform='linux').connect()
+            self.make_factory(devices=factory.DEVICE_TABLE[:1], platform='linux').connect()
         self.assertIn('usb.core.USBError:', self.log.getvalue())
         self.assertIn('udev issue', stderr.getvalue())
         self.device.is_kernel_driver_active.side_effect = None
         self.device.reset.side_effect = [factory.usb.core.USBError('reset'), None]
         with mock.patch.object(factory.time, 'sleep') as sleep:
-            self.make_factory(devices=factory.DEVICE[:1], platform='linux', reset_needed=True).connect()
+            self.make_factory(devices=factory.DEVICE_TABLE[:1], platform='linux', reset_needed=True).connect()
         self.assertEqual(self.device.reset.call_count, 2)
         sleep.assert_called_once_with(5)
 
@@ -170,7 +181,7 @@ class ConnectionFactoryTest(unittest.TestCase):
                     self.make_factory().connect(**opts)
                 result = self.make_factory(dry_run=True).connect(**opts)
                 self.assertIsNone(result.transport)
-                self.assertEqual(result.hardware, {'name': 'Crashtest Dummy Device'})
+                self.assertEqual(result.hardware, factory.DeviceDefinition(name='Crashtest Dummy Device'))
                 self.assertIn('continuing dry run', self.log.getvalue())
 
 
@@ -180,7 +191,7 @@ class ConsumerConnectionTest(unittest.TestCase):
         transport = mock.Mock(location='fake')
         connection.connect.return_value = factory.ConnectionResult(
             transport, None, None, 'Bluetooth LE')
-        hardware = {'name': 'Silhouette_Cameo5'}
+        hardware = factory.DeviceDefinition(name='Silhouette_Cameo5')
         connection.identify_bluetooth.return_value = hardware
         log = io.StringIO()
         with mock.patch.object(Graphtec, 'DeviceConnectionFactory', return_value=connection) as factory_class, \
@@ -198,17 +209,17 @@ class ConsumerConnectionTest(unittest.TestCase):
         cutter.transport = None
 
     def test_usb_constructor_uses_factory_discovery(self):
-        hardware = factory.DEVICE[0]
+        definition = factory.DEVICE_TABLE[0]
         device = mock.Mock(bus=1, address=2)
         device.is_kernel_driver_active.return_value = False
         transport = mock.Mock()
-        with mock.patch.object(factory, 'DEVICE', [hardware]), \
+        with mock.patch.object(factory, 'DEVICE_TABLE', [definition]), \
              mock.patch.object(factory, 'sys_platform', 'linux'), \
              mock.patch.object(factory.usb.core, 'find', return_value=device) as find, \
              mock.patch.object(factory, 'USBTransport', return_value=transport):
             cutter = Graphtec.SilhouetteCameo(log=io.StringIO())
-        find.assert_called_once_with(idVendor=hardware['vendor_id'], idProduct=hardware['product_id'])
-        self.assertIs(cutter.hardware, hardware)
+        find.assert_called_once_with(idVendor=definition.vendor_id, idProduct=definition.product_id)
+        self.assertEqual(cutter.hardware, definition)
         self.assertIs(cutter.dev, device)
         self.assertIs(cutter.transport, transport)
         cutter.__del__()
@@ -217,15 +228,15 @@ class ConsumerConnectionTest(unittest.TestCase):
     def test_dry_run_without_device_and_force_override(self):
         with mock.patch.object(factory.usb.core, 'find', return_value=None):
             cutter = Graphtec.SilhouetteCameo(log=io.StringIO(), dry_run=True)
-            self.assertEqual(cutter.hardware, {'name': 'Crashtest Dummy Device'})
+            self.assertEqual(cutter.hardware, factory.DeviceDefinition(name='Crashtest Dummy Device'))
             self.assertIsNone(cutter.transport)
             self.assertTrue(cutter.leftaligned)
             forced = Graphtec.SilhouetteCameo(log=io.StringIO(), dry_run=True,
                                              force_hardware='Silhouette_Cameo5')
-            self.assertEqual(forced.hardware['name'], 'Silhouette_Cameo5')
+            self.assertEqual(forced.hardware.name, 'Silhouette_Cameo5')
 
     def test_factory_retains_hardware_on_platform_initialization_failure(self):
-        hardware = {'name': 'test', 'vendor_id': 1, 'product_id': 2}
+        definition = factory.DeviceDefinition(vendor_id=1, product_id=2, name='test')
         device = mock.Mock(bus=1, address=2)
         context = mock.Mock()
         context.openByVendorIDAndProductID.return_value = device
@@ -233,25 +244,31 @@ class ConsumerConnectionTest(unittest.TestCase):
         device.claimInterface.side_effect = RuntimeError('init')
         for platform in ('linux', 'darwin'):
             with self.subTest(platform=platform), \
-                 mock.patch.object(factory, 'DEVICE', [hardware]), \
+                 mock.patch.object(factory, 'DEVICE_TABLE', [definition]), \
                  mock.patch.object(factory, 'sys_platform', platform), \
                  mock.patch.object(factory, 'usb1ctx', context, create=True), \
                  mock.patch.object(factory.usb.core, 'find', return_value=device):
                 connection = factory.DeviceConnectionFactory(io.StringIO())
                 with self.assertRaisesRegex(RuntimeError, 'init'):
                     connection.connect()
-                self.assertIs(connection.hardware, hardware)
+                self.assertEqual(connection.hardware, definition)
 
     def test_macos_constructor_failure_closes_raw_handle_after_wrap(self):
         device = mock.Mock(bus=1, address=2)
-        hardware = {'name': 'test', 'width_mm': 300}
+        hardware = factory.DeviceDefinition(name='test', width_mm=300)
         transport = mock.Mock()
         result = factory.ConnectionResult(transport, hardware, device)
+
+        class FailingCutter(Graphtec.SilhouetteCameo):
+            def __setattr__(self, name, value):
+                if name == 'dev':
+                    raise RuntimeError('device assignment')
+                super().__setattr__(name, value)
+
         with mock.patch.object(Graphtec, 'sys_platform', 'darwin'), \
-             mock.patch.object(factory.DeviceConnectionFactory, 'connect', return_value=result), \
-             mock.patch.object(Graphtec, 'DEVICE', [{}]):
-            with self.assertRaises(KeyError):
-                Graphtec.SilhouetteCameo(log=io.StringIO())
+             mock.patch.object(factory.DeviceConnectionFactory, 'connect', return_value=result):
+            with self.assertRaisesRegex(RuntimeError, 'device assignment'):
+                FailingCutter(log=io.StringIO())
         transport.close.assert_called_once_with()
         device.close.assert_called_once_with()
 
@@ -259,14 +276,17 @@ class ConsumerConnectionTest(unittest.TestCase):
         device = mock.Mock(bus=1, address=2)
         transport = mock.Mock()
         transport.close.side_effect = RuntimeError('close')
-        hardware = {'name': 'test'}
+        hardware = factory.DeviceDefinition(name='test')
+        definition = factory.DeviceDefinition(vendor_id=1, product_id=2, name='test')
         result = factory.ConnectionResult(transport, hardware, device)
+        log = io.StringIO()
         with mock.patch.object(Graphtec, 'sys_platform', 'darwin'), \
              mock.patch.object(factory.DeviceConnectionFactory, 'connect', return_value=result), \
-             mock.patch.object(Graphtec, 'DEVICE', [hardware]), \
-             mock.patch('builtins.print', side_effect=KeyboardInterrupt):
+             mock.patch.object(factory, 'DEVICE_TABLE', [definition]), \
+             mock.patch('builtins.print', side_effect=KeyboardInterrupt) as print_mock:
             with self.assertRaises(KeyboardInterrupt):
-                Graphtec.SilhouetteCameo(log=io.StringIO(), force_hardware='test')
+                Graphtec.SilhouetteCameo(log=log, force_hardware='test')
+        print_mock.assert_called_once_with('NOTE: Overriding device from test to test', file=log)
         transport.close.assert_called_once_with()
         device.close.assert_called_once_with()
 
@@ -280,7 +300,7 @@ class ConsumerConnectionTest(unittest.TestCase):
             cutter = Graphtec.SilhouetteCameo(log=log, cmdfile=transcript, inc_queries=True,
                                              bluetooth_addr='addr', force_hardware='Silhouette_Portrait2')
         self.assertEqual(transcript.getvalue(), b'FG\x03')
-        self.assertEqual(cutter.hardware['name'], 'Silhouette_Portrait2')
+        self.assertEqual(cutter.hardware.name, 'Silhouette_Portrait2')
         self.assertIn('Overriding device from Silhouette_Cameo5', log.getvalue())
         cutter.__del__()
         cutter.transport = None
@@ -314,10 +334,11 @@ class ConsumerConnectionTest(unittest.TestCase):
                          mock.patch.object(Graphtec.SilhouetteCameo, 'get_version', return_value=firmware):
                         cutter = Graphtec.SilhouetteCameo(log=log, **options)
                     if firmware.startswith('CAMEO'):
-                        self.assertEqual(cutter.hardware['name'], 'Silhouette_Cameo5')
+                        self.assertEqual(cutter.hardware.name, 'Silhouette_Cameo5')
                         self.assertIn("Silhouette_Cameo5 (firmware 'CAMEO 5 V1.0') connected on fake", log.getvalue())
                     else:
-                        self.assertEqual(cutter.hardware['name'], f'Unknown {label} Graphtec device (mystery)')
+                        self.assertEqual(cutter.hardware, factory.DeviceDefinition(
+                            name=f'Unknown {label} Graphtec device (mystery)'))
                         self.assertIn(f"Connected to unrecognized {label} device (firmware ' mystery ') on fake;", log.getvalue())
                     cutter.__del__()
                     cutter.transport = None
@@ -328,7 +349,7 @@ class ConsumerConnectionTest(unittest.TestCase):
         with mock.patch.object(factory.BLETransport, 'connect', return_value=transport), \
              mock.patch.object(Graphtec.SilhouetteCameo, 'get_version', side_effect=OSError('query')):
             cutter = Graphtec.SilhouetteCameo(log=log, bluetooth_le=True)
-        self.assertEqual(cutter.hardware['name'], 'Unknown Bluetooth LE Graphtec device')
+        self.assertEqual(cutter.hardware, factory.DeviceDefinition(name='Unknown Bluetooth LE Graphtec device'))
         self.assertIn('Bluetooth LE firmware version query failed: query', log.getvalue())
         transport.close.assert_not_called()
         cutter.__del__()
@@ -340,7 +361,7 @@ class ConsumerConnectionTest(unittest.TestCase):
         with mock.patch.object(factory.BLETransport, 'connect', return_value=transport), \
              mock.patch.object(Graphtec.SilhouetteCameo, 'get_version', return_value='unknown'):
             cutter = Graphtec.SilhouetteCameo(log=io.StringIO(), bluetooth_name='CAMEO 5')
-        self.assertEqual(cutter.hardware['name'], 'Unknown Bluetooth LE Graphtec device (unknown)')
+        self.assertEqual(cutter.hardware, factory.DeviceDefinition(name='Unknown Bluetooth LE Graphtec device (unknown)'))
         cutter.__del__()
         cutter.transport = None
 

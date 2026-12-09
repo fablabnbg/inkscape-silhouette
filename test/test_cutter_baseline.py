@@ -9,6 +9,7 @@ import io
 import unittest
 from unittest.mock import patch
 
+from silhouette import DeviceFactory as factory
 from silhouette import Graphtec
 from silhouette.DeviceFactory import ConnectionResult
 from silhouette.Transport import Transport
@@ -38,12 +39,15 @@ class FakeTransport(Transport):
 
 
 def make_cutter(name, tool_setup=b'2,2\x03', dummy=False):
-    hardware = next((dict(device) for device in Graphtec.DEVICE
-                     if device['name'] == name), {'name': name})
+    if name in ('Unknown Graphtec device', 'Crashtest Dummy Device'):
+        hardware = factory.DeviceDefinition(name=name)
+    else:
+        hardware = next(device for device in factory.DEVICE_TABLE
+                        if device.name == name)
     transport = None if dummy else FakeTransport(tool_setup)
     # Replace discovery only; initialize both cutter and protocol normally.
-    with patch.object(Graphtec, 'DeviceConnectionFactory') as factory:
-        factory.return_value.connect.return_value = ConnectionResult(
+    with patch.object(Graphtec, 'DeviceConnectionFactory') as factory_class:
+        factory_class.return_value.connect.return_value = ConnectionResult(
             transport=transport, hardware=hardware, dev=None)
         return Graphtec.SilhouetteCameo(log=io.StringIO(), cmdfile=io.BytesIO(),
                                        inc_queries=True, dry_run=dummy)

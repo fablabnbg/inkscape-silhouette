@@ -1,10 +1,8 @@
 """Known device identities and protocol capabilities.
 
-Device definitions are in USB scan order. Feature order and Bluetooth pattern
-priority are independent of scan order, and reflect the legacy public lists.
-The table supplies initial values for the legacy lists. Those lists remain mutable
-runtime views for compatibility; changing one does not regenerate the others or
-the table. Hardware dictionaries are shared and retain their original public keys.
+Device definitions are in USB scan order. Bluetooth pattern priority is
+independent of scan order. Hardware is represented by device definitions,
+including unknown and dry-run devices.
 """
 
 import os
@@ -106,89 +104,258 @@ PRODUCT_ID_SILHOUETTE_PORTRAIT4 = 0x113F
 
 
 class DeviceDefinition(NamedTuple):
-    hardware: dict
-    cameo4: bool
-    cameo3_on: bool
-    two_tools: bool
-    autoblade_depth: bool
-    feature_order: int
-    bluetooth_patterns: tuple
+    vendor_id: int | None = None
+    product_id: int | None = None
+    name: str = ""
+    width_mm: float | None = None
+    length_mm: float | None = None
+    margin_left_mm: float | None = None
+    margin_top_mm: float | None = None
+    regmark: bool | None = None
+    quadregmarks: bool | None = None
+    max_pressure: int | None = None
+    cameo4: bool = False
+    cameo3_on: bool = False
+    two_tools: bool = False
+    autoblade_depth: bool = False
+    bluetooth_patterns: tuple = ()
+
 
 
 # CAUTION: keep hardware entries in sync with sendto_silhouette.inx.
-# Bluetooth patterns are (global priority, regex) pairs. Feature order is
-# separate from USB order because the compatibility lists append older models.
+# Bluetooth patterns are (global priority, regex) pairs.
 DEVICE_TABLE = [
-  DeviceDefinition({'vendor_id': VENDOR_ID_GRAPHTEC, 'product_id': PRODUCT_ID_SILHOUETTE_PORTRAIT, 'name': 'Silhouette_Portrait',
-                    'width_mm': 206, 'length_mm': 3000, 'regmark': True},
-                   False, False, False, False, 12, ()),
-  DeviceDefinition({'vendor_id': VENDOR_ID_GRAPHTEC, 'product_id': PRODUCT_ID_SILHOUETTE_PORTRAIT2, 'name': 'Silhouette_Portrait2',
-                    'width_mm': 203, 'length_mm': 3000, 'regmark': True},
-                   False, False, False, True, 11, ((11, r'PORTRAIT ?2'),)),
-  DeviceDefinition({'vendor_id': VENDOR_ID_GRAPHTEC, 'product_id': PRODUCT_ID_SILHOUETTE_PORTRAIT3, 'name': 'Silhouette_Portrait3',
-                    'width_mm': 203, 'length_mm': 18290, 'regmark': True},
-                   True, True, False, True, 8, ((10, r'PORTRAIT ?3'),)),
-  DeviceDefinition({'vendor_id': VENDOR_ID_GRAPHTEC, 'product_id': PRODUCT_ID_SILHOUETTE_PORTRAIT4, 'name': 'Silhouette_Portrait4',
-                    'width_mm': 216, 'length_mm': 18290, 'regmark': True},
-                   True, True, False, True, 9, ((9, r'PORTRAIT ?4'),)),
-  DeviceDefinition({'vendor_id': VENDOR_ID_GRAPHTEC, 'product_id': PRODUCT_ID_SILHOUETTE_CAMEO_PRO_MK_II, 'name': 'Silhouette_Cameo_Pro_MK-II',
-                    'width_mm': 609, 'length_mm': 18290, 'regmark': True, 'quadregmarks': True},
-                   True, True, True, True, 5, ((4, 'CAMEO PRO MARK2'),)),
-  DeviceDefinition({'vendor_id': VENDOR_ID_GRAPHTEC, 'product_id': PRODUCT_ID_SILHOUETTE_CAMEO, 'name': 'Silhouette_Cameo',
-                    'width_mm': 304, 'length_mm': 3000, 'margin_left_mm': 9.0, 'margin_top_mm': 1.0, 'regmark': True},
-                   False, False, False, False, 12, ()),
-  DeviceDefinition({'vendor_id': VENDOR_ID_GRAPHTEC, 'product_id': PRODUCT_ID_SILHOUETTE_CAMEO2, 'name': 'Silhouette_Cameo2',
-                    'width_mm': 304, 'length_mm': 3000, 'margin_left_mm': 0.0, 'margin_top_mm': 0.0, 'regmark': True},
-                   False, False, False, False, 12, ()),
-  DeviceDefinition({'vendor_id': VENDOR_ID_GRAPHTEC, 'product_id': PRODUCT_ID_SILHOUETTE_CAMEO3, 'name': 'Silhouette_Cameo3',
-                    'width_mm': 304.8, 'length_mm': 3000, 'margin_left_mm': 0.0, 'margin_top_mm': 0.0, 'regmark': True},
-                   False, True, True, True, 10, ((8, r'CAMEO ?3'),)),
-  DeviceDefinition({'vendor_id': VENDOR_ID_GRAPHTEC, 'product_id': PRODUCT_ID_SILHOUETTE_CAMEO4, 'name': 'Silhouette_Cameo4',
-                    'width_mm': 304.8, 'length_mm': 3000, 'margin_left_mm': 0.0, 'margin_top_mm': 0.0, 'regmark': True},
-                   True, True, True, True, 0, ((7, r'CAMEO ?4'),)),
-  DeviceDefinition({'vendor_id': VENDOR_ID_GRAPHTEC, 'product_id': PRODUCT_ID_SILHOUETTE_CAMEO4PLUS, 'name': 'Silhouette_Cameo4_Plus',
-                    'width_mm': 372, 'length_mm': 3000, 'margin_left_mm': 0.0, 'margin_top_mm': 0.0, 'regmark': True},
-                   True, True, True, True, 1, ((5, 'CAMEO 4 PLUS'),)),
-  DeviceDefinition({'vendor_id': VENDOR_ID_GRAPHTEC, 'product_id': PRODUCT_ID_SILHOUETTE_CAMEO4PRO, 'name': 'Silhouette_Cameo4_Pro',
-                    'width_mm': 600, 'length_mm': 3000, 'margin_left_mm': 0.0, 'margin_top_mm': 0.0, 'regmark': True},
-                   True, True, True, True, 2, ((6, 'CAMEO 4 PRO'),)),
-  DeviceDefinition({'vendor_id': VENDOR_ID_GRAPHTEC, 'product_id': PRODUCT_ID_SILHOUETTE_CAMEO5, 'name': 'Silhouette_Cameo5',
-                    'width_mm': 330.2, 'length_mm': 3000, 'margin_left_mm': 0.0, 'margin_top_mm': 0.0, 'regmark': True},
-                   True, True, True, True, 3, ((3, 'CAMEO 5'),)),
-  DeviceDefinition({'vendor_id': VENDOR_ID_GRAPHTEC, 'product_id': PRODUCT_ID_SILHOUETTE_CAMEO5PLUS, 'name': 'Silhouette_Cameo5_Plus',
-                    'width_mm': 372, 'length_mm': 3000, 'margin_left_mm': 0.0, 'margin_top_mm': 0.0, 'regmark': True},
-                   True, True, True, True, 4, ((2, 'CAMEO 5 PLUS'),)),
-  DeviceDefinition({'vendor_id': VENDOR_ID_CAMEO5ALPHA, 'product_id': PRODUCT_ID_SILHOUETTE_CAMEO5ALPHA, 'name': 'Silhouette_Cameo5_Alpha',
-                    'width_mm': 330.2, 'length_mm': 3000, 'margin_left_mm': 0.0, 'margin_top_mm': 0.0, 'regmark': True, 'quadregmarks': True, 'max_pressure': 40},
-                   True, True, True, True, 6, ((1, 'CAMEO 5 ALPHA'),)),
-  DeviceDefinition({'vendor_id': VENDOR_ID_CAMEO5ALPHA, 'product_id': PRODUCT_ID_SILHOUETTE_CAMEO5ALPHA_PLUS, 'name': 'Silhouette_Cameo5_Alpha_Plus',
-                    'width_mm': 372, 'length_mm': 3000, 'margin_left_mm': 0.0, 'margin_top_mm': 0.0, 'regmark': True, 'quadregmarks': True, 'max_pressure': 40},
-                   True, True, True, True, 7, ((0, 'CAMEO 5 ALPHA PLUS'),)),
-  DeviceDefinition({'vendor_id': VENDOR_ID_GRAPHTEC, 'product_id': PRODUCT_ID_CC200_20, 'name': 'Craft_Robo_CC200-20',
-                    'width_mm': 200, 'length_mm': 1000, 'regmark': True},
-                   False, False, False, False, 12, ()),
-  DeviceDefinition({'vendor_id': VENDOR_ID_GRAPHTEC, 'product_id': PRODUCT_ID_CC300_20, 'name': 'Craft_Robo_CC300-20'},
-                   False, False, False, False, 12, ()),
-  DeviceDefinition({'vendor_id': VENDOR_ID_GRAPHTEC, 'product_id': PRODUCT_ID_SILHOUETTE_SD_1, 'name': 'Silhouette_SD_1'},
-                   False, False, False, False, 12, ()),
-  DeviceDefinition({'vendor_id': VENDOR_ID_GRAPHTEC, 'product_id': PRODUCT_ID_SILHOUETTE_SD_2, 'name': 'Silhouette_SD_2'},
-                   False, False, False, False, 12, ()),
+    DeviceDefinition(
+        vendor_id=VENDOR_ID_GRAPHTEC,
+        product_id=PRODUCT_ID_SILHOUETTE_PORTRAIT,
+        name='Silhouette_Portrait',
+        width_mm=206,
+        length_mm=3000,
+        regmark=True,
+    ),
+    DeviceDefinition(
+        vendor_id=VENDOR_ID_GRAPHTEC,
+        product_id=PRODUCT_ID_SILHOUETTE_PORTRAIT2,
+        name='Silhouette_Portrait2',
+        width_mm=203,
+        length_mm=3000,
+        regmark=True,
+        autoblade_depth=True,
+        bluetooth_patterns=((11, r'PORTRAIT ?2'),),
+    ),
+    DeviceDefinition(
+        vendor_id=VENDOR_ID_GRAPHTEC,
+        product_id=PRODUCT_ID_SILHOUETTE_PORTRAIT3,
+        name='Silhouette_Portrait3',
+        width_mm=203,
+        length_mm=18290,
+        regmark=True,
+        cameo4=True,
+        cameo3_on=True,
+        autoblade_depth=True,
+        bluetooth_patterns=((10, r'PORTRAIT ?3'),),
+    ),
+    DeviceDefinition(
+        vendor_id=VENDOR_ID_GRAPHTEC,
+        product_id=PRODUCT_ID_SILHOUETTE_PORTRAIT4,
+        name='Silhouette_Portrait4',
+        width_mm=216,
+        length_mm=18290,
+        regmark=True,
+        cameo4=True,
+        cameo3_on=True,
+        autoblade_depth=True,
+        bluetooth_patterns=((9, r'PORTRAIT ?4'),),
+    ),
+    DeviceDefinition(
+        vendor_id=VENDOR_ID_GRAPHTEC,
+        product_id=PRODUCT_ID_SILHOUETTE_CAMEO_PRO_MK_II,
+        name='Silhouette_Cameo_Pro_MK-II',
+        width_mm=609,
+        length_mm=18290,
+        regmark=True,
+        quadregmarks=True,
+        cameo4=True,
+        cameo3_on=True,
+        two_tools=True,
+        autoblade_depth=True,
+        bluetooth_patterns=((4, 'CAMEO PRO MARK2'),),
+    ),
+    DeviceDefinition(
+        vendor_id=VENDOR_ID_GRAPHTEC,
+        product_id=PRODUCT_ID_SILHOUETTE_CAMEO,
+        name='Silhouette_Cameo',
+        width_mm=304,
+        length_mm=3000,
+        margin_left_mm=9.0,
+        margin_top_mm=1.0,
+        regmark=True,
+    ),
+    DeviceDefinition(
+        vendor_id=VENDOR_ID_GRAPHTEC,
+        product_id=PRODUCT_ID_SILHOUETTE_CAMEO2,
+        name='Silhouette_Cameo2',
+        width_mm=304,
+        length_mm=3000,
+        margin_left_mm=0.0,
+        margin_top_mm=0.0,
+        regmark=True,
+    ),
+    DeviceDefinition(
+        vendor_id=VENDOR_ID_GRAPHTEC,
+        product_id=PRODUCT_ID_SILHOUETTE_CAMEO3,
+        name='Silhouette_Cameo3',
+        width_mm=304.8,
+        length_mm=3000,
+        margin_left_mm=0.0,
+        margin_top_mm=0.0,
+        regmark=True,
+        cameo3_on=True,
+        two_tools=True,
+        autoblade_depth=True,
+        bluetooth_patterns=((8, r'CAMEO ?3'),),
+    ),
+    DeviceDefinition(
+        vendor_id=VENDOR_ID_GRAPHTEC,
+        product_id=PRODUCT_ID_SILHOUETTE_CAMEO4,
+        name='Silhouette_Cameo4',
+        width_mm=304.8,
+        length_mm=3000,
+        margin_left_mm=0.0,
+        margin_top_mm=0.0,
+        regmark=True,
+        cameo4=True,
+        cameo3_on=True,
+        two_tools=True,
+        autoblade_depth=True,
+        bluetooth_patterns=((7, r'CAMEO ?4'),),
+    ),
+    DeviceDefinition(
+        vendor_id=VENDOR_ID_GRAPHTEC,
+        product_id=PRODUCT_ID_SILHOUETTE_CAMEO4PLUS,
+        name='Silhouette_Cameo4_Plus',
+        width_mm=372,
+        length_mm=3000,
+        margin_left_mm=0.0,
+        margin_top_mm=0.0,
+        regmark=True,
+        cameo4=True,
+        cameo3_on=True,
+        two_tools=True,
+        autoblade_depth=True,
+        bluetooth_patterns=((5, 'CAMEO 4 PLUS'),),
+    ),
+    DeviceDefinition(
+        vendor_id=VENDOR_ID_GRAPHTEC,
+        product_id=PRODUCT_ID_SILHOUETTE_CAMEO4PRO,
+        name='Silhouette_Cameo4_Pro',
+        width_mm=600,
+        length_mm=3000,
+        margin_left_mm=0.0,
+        margin_top_mm=0.0,
+        regmark=True,
+        cameo4=True,
+        cameo3_on=True,
+        two_tools=True,
+        autoblade_depth=True,
+        bluetooth_patterns=((6, 'CAMEO 4 PRO'),),
+    ),
+    DeviceDefinition(
+        vendor_id=VENDOR_ID_GRAPHTEC,
+        product_id=PRODUCT_ID_SILHOUETTE_CAMEO5,
+        name='Silhouette_Cameo5',
+        width_mm=330.2,
+        length_mm=3000,
+        margin_left_mm=0.0,
+        margin_top_mm=0.0,
+        regmark=True,
+        cameo4=True,
+        cameo3_on=True,
+        two_tools=True,
+        autoblade_depth=True,
+        bluetooth_patterns=((3, 'CAMEO 5'),),
+    ),
+    DeviceDefinition(
+        vendor_id=VENDOR_ID_GRAPHTEC,
+        product_id=PRODUCT_ID_SILHOUETTE_CAMEO5PLUS,
+        name='Silhouette_Cameo5_Plus',
+        width_mm=372,
+        length_mm=3000,
+        margin_left_mm=0.0,
+        margin_top_mm=0.0,
+        regmark=True,
+        cameo4=True,
+        cameo3_on=True,
+        two_tools=True,
+        autoblade_depth=True,
+        bluetooth_patterns=((2, 'CAMEO 5 PLUS'),),
+    ),
+    DeviceDefinition(
+        vendor_id=VENDOR_ID_CAMEO5ALPHA,
+        product_id=PRODUCT_ID_SILHOUETTE_CAMEO5ALPHA,
+        name='Silhouette_Cameo5_Alpha',
+        width_mm=330.2,
+        length_mm=3000,
+        margin_left_mm=0.0,
+        margin_top_mm=0.0,
+        regmark=True,
+        quadregmarks=True,
+        max_pressure=40,
+        cameo4=True,
+        cameo3_on=True,
+        two_tools=True,
+        autoblade_depth=True,
+        bluetooth_patterns=((1, 'CAMEO 5 ALPHA'),),
+    ),
+    DeviceDefinition(
+        vendor_id=VENDOR_ID_CAMEO5ALPHA,
+        product_id=PRODUCT_ID_SILHOUETTE_CAMEO5ALPHA_PLUS,
+        name='Silhouette_Cameo5_Alpha_Plus',
+        width_mm=372,
+        length_mm=3000,
+        margin_left_mm=0.0,
+        margin_top_mm=0.0,
+        regmark=True,
+        quadregmarks=True,
+        max_pressure=40,
+        cameo4=True,
+        cameo3_on=True,
+        two_tools=True,
+        autoblade_depth=True,
+        bluetooth_patterns=((0, 'CAMEO 5 ALPHA PLUS'),),
+    ),
+    DeviceDefinition(
+        vendor_id=VENDOR_ID_GRAPHTEC,
+        product_id=PRODUCT_ID_CC200_20,
+        name='Craft_Robo_CC200-20',
+        width_mm=200,
+        length_mm=1000,
+        regmark=True,
+    ),
+    DeviceDefinition(
+        vendor_id=VENDOR_ID_GRAPHTEC,
+        product_id=PRODUCT_ID_CC300_20,
+        name='Craft_Robo_CC300-20',
+    ),
+    DeviceDefinition(
+        vendor_id=VENDOR_ID_GRAPHTEC,
+        product_id=PRODUCT_ID_SILHOUETTE_SD_1,
+        name='Silhouette_SD_1',
+    ),
+    DeviceDefinition(
+        vendor_id=VENDOR_ID_GRAPHTEC,
+        product_id=PRODUCT_ID_SILHOUETTE_SD_2,
+        name='Silhouette_SD_2',
+    ),
 ]
 
-DEVICE = [entry.hardware for entry in DEVICE_TABLE]
 
 
-def _products_with(capability):
-    return [
-        entry.hardware["product_id"]
-        for entry in sorted(DEVICE_TABLE, key=lambda entry: entry.feature_order)
-        if getattr(entry, capability)
-    ]
 
 BLUETOOTH_NAME_TO_PRODUCT_ID = [
     (pattern, product_id)
     for priority, pattern, product_id in sorted(
-        (priority, pattern, entry.hardware["product_id"])
+        (priority, pattern, entry.product_id)
         for entry in DEVICE_TABLE
         for priority, pattern in entry.bluetooth_patterns
     )
@@ -196,9 +363,9 @@ BLUETOOTH_NAME_TO_PRODUCT_ID = [
 
 def _hardware_by_product_id(product_id):
     """Return the first product ID match, regardless of vendor (legacy behavior)."""
-    for hardware in DEVICE:
-        if hardware.get("product_id") == product_id:
-            return hardware
+    for definition in DEVICE_TABLE:
+        if definition.product_id == product_id:
+            return definition
     return None
 
 def _match_bluetooth_hardware(model_string):
@@ -211,9 +378,6 @@ def _match_bluetooth_hardware(model_string):
             return _hardware_by_product_id(product_id)
     return None
 
-def has_capability(product_id, capability) -> bool:
-    """Use the current product lists, including for unknown cross-vendor devices."""
-    return product_id in _products_with(capability)
 
 
 class ConnectionResult(NamedTuple):
@@ -225,7 +389,7 @@ class ConnectionResult(NamedTuple):
     """
 
     transport: object
-    hardware: object
+    hardware: DeviceDefinition | None
     dev: object
     firmware_label: str | None = None
 
@@ -245,7 +409,7 @@ def connection_kind(
 
 class DeviceConnectionFactory:
     """Open byte transports without issuing protocol queries."""
-
+    hardware: DeviceDefinition|None
     def __init__(self, log, dry_run=False):
         self.log = log
         self.dry_run = dry_run
@@ -259,7 +423,7 @@ class DeviceConnectionFactory:
         returned device; on macOS a failed interface claim closes the handle."""
         dev = None
 
-        for hardware in DEVICE:
+        for definition in DEVICE_TABLE:
             try:
                 if sys_platform.startswith("win"):
                     print(
@@ -267,22 +431,22 @@ class DeviceConnectionFactory:
                         file=self.log,
                     )
                     dev = usb.core.find(
-                        idVendor=hardware["vendor_id"], idProduct=hardware["product_id"]
+                        idVendor=definition.vendor_id, idProduct=definition.product_id
                     )
 
                 elif sys_platform.startswith("darwin"):
                     dev = usb1ctx.openByVendorIDAndProductID(
-                        hardware["vendor_id"], hardware["product_id"]
+                        definition.vendor_id, definition.product_id
                     )
 
                 else:  # linux
                     dev = usb.core.find(
-                        idVendor=hardware["vendor_id"], idProduct=hardware["product_id"]
+                        idVendor=definition.vendor_id, idProduct=definition.product_id
                     )
             except usb.core.NoBackendError:
                 dev = None
             if dev:
-                self.hardware = hardware
+                self.hardware = definition
                 break
 
         if dev is None:
@@ -290,22 +454,22 @@ class DeviceConnectionFactory:
                 if sys_platform.startswith("win"):
                     print("device fallback under windows not tested. Help adding code!", file=self.log)
                     dev = usb.core.find(idVendor=VENDOR_ID_GRAPHTEC)
-                    self.hardware = {"name": "Unknown Graphtec device"}
-                    if dev:
-                        self.hardware["name"] += f" 0x{dev.idProduct:04x}"
-                        self.hardware["product_id"] = dev.idProduct
-                        self.hardware["vendor_id"] = dev.idVendor
+                    self.hardware = DeviceDefinition(
+                        name=f"Unknown Graphtec device 0x{dev.idProduct:04x}" if dev else "Unknown Graphtec device",
+                        product_id=dev.idProduct if dev else None,
+                        vendor_id=dev.idVendor if dev else None,
+                    )
 
                 elif sys_platform.startswith("darwin"):
                     print("device fallback under macosx not implemented. Help adding code!", file=self.log)
 
                 else:  # linux
                     dev = usb.core.find(idVendor=VENDOR_ID_GRAPHTEC)
-                    self.hardware = {"name": "Unknown Graphtec device "}
-                    if dev:
-                        self.hardware["name"] += f" 0x{dev.idProduct:04x}"
-                        self.hardware["product_id"] = dev.idProduct
-                        self.hardware["vendor_id"] = dev.idVendor
+                    self.hardware = DeviceDefinition(
+                        name=f"Unknown Graphtec device  0x{dev.idProduct:04x}" if dev else "Unknown Graphtec device ",
+                        product_id=dev.idProduct if dev else None,
+                        vendor_id=dev.idVendor if dev else None,
+                    )
             except usb.core.NoBackendError:
                 dev = None
 
@@ -315,7 +479,7 @@ class DeviceConnectionFactory:
                     "No device detected; continuing dry run with dummy device",
                     file=self.log,
                 )
-                self.hardware = {"name": "Crashtest Dummy Device"}
+                self.hardware = DeviceDefinition(name="Crashtest Dummy Device")
                 return None
             else:
                 msg = ""
@@ -340,7 +504,7 @@ Devices: {msg}""")
                 dev_addr = -1
 
             print(
-                f"{self.hardware['name']!s} found on usb bus={int(dev_bus)} addr={int(dev_addr)}",
+                f"{self.hardware.name!s} found on usb bus={int(dev_bus)} addr={int(dev_addr)}",
                 file=self.log,
             )
 
@@ -373,7 +537,7 @@ Devices: {msg}""")
 If you are not running as root, this might be a udev issue.
 Try a file /etc/udev/rules.d/99-graphtec-silhouette.rules
 with the following example syntax:
-SUBSYSTEM=="usb", ATTR{{idVendor}}=="{self.hardware["vendor_id"]:04x}", ATTR{{idProduct}}=="{self.hardware["product_id"]:04x}", MODE="666"
+SUBSYSTEM=="usb", ATTR{{idVendor}}=="{self.hardware.vendor_id:04x}", ATTR{{idProduct}}=="{self.hardware.product_id:04x}", MODE="666"
 
 Then run 'sudo udevadm trigger' to load this file.
 
@@ -458,7 +622,7 @@ Alternatively, you can add yourself to group 'lp' and logout/login."""
                     file=self.log,
                 )
                 return ConnectionResult(
-                    None, {"name": "Crashtest Dummy Device"}, None
+                    None, DeviceDefinition(name="Crashtest Dummy Device"), None
                 )
             raise ValueError(
                 f"Could not open {label} connection to {selector!s}: {e!s}"
@@ -470,13 +634,14 @@ Alternatively, you can add yourself to group 'lp' and logout/login."""
         hardware = _match_bluetooth_hardware(model)
         if hardware is not None:
             print(
-                f"{hardware['name']!s} (firmware '{model!s}') connected on {location!s}",
+                f"{hardware.name!s} (firmware '{model!s}') connected on {location!s}",
                 file=self.log,
             )
         else:
-            hardware = {"name": f"Unknown {label} Graphtec device"}
+            name = f"Unknown {label} Graphtec device"
             if model:
-                hardware["name"] += f" ({model.strip()!s})"
+                name += f" ({model.strip()!s})"
+            hardware = DeviceDefinition(name=name)
             print(
                 f"""Connected to unrecognized {label} device (firmware '{model!s}') on {location!s};
 use --force_hardware to select the model.""",

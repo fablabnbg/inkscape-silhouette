@@ -427,7 +427,7 @@ class CameoOverBLETest(BLEFakeStackMixin, unittest.TestCase):
                 bluetooth_name="MISSING",
             )
         self.assertIsNone(dev.transport)
-        self.assertEqual(dev.hardware["name"], "Crashtest Dummy Device")
+        self.assertEqual(dev.hardware.name, "Crashtest Dummy Device")
 
 
 if __name__ == "__main__":

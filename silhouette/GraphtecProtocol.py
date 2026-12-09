@@ -13,7 +13,7 @@ import math
 import sys
 import time
 
-from silhouette.JobControl import JobCancelled, JobControl
+from silhouette.JobControl import JobCancelled
 
 # End Of Text - marks the end of a command
 CMD_ETX = b'\x03'

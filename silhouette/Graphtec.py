@@ -77,12 +77,11 @@ CAMEO_MATS = {
   'portrait_8_5x12':  ('11',   12,   8.5)
 }
 
+from silhouette import DeviceFactory
 from silhouette.DeviceFactory import (
-    DEVICE,
     PRODUCT_ID_SILHOUETTE_CAMEO3,
     PRODUCT_ID_SILHOUETTE_PORTRAIT2,
     DeviceConnectionFactory,
-    has_capability,
     sys_platform,
 )
 from silhouette.GraphtecProtocol import (
@@ -224,7 +223,7 @@ class SilhouetteCameo(GraphtecProtocol):
         chunks then cover at most job_chunk_mm of tool travel, so that the
         device reacts quickly even on long strokes.
         """
-        self.leftaligned = False  # True: only works for DEVICE with known hardware.width_mm
+        self.leftaligned = False  # True: only works for hardware with known width_mm
 
         super().__init__(log, cmdfile, inc_queries, dry_run, progress_cb, job_control)
         self.job_control = job_control
@@ -250,18 +249,18 @@ class SilhouetteCameo(GraphtecProtocol):
                     print(f"{result.firmware_label} firmware version query failed: {e!s}", file=self.log)
                 self.hardware = factory.identify_bluetooth(model, result.firmware_label, self.transport.location)
 
-            for hardware in DEVICE:
-                if hardware["name"] == force_hardware:
+            for definition in DeviceFactory.DEVICE_TABLE:
+                if definition.name == force_hardware:
                     print(
-                        f"NOTE: Overriding device from {self.hardware.get('name', 'None')} to {hardware['name']}",
+                        f"NOTE: Overriding device from {self.hardware.name} to {definition.name}",
                         file=self.log,
                     )
-                    self.hardware = hardware
+                    self.hardware = definition
                     break
 
             self.dev = dev
             self.regmark = False  # not yet implemented. See robocut/Plotter.cpp:446
-            if self.transport is None or "width_mm" in self.hardware:
+            if self.transport is None or self.hardware.width_mm is not None:
                 self.leftaligned = True
             self.enable_sw_clipping = True
             self.clip_fuzz = 0.05
@@ -289,11 +288,11 @@ class SilhouetteCameo(GraphtecProtocol):
             self.commands.close()
 
     def product_id(self):
-        return self.hardware["product_id"] if "product_id" in self.hardware else None
+        return self.hardware.product_id
 
     def supports_interrupts(self) -> bool:
         """True if the device can pause / resume / cancel buffered data."""
-        return has_capability(self.product_id(), "cameo4")
+        return self.hardware.cameo4
 
     def status(self) -> str:
         """Query the device status. This can return one of the three strings
@@ -313,7 +312,7 @@ class SilhouetteCameo(GraphtecProtocol):
     def get_tool_setup(self):
         """gets the type of the tools installed in Cameo 4"""
 
-        if not has_capability(self.product_id(), "cameo4"):
+        if not self.hardware.cameo4:
             return "none"
 
         # tool setup request.
@@ -370,7 +369,7 @@ Failed to write the first 3 bytes. Permissions? inf-wizard?""")
       print("FQ2: '%s'" % resp, file=self.log)
     """
 
-        if has_capability(self.product_id(), "cameo3_on"):
+        if self.hardware.cameo3_on:
             # Unknown: 2 five digit numbers. Probably machine stored calibration offset of the regmark sensor optics
             resp = self.send_receive_command("TB71")
             if resp:
@@ -409,7 +408,7 @@ Failed to write the first 3 bytes. Permissions? inf-wizard?""")
             mediaheight : float
                 height of the media
         """
-        if not has_capability(self.product_id(), "cameo3_on"):
+        if not self.hardware.cameo3_on:
             return
         mat_command = "TG"
 
@@ -428,10 +427,10 @@ Failed to write the first 3 bytes. Permissions? inf-wizard?""")
             self.set_boundary(0, 0, _inch_2_SU(matparms[1]), _inch_2_SU(matparms[2]))
         else:
             bottom = _mm_2_SU(
-                self.hardware["length_mm"] if "length_mm" in self.hardware else mediaheight
+                self.hardware.length_mm if self.hardware.length_mm is not None else mediaheight
             )
             right = _mm_2_SU(
-                self.hardware["width_mm"] if "width_mm" in self.hardware else mediawidth
+                self.hardware.width_mm if self.hardware.width_mm is not None else mediawidth
             )
             self.set_boundary(0, 0, bottom, right)
 
@@ -519,7 +518,7 @@ Failed to write the first 3 bytes. Permissions? inf-wizard?""")
 
             # Silhouette Studio does not appear to issue this command
             if (
-                not has_capability(self.product_id(), "cameo3_on")
+                not self.hardware.cameo3_on
                 and not skip_init
             ):
                 self.send_command(f"FW{int(media)}")
@@ -554,16 +553,16 @@ Failed to write the first 3 bytes. Permissions? inf-wizard?""")
         else:
             current_tool = int(tool_setup.split(",")[toolholder - 1])
 
-        if has_capability(self.product_id(), "two_tools"):
+        if self.hardware.two_tools:
             self.send_command(tool.select())
 
         print(f"toolholder: {toolholder}", file=self.log)
 
         # cameo 4 sets some parameters two times (force, acceleration, Cutter offset)
-        if has_capability(self.product_id(), "cameo4"):
+        if self.hardware.cameo4:
             if pressure is not None:
-                if "max_pressure" in self.hardware:
-                    pressure = min(pressure, self.hardware["max_pressure"])
+                if self.hardware.max_pressure is not None:
+                    pressure = min(pressure, self.hardware.max_pressure)
                 else:
                     pressure = min(pressure, 33)
                 self.send_command(tool.pressure(pressure))
@@ -669,7 +668,7 @@ Failed to write the first 3 bytes. Permissions? inf-wizard?""")
                 else:
                     self.send_command(f"FC{_mm_2_SU(bladediameter)}")
 
-        if has_capability(self.product_id(), "autoblade_depth") and autoblade and depth is not None:
+        if self.hardware.autoblade_depth and autoblade and depth is not None:
             if current_tool not in (
                 None,
                 SILHOUETTE_CAMEO4_TOOL_AUTOBLADE,
@@ -703,7 +702,7 @@ Failed to write the first 3 bytes. Permissions? inf-wizard?""")
             if trackenhancing:
                 self.send_command("FY0")
             else:
-                if has_capability(self.product_id(), "cameo3_on"):
+                if self.hardware.cameo3_on:
                     pass
                 else:
                     self.send_command("FY1")
@@ -712,7 +711,7 @@ Failed to write the first 3 bytes. Permissions? inf-wizard?""")
         # side of media (boundary check?), but next cut run will stall
         # TB50,x: x = 1 landscape mode, x = 0 portrait mode
         if not skip_init:
-            if has_capability(self.product_id(), "cameo3_on"):
+            if self.hardware.cameo3_on:
                 pass
             else:
                 if landscape is not None:
@@ -943,23 +942,18 @@ Failed to write the first 3 bytes. Permissions? inf-wizard?""")
                  pathlist=[[(0,0),(4.5,10),(4.5,20)],[(9,0),(4.5,10)]]
         """
         bbox = {}
-        if margintop is None and "margin_top_mm" in self.hardware:
-            margintop = self.hardware["margin_top_mm"]
-        if marginleft is None and "margin_left_mm" in self.hardware:
-            marginleft = self.hardware["margin_left_mm"]
+        if margintop is None and self.hardware.margin_top_mm is not None:
+            margintop = self.hardware.margin_top_mm
+        if marginleft is None and self.hardware.margin_left_mm is not None:
+            marginleft = self.hardware.margin_left_mm
         if margintop is None:
             margintop = 0
         if marginleft is None:
             marginleft = 0
 
-        # if 'margin_top_mm' in s.hardware:
-        #   print("hardware margin_top_mm = %s" % (s.hardware['margin_top_mm']), file=s.log)
-        # if 'margin_left_mm' in s.hardware:
-        #   print("hardware margin_left_mm = %s" % (s.hardware['margin_left_mm']), file=s.log)
-
-        if self.leftaligned and "width_mm" in self.hardware:
-            # marginleft += s.hardware['width_mm'] - mediawidth  ## FIXME: does not work.
-            mediawidth = self.hardware["width_mm"]
+        if self.leftaligned and self.hardware.width_mm is not None:
+            # marginleft += self.hardware.width_mm - mediawidth  ## FIXME: does not work.
+            mediawidth = self.hardware.width_mm
 
         print(
             f"mediabox: ({marginleft:g},{margintop:g})-({mediawidth:g},{mediaheight:g})",
@@ -981,10 +975,7 @@ Failed to write the first 3 bytes. Permissions? inf-wizard?""")
             if type(offset) != type([]) and type(offset) != type(()):
                 offset = (offset, 0)
 
-        if (
-            not "quadregmarks" in self.hardware
-            or self.hardware["quadregmarks"] == False
-        ):
+        if not self.hardware.quadregmarks:
             quadregmarks = False
 
         if regmark:
@@ -1075,7 +1066,7 @@ Failed to write the first 3 bytes. Permissions? inf-wizard?""")
         # s.write(p)
 
         if (
-            not has_capability(self.product_id(), "cameo3_on")
+            not self.hardware.cameo3_on
             and not skip_init
         ):
             self.send_command(
@@ -1137,7 +1128,7 @@ Failed to write the first 3 bytes. Permissions? inf-wizard?""")
         if not "ury" in bbox:
             bbox["ury"] = 0
         if endposition == "start":
-            if has_capability(self.product_id(), "cameo3_on"):
+            if self.hardware.cameo3_on:
                 new_home = [
                     "L0",
                     self.upper_left_mm_cmd(0, 0),

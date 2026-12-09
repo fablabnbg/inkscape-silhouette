@@ -81,43 +81,43 @@ class MatchBluetoothHardwareTest(unittest.TestCase):
     def test_cameo5_alpha_with_firmware_suffix(self):
         hw = _match_bluetooth_hardware("CAMEO 5 ALPHA V1.02")
         self.assertIsNotNone(hw)
-        self.assertEqual(hw["product_id"], PRODUCT_ID_SILHOUETTE_CAMEO5ALPHA)
+        self.assertEqual(hw.product_id, PRODUCT_ID_SILHOUETTE_CAMEO5ALPHA)
 
     def test_specificity_ordering(self):
         # "CAMEO 5 ALPHA PLUS" must not be shadowed by "CAMEO 5 ALPHA".
         hw = _match_bluetooth_hardware("CAMEO 5 ALPHA PLUS V1.0")
-        self.assertEqual(hw["name"], "Silhouette_Cameo5_Alpha_Plus")
+        self.assertEqual(hw.name, "Silhouette_Cameo5_Alpha_Plus")
 
     def test_plain_cameo5(self):
         self.assertEqual(
-            _match_bluetooth_hardware("CAMEO 5 V2.1")["name"],
+            _match_bluetooth_hardware("CAMEO 5 V2.1").name,
             "Silhouette_Cameo5")
 
     def test_cameo3_no_space(self):
         self.assertEqual(
-            _match_bluetooth_hardware("CAMEO3 V1")["product_id"],
+            _match_bluetooth_hardware("CAMEO3 V1").product_id,
             PRODUCT_ID_SILHOUETTE_CAMEO3)
 
     def test_cameo3_firmware_reply(self):
         # The Cameo 3 answers FG with a space in the model name.
         self.assertEqual(
-            _match_bluetooth_hardware("CAMEO 3 V1.60")["product_id"],
+            _match_bluetooth_hardware("CAMEO 3 V1.60").product_id,
             PRODUCT_ID_SILHOUETTE_CAMEO3)
 
     def test_portrait2_advertised_name(self):
         self.assertEqual(
-            _match_bluetooth_hardware("Portrait2-000000")["name"],
+            _match_bluetooth_hardware("Portrait2-000000").name,
             "Silhouette_Portrait2")
 
     def test_portrait2_firmware_reply(self):
         # The Portrait 2 advertises "Portrait2-..." but its FG reply has a space.
         self.assertEqual(
-            _match_bluetooth_hardware("Portrait 2 V1.20    ")["name"],
+            _match_bluetooth_hardware("Portrait 2 V1.20    ").name,
             "Silhouette_Portrait2")
 
     def test_case_insensitive(self):
         self.assertEqual(
-            _match_bluetooth_hardware("cameo 5 alpha v1.02")["product_id"],
+            _match_bluetooth_hardware("cameo 5 alpha v1.02").product_id,
             PRODUCT_ID_SILHOUETTE_CAMEO5ALPHA)
 
     def test_unknown_returns_none(self):
@@ -180,7 +180,7 @@ class CameoOverBluetoothTest(unittest.TestCase):
 
     def test_model_detected_from_firmware(self):
         dev, fake = make_bt_cameo()
-        self.assertEqual(dev.hardware["name"], "Silhouette_Cameo5_Alpha")
+        self.assertEqual(dev.hardware.name, "Silhouette_Cameo5_Alpha")
         self.assertEqual(dev.product_id(), PRODUCT_ID_SILHOUETTE_CAMEO5ALPHA)
         self.assertIsInstance(dev.transport, BluetoothTransport)
 
@@ -194,11 +194,11 @@ class CameoOverBluetoothTest(unittest.TestCase):
 
     def test_force_hardware_overrides_detection(self):
         dev, fake = make_bt_cameo(force_hardware="Silhouette_Cameo3")
-        self.assertEqual(dev.hardware["name"], "Silhouette_Cameo3")
+        self.assertEqual(dev.hardware.name, "Silhouette_Cameo3")
 
     def test_unknown_model_is_flagged(self):
         dev, fake = make_bt_cameo(firmware=b"MYSTERY CUTTER V9")
-        self.assertIn("Unknown Bluetooth", dev.hardware["name"])
+        self.assertIn("Unknown Bluetooth", dev.hardware.name)
         # We still have a working transport; only the model is unresolved.
         self.assertIsInstance(dev.transport, BluetoothTransport)
 
@@ -211,7 +211,7 @@ class CameoOverBluetoothTest(unittest.TestCase):
                                   dry_run=True,
                                   bluetooth_addr="00:11:22:33:44:55")
         self.assertIsNone(dev.transport)
-        self.assertEqual(dev.hardware["name"], "Crashtest Dummy Device")
+        self.assertEqual(dev.hardware.name, "Crashtest Dummy Device")
 
     def test_connect_failure_without_dry_run_raises(self):
         def boom(cls, addr, ch=None, timeout=None):

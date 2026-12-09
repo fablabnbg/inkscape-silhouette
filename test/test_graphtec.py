@@ -14,7 +14,7 @@ class RegistrationMarkSettingsTest(unittest.TestCase):
             PRODUCT_ID_SILHOUETTE_CAMEO5ALPHA_PLUS,
         ):
             self.assertEqual(
-                _hardware_by_product_id(product_id)["margin_left_mm"], 0.0
+                _hardware_by_product_id(product_id).margin_left_mm, 0.0
             )
 
 
