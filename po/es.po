@@ -2,19 +2,22 @@
 # Este fichero se distribuye con la misma licencia que el paquete de inkscape-silhouette de fablabnbg.
 # Copyright (C) 2026
 # SoloConLinux <>, 2026.
-
+# luisgulo <luisgulo@gmail.com>, 2026.
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: 1.29\n"
 "Report-Msgid-Bugs-To: SoloConLinux\n"
 "POT-Creation-Date: 2026-11-07 21:14+0100\n"
-"PO-Revision-Date: 2026-11-07 22:14+0100\n"
-"Last-Translator: SoloConLinux <>\n"
-"Language-Team: Spanish\n"
-"Language: es\n"
+"PO-Revision-Date: 2026-12-10 19:39+0100\n"
+"Last-Translator: luisgulo <luisgulo@gmail.com>\n"
+"Language-Team: es_ES <luisgulo@gmail.com>\n"
+"Language: es_ES\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Gtranslator 48.0\n"
 
 #: sendto_silhouette.inx:3
 msgid "Send to Silhouette"
@@ -61,8 +64,13 @@ msgid "AutoBlade"
 msgstr "AutoBlade"
 
 #: sendto_silhouette.inx:29
-msgid "'pen' executes the strokes exactly as sent, 'cut' adds small serifs to help the knive find its orientation at corners."
-msgstr "'pen' ejecuta los trazos exactamente tal como se envían, 'cut' añade pequeños remates para ayudar a la cuchilla a encontrar su orientación en las esquinas."
+msgid ""
+"'pen' executes the strokes exactly as sent, 'cut' adds small serifs to help "
+"the knive find its orientation at corners."
+msgstr ""
+"'pen' ejecuta los trazos exactamente tal como se envían, 'cut' añade "
+"pequeños remates para ayudar a la cuchilla a encontrar su orientación en las "
+"esquinas."
 
 #: sendto_silhouette.inx:31
 msgid "Media"
@@ -70,7 +78,9 @@ msgstr "Multimedia"
 
 #: sendto_silhouette.inx:32
 msgid "[P>0 S>0 D>=0] Custom: use non-zero Pressure and Speed below"
-msgstr "[P>0 S>0 D>=0] Personalizado: indique valores de Presión y Velocidad distintos de cero"
+msgstr ""
+"[P>0 S>0 D>=0] Personalizado: indique valores de Presión y Velocidad "
+"distintos de cero"
 
 #: sendto_silhouette.inx:33
 msgid "[P=27,S=10,D=1] SCard without Craft Paper Backing"
@@ -134,11 +144,14 @@ msgstr "[P=30,S=10,D=1] Index 165g (90 libras)"
 
 #: sendto_silhouette.inx:48
 msgid "[P=20,S=10,D=1] Inkjet Photo Paper 28-44 lbs (70g)"
-msgstr "[P=20,S=10,D=1] Papel fotográfico para inyección de tinta 70g (28-44 libras)"
+msgstr ""
+"[P=20,S=10,D=1] Papel fotográfico para inyección de tinta 70g (28-44 libras)"
 
 #: sendto_silhouette.inx:49
 msgid "[P=27,S=10,D=1] Inkjet Photo Paper 45-75 lbs (110g)"
-msgstr "[P=27,S=10,D=1] Papel fotográfico para inyección de tinta, 110 g (45-75 libras)"
+msgstr ""
+"[P=27,S=10,D=1] Papel fotográfico para inyección de tinta, 110 g (45-75 "
+"libras)"
 
 #: sendto_silhouette.inx:50
 msgid "[P=30,S= 3,D=1] Magnetic Sheet"
@@ -189,16 +202,28 @@ msgid "Blade Depth (for AutoBlade)"
 msgstr "Profundidad Cuchilla (para AutoBlade)"
 
 #: sendto_silhouette.inx:63
-msgid "Use speed=0, pressure=0, depth=-1 to take the media defaults. Pressure values of 19 or more could trigger the trackenhancing feature, which means a movement along the full media height before start. Beware."
-msgstr "Utiliza speed=0, pressure=0 y depth=-1 para aplicar los valores predeterminados del soporte. Los valores de presión de 19 o superiores podrían activar la función de mejora de ruta (track-enhancing), lo que implica un desplazamiento a lo largo de toda la altura del soporte antes de comenzar. Ten cuidado."
+msgid ""
+"Use speed=0, pressure=0, depth=-1 to take the media defaults. Pressure "
+"values of 19 or more could trigger the trackenhancing feature, which means a "
+"movement along the full media height before start. Beware."
+msgstr ""
+"Utiliza speed=0, pressure=0 y depth=-1 para aplicar los valores "
+"predeterminados del soporte. Los valores de presión de 19 o superiores "
+"podrían activar la función de mejora de ruta (track-enhancing), lo que "
+"implica un desplazamiento a lo largo de toda la altura del soporte antes de "
+"comenzar. Ten cuidado."
 
 #: sendto_silhouette.inx:64
 msgid "Preview: show cut pattern before sending"
 msgstr "Vista previa: mostrar el patrón de corte antes de enviar"
 
 #: sendto_silhouette.inx:65
-msgid "Note that for Preview to operate, the `matplotlib' package for Python must be installed."
-msgstr "Para que la función de vista previa (Preview) funcione, es necesario tener instalado el paquete `matplotlib` para Python."
+msgid ""
+"Note that for Preview to operate, the `matplotlib' package for Python must "
+"be installed."
+msgstr ""
+"Para que la función de vista previa (Preview) funcione, es necesario tener "
+"instalado el paquete `matplotlib` para Python."
 
 #: sendto_silhouette.inx:67
 msgid "Options"
@@ -209,8 +234,11 @@ msgid "Convert to dashes"
 msgstr "Convertir en guiones"
 
 #: sendto_silhouette.inx:68
-msgid "Convert paths with dashed strokes to separate subpaths for perforated cuts."
-msgstr "Convierte la ruta con trazados con trazos discontinuos en subtrayectos independientes para realizar cortes perforados."
+msgid ""
+"Convert paths with dashed strokes to separate subpaths for perforated cuts."
+msgstr ""
+"Convierte la ruta con trazados con trazos discontinuos en subtrayectos "
+"independientes para realizar cortes perforados."
 
 #: sendto_silhouette.inx:69
 msgid "Trim margins"
@@ -218,15 +246,21 @@ msgstr "Márgenes de corte"
 
 #: sendto_silhouette.inx:69
 msgid "Shift to the top lefthand corner, then do offsets."
-msgstr "Ir a esquina superior izquierda y, a continuación, realiza los desplazamientos."
+msgstr ""
+"Ir a esquina superior izquierda y, a continuación, realiza los "
+"desplazamientos."
 
 #: sendto_silhouette.inx:70
 msgid "Draft Bounding Box Only"
 msgstr "Solo cuadro delimitador preliminar"
 
 #: sendto_silhouette.inx:71
-msgid "To see the used area, tick the checkmark above and use pressure=1 (or better remove tool)"
-msgstr "Para ver el área utilizada, marca la casilla de arriba y usa pressure=1 (o, mejor aún, quita la herramienta)."
+msgid ""
+"To see the used area, tick the checkmark above and use pressure=1 (or better "
+"remove tool)"
+msgstr ""
+"Para ver el área utilizada, marca la casilla de arriba y usa pressure=1 (o, "
+"mejor aún, quita la herramienta)."
 
 #: sendto_silhouette.inx:72
 msgid "Repeat each stroke"
@@ -249,16 +283,29 @@ msgid "Below Cut-Out"
 msgstr "Debajo del recorte"
 
 #: sendto_silhouette.inx:78
-msgid "Choose position of blade relative to the media after cutting. \"Below Cut-Out\" is ideal for using cross-cutter."
-msgstr "Seleccione la posición de la cuchilla con respecto al material tras el corte. \"Debajo del recorte\" es la opción ideal para cortador transversal."
+msgid ""
+"Choose position of blade relative to the media after cutting. \"Below Cut-"
+"Out\" is ideal for using cross-cutter."
+msgstr ""
+"Seleccione la posición de la cuchilla con respecto al material tras el "
+"corte. \"Debajo del recorte\" es la opción ideal para cortador transversal."
 
 #: sendto_silhouette.inx:79
 msgid "End Position Offset [mm]"
 msgstr "Posicion Final Offset [mm]"
 
 #: sendto_silhouette.inx:80
-msgid "Adjusts the final position selected above; currently only implemented for \"Below Cut-Out\". Allows you to leave space between cuts (or with a negative value, position above the bottom of the cut, which can reduce wasted material for repeating certain patterns)."
+msgid ""
+"Adjusts the final position selected above; currently only implemented for "
+"\"Below Cut-Out\". Allows you to leave space between cuts (or with a "
+"negative value, position above the bottom of the cut, which can reduce "
+"wasted material for repeating certain patterns)."
 msgstr ""
+"Ajusta la posición final seleccionada anteriormente; actualmente, esta "
+"opción solo está implementada para «Debajo del recorte». Permite dejar "
+"espacio entre los cortes (o, mediante un valor negativo, situar el elemento "
+"por encima de la parte inferior del recorte, lo que puede reducir el "
+"desperdicio de material al repetir determinados patrones)."
 
 #: sendto_silhouette.inx:83
 msgid "Regmarks"
@@ -277,8 +324,12 @@ msgid "Search for the registration marks automatically"
 msgstr "Buscar marcas de registro automaticamente"
 
 #: sendto_silhouette.inx:87
-msgid "Search for the registration marks automatically. Seems on some devices there is another mode, where you can set the references manually."
-msgstr "Busca las marcas de registro automáticamente. En algunos dispositivos existe otro modo en el que es posible establecer las referencias de forma manual."
+msgid ""
+"Search for the registration marks automatically. Seems on some devices there "
+"is another mode, where you can set the references manually."
+msgstr ""
+"Busca las marcas de registro automáticamente. En algunos dispositivos existe "
+"otro modo en el que es posible establecer las referencias de forma manual."
 
 #: sendto_silhouette.inx:88
 msgid "X mark distance [mm]"
@@ -290,11 +341,14 @@ msgstr "Distancia de la marca Y [mm]"
 
 #: sendto_silhouette.inx:90
 msgid "Position of regmark from document left [mm]"
-msgstr "Posición de la marca de registro respecto al lado izquierdo del documento [mm]"
+msgstr ""
+"Posición de la marca de registro respecto al lado izquierdo del documento "
+"[mm]"
 
 #: sendto_silhouette.inx:91
 msgid "Position of regmark from document top [mm]"
-msgstr "Posición de la marca de registro desde la parte superior del documento [mm]"
+msgstr ""
+"Posición de la marca de registro desde la parte superior del documento [mm]"
 
 #: sendto_silhouette.inx:92
 msgid "Distance of the registration mark edges"
@@ -310,7 +364,8 @@ msgstr "Espera a que termine, una vez que se hayan enviado todos los datos."
 
 #: sendto_silhouette.inx:97
 msgid "Keep dialog open until device becomes idle again."
-msgstr "Mantén el diálogo abierto hasta que el dispositivo vuelva a quedar inactivo."
+msgstr ""
+"Mantén el diálogo abierto hasta que el dispositivo vuelva a quedar inactivo."
 
 #: sendto_silhouette.inx:98
 msgid "Sharpen Corners"
@@ -360,17 +415,26 @@ msgstr "Minimizar Ruta (sin invertir)"
 msgid ""
 "\n"
 "Z-Order: Leaf cut order as defined in input svg.\n"
-"Without mat: Subdivide, sort, and choose cut directions, so that a cutting mat is not needed in most cases.\n"
+"Without mat: Subdivide, sort, and choose cut directions, so that a cutting "
+"mat is not needed in most cases.\n"
 "Minimal Traveling: Find the nearest startpoint to minimize travel movements\n"
-"Minimal Traveling (fully optimized): Additionally search startpoints in closed paths\n"
-"Minimal Traveling (no reverse): Like fully optimized but respect original orientations of paths"
+"Minimal Traveling (fully optimized): Additionally search startpoints in "
+"closed paths\n"
+"Minimal Traveling (no reverse): Like fully optimized but respect original "
+"orientations of paths"
 msgstr ""
 "\n"
-"Orden Z: Orden de corte de los elementos, tal como se define en el archivo SVG de entrada.\n"
-"Sin base de corte: Subdivide, ordena y selecciona las direcciones de corte, de modo que, en la mayoría de los casos, no sea necesaria una base de corte.\n"
-"Desplazamiento mínimo: Busca el punto de inicio más cercano para minimizar los movimientos de desplazamiento.\n"
-"Desplazamiento mínimo (totalmente optimizado): Busca, además, puntos de inicio en trazados cerrados.\n"
-"Desplazamiento mínimo (sin inversión): Similar a la opción totalmente optimizada, pero respetando la orientación original de los trazados."
+"Orden Z: Orden de corte de los elementos, tal como se define en el archivo "
+"SVG de entrada.\n"
+"Sin base de corte: Subdivide, ordena y selecciona las direcciones de corte, "
+"de modo que, en la mayoría de los casos, no sea necesaria una base de "
+"corte.\n"
+"Desplazamiento mínimo: Busca el punto de inicio más cercano para minimizar "
+"los movimientos de desplazamiento.\n"
+"Desplazamiento mínimo (totalmente optimizado): Busca, además, puntos de "
+"inicio en trazados cerrados.\n"
+"Desplazamiento mínimo (sin inversión): Similar a la opción totalmente "
+"optimizada, pero respetando la orientación original de los trazados."
 
 #: sendto_silhouette.inx:115
 msgid "Pre-orient paths"
@@ -397,16 +461,26 @@ msgid "Ascending X (left to right)"
 msgstr "Ascendente X (de izquierda a derecha)"
 
 #: sendto_silhouette.inx:122
-msgid "Note: Some strategies like \"Without Mat\" may reverse some path orientations, so final cut may not strictly obey orientation chosen above."
-msgstr "Nota: Algunas estrategias, como \"Sin tapete\" (Without Mat), pueden invertir la orientación de ciertos trazados, el corte final podría no ajustarse a la orientación seleccionada anteriormente."
+msgid ""
+"Note: Some strategies like \"Without Mat\" may reverse some path "
+"orientations, so final cut may not strictly obey orientation chosen above."
+msgstr ""
+"Nota: Algunas estrategias, como \"Sin tapete\" (Without Mat), pueden "
+"invertir la orientación de ciertos trazados, el corte final podría no "
+"ajustarse a la orientación seleccionada anteriormente."
 
 #: sendto_silhouette.inx:123
 msgid "Fuse coincident paths"
 msgstr "Fusionar trayectorias coincidentes"
 
 #: sendto_silhouette.inx:124
-msgid "Merges consecutive paths that end and start with same point to minimize tool lifting. (Most effective with the Min Travel strategies.)"
-msgstr "Combina rutas consecutivas que terminan y comienzan en el mismo punto para minimizar el levantamiento de la herramienta. (Resulta más eficaz con estrategias de desplazamiento mínimo.)"
+msgid ""
+"Merges consecutive paths that end and start with same point to minimize tool "
+"lifting. (Most effective with the Min Travel strategies.)"
+msgstr ""
+"Combina rutas consecutivas que terminan y comienzan en el mismo punto para "
+"minimizar el levantamiento de la herramienta. (Resulta más eficaz con "
+"estrategias de desplazamiento mínimo.)"
 
 #: sendto_silhouette.inx:125
 msgid "Enable Software Clipping"
@@ -449,8 +523,12 @@ msgid "-- as detected --"
 msgstr "-- detectado --"
 
 #: sendto_silhouette.inx:152
-msgid "Using any setting other than `as detected' is not recommended except when performing a dry run."
-msgstr "No se recomienda utilizar ninguna configuración distinta a \"según lo detectado\", salvo al realizar una prueba de simulación."
+msgid ""
+"Using any setting other than `as detected' is not recommended except when "
+"performing a dry run."
+msgstr ""
+"No se recomienda utilizar ninguna configuración distinta a \"según lo "
+"detectado\", salvo al realizar una prueba de simulación."
 
 #: sendto_silhouette.inx:155
 msgid "Blade Setting"
@@ -463,13 +541,19 @@ msgid ""
 "\n"
 "1) Take a sheet of the media you are trying to cut and fold it in half.\n"
 "\n"
-"2) Take the blade out of the machine, set it to 1 and hold it in your hand as you would a pen but held vertically as it would be in the machine.\n"
+"2) Take the blade out of the machine, set it to 1 and hold it in your hand "
+"as you would a pen but held vertically as it would be in the machine.\n"
 "\n"
-"3) Get your folded media and with your blade held like a pen but kept vertically press firmly down on the media and 'draw' a line.\n"
+"3) Get your folded media and with your blade held like a pen but kept "
+"vertically press firmly down on the media and 'draw' a line.\n"
 "\n"
-"4) Next have a look at the media; with the correct setting you should have just cut a line through the top layer of the folded card without cutting in to the back layer. If you have not cut through the media, increase the blade by 1 position and repeat from step 3.\n"
+"4) Next have a look at the media; with the correct setting you should have "
+"just cut a line through the top layer of the folded card without cutting in "
+"to the back layer. If you have not cut through the media, increase the blade "
+"by 1 position and repeat from step 3.\n"
 "\n"
-"5) Keep doing this until you reach the correct setting to cut the top layer without cutting the back.\n"
+"5) Keep doing this until you reach the correct setting to cut the top layer "
+"without cutting the back.\n"
 "\n"
 "6) Once this is done the blade can be put back in to the machine.\n"
 "      "
@@ -479,13 +563,22 @@ msgstr ""
 "\n"
 "1) Toma una hoja del material que deseas cortar y dóblala por la mitad.\n"
 "\n"
-"2) Retira la cuchilla de la máquina, ajústala en la posición 1 y sostenla en la mano como si fuera un bolígrafo, pero manteniéndola en posición vertical, tal como estaría colocada dentro de la máquina.\n"
+"2) Retira la cuchilla de la máquina, ajústala en la posición 1 y sostenla en "
+"la mano como si fuera un bolígrafo, pero manteniéndola en posición vertical, "
+"tal como estaría colocada dentro de la máquina.\n"
 "\n"
-"3) Toma el material doblado y, sosteniendo la cuchilla como un bolígrafo y en posición vertical, presiona firmemente sobre el material y 'dibuja' una línea.\n"
+"3) Toma el material doblado y, sosteniendo la cuchilla como un bolígrafo y "
+"en posición vertical, presiona firmemente sobre el material y 'dibuja' una "
+"línea.\n"
 "\n"
-"4) A continuación, examina el material; con el ajuste correcto, deberías haber cortado únicamente la capa superior del material doblado, sin llegar a cortar la capa inferior. Si no has logrado atravesar la capa superior, aumenta la longitud de la cuchilla en una posición y repite el proceso desde el paso 3.\n"
+"4) A continuación, examina el material; con el ajuste correcto, deberías "
+"haber cortado únicamente la capa superior del material doblado, sin llegar a "
+"cortar la capa inferior. Si no has logrado atravesar la capa superior, "
+"aumenta la longitud de la cuchilla en una posición y repite el proceso desde "
+"el paso 3.\n"
 "\n"
-"5) Continúa realizando este procedimiento hasta encontrar el ajuste adecuado para cortar la capa superior sin dañar la capa inferior.\n"
+"5) Continúa realizando este procedimiento hasta encontrar el ajuste adecuado "
+"para cortar la capa superior sin dañar la capa inferior.\n"
 "\n"
 "6) Una vez hecho esto, puedes volver a colocar la cuchilla en la máquina.\n"
 "      "
@@ -535,17 +628,32 @@ msgid "Cutting settings appear in the next step."
 msgstr "Los ajustes de corte aparecen en el siguiente paso."
 
 #: sendto_silhouette.py:861
-msgid "Warning: unable to draw text; please convert it to a path first. Or consider using the Hershey Text extension which can be installed in the 'Render' category of extensions."
-msgstr "Advertencia: no es posible trazar el texto, conviértalo primero a trazado. O bien, considere utilizar la extensión Hershey Text, que puede instalar en la categoría de extensiones 'Render'."
+msgid ""
+"Warning: unable to draw text; please convert it to a path first. Or consider "
+"using the Hershey Text extension which can be installed in the 'Render' "
+"category of extensions."
+msgstr ""
+"Advertencia: no es posible trazar el texto, conviértalo primero a trazado. O "
+"bien, considere utilizar la extensión Hershey Text, que puede instalar en la "
+"categoría de extensiones 'Render'."
 
 #: sendto_silhouette.py:871
-msgid "Warning: unable to draw bitmap images; please convert them to line art first.  Consider using the 'Trace bitmap...' tool of the 'Path' menu.  Mac users please note that some X11 settings may cause cut-and-paste operations to paste in bitmap copies."
+msgid ""
+"Warning: unable to draw bitmap images; please convert them to line art "
+"first.  Consider using the 'Trace bitmap...' tool of the 'Path' menu.  Mac "
+"users please note that some X11 settings may cause cut-and-paste operations "
+"to paste in bitmap copies."
 msgstr ""
+"Advertencia: no es posible dibujar imágenes de mapa de bits; por favor, "
+"conviértalas primero a trazado (arte lineal). Considere utilizar la "
+"herramienta «Vectorizar mapa de bits...» («Trace bitmap...») del menú "
+"«Trayecto» («Path»). Los usuarios de Mac deben tener en cuenta que, debido a "
+"ciertos ajustes de X11, al realizar operaciones de «cortar y pegar» es "
+"posible que se inserten copias en formato de mapa de bits."
 
 #: sendto_silhouette.py:909
 msgid "Warning: unable to draw <{str(t[-1])}> object,"
 msgstr "Advertencia: no se puede dibujar el objeto <{str(t[-1])}>"
-
 
 #: sendto_silhouette.inx:169
 msgid "Bluetooth MAC address"
@@ -556,9 +664,21 @@ msgid "Scan for Bluetooth devices (list, then stop)"
 msgstr "Escanerar dispositivos Bluetooth (listar y luego detener)"
 
 #: sendto_silhouette.inx:171
-msgid "Connect over Bluetooth instead of USB (e.g. 00:1B:41:33:44:55); tick the scan above to discover the address. Leave empty for USB; pair the cutter with your operating system first."
-msgstr "Conectar mediante Bluetooth en vez de USB (por ejemplo, 00:1B:41:33:44:55); marca la opción de escaneo anterior para descubrir la dirección. Deja el campo vacío si utilizas USB; primero, vincula la cortadora con tu sistema operativo."
+msgid ""
+"Connect over Bluetooth instead of USB (e.g. 00:1B:41:33:44:55); tick the "
+"scan above to discover the address. Leave empty for USB; pair the cutter "
+"with your operating system first."
+msgstr ""
+"Conectar mediante Bluetooth en vez de USB (por ejemplo, 00:1B:41:33:44:55); "
+"marca la opción de escaneo anterior para descubrir la dirección. Deja el "
+"campo vacío si utilizas USB; primero, vincula la cortadora con tu sistema "
+"operativo."
 
 #: sendto_silhouette.inx:172
-msgid "The cutter model is detected from its firmware. If it is not recognised, set it with 'Override cutter model' on the Log and Dump tab."
-msgstr "El modelo de la cortadora se detecta a partir de su firmware. Si no se reconoce, configúralo mediante la opción \"Forzar modelo de cortadora\" (Override cutter model) en la pestaña \"LOG y Dump\" (Log and Dump)."
+msgid ""
+"The cutter model is detected from its firmware. If it is not recognised, set "
+"it with 'Override cutter model' on the Log and Dump tab."
+msgstr ""
+"El modelo de la cortadora se detecta a partir de su firmware. Si no se "
+"reconoce, configúralo mediante la opción \"Forzar modelo de cortadora\" "
+"(Override cutter model) en la pestaña \"LOG y Dump\" (Log and Dump)."
