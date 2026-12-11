@@ -332,6 +332,12 @@ class SendtoSilhouette(EffectExtension):
                 type = float, dest = "regoriginx", default = 0.0, help="X mark origin from left [mm]")
         pars.add_argument("--rego-y", "--regoriginy",
                 type = float, dest = "regoriginy", default = 0.0, help="X mark origin from top [mm]")
+        pars.add_argument("--regsearchx",
+                type = float, dest = "regsearchx", default = 0.0,
+                help="Start the automatic mark search this much further from the left [mm]")
+        pars.add_argument("--regsearchy",
+                type = float, dest = "regsearchy", default = 0.0,
+                help="Start the automatic mark search this much further from the top [mm]")
         pars.add_argument("-e", "--endposition", "--end-postition",
                 "--end_position", choices=("start", "below"),
                 dest = "endposition", default = "below", help="Position of head after cutting: start or below")
@@ -1253,6 +1259,8 @@ class SendtoSilhouette(EffectExtension):
                     reglength=self.reg_length,
                     regoriginx=self.reg_origin_X,
                     regoriginy=self.reg_origin_Y,
+                    regsearchx=self.options.regsearchx,
+                    regsearchy=self.options.regsearchy,
                     skip_init=self.options.skip_init,
                     skip_reset=self.options.skip_reset)
 
@@ -1278,6 +1286,8 @@ class SendtoSilhouette(EffectExtension):
             reglength=self.reg_length,
             regoriginx=self.reg_origin_X,
             regoriginy=self.reg_origin_Y,
+            regsearchx=self.options.regsearchx,
+            regsearchy=self.options.regsearchy,
             skip_init=self.options.skip_init,
             skip_reset=self.options.skip_reset)
         if len(bbox["bbox"].keys()) == 0:

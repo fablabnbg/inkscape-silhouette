@@ -1484,7 +1484,7 @@ Alternatively, you can add yourself to group 'lp' and logout/login.""" % (self.h
   def plot(self, mediawidth=210.0, mediaheight=297.0, margintop=None,
            marginleft=None, pathlist=None, offset=None, bboxonly=False,
            end_paper_offset=0, endposition='below', regmark=False, regsearch=False,
-           regwidth=180, reglength=230, regoriginx=15.0, regoriginy=20.0, quadregmarks=False, skip_init=False, skip_reset=False):
+           regwidth=180, reglength=230, regoriginx=15.0, regoriginy=20.0, regsearchx=0.0, regsearchy=0.0, quadregmarks=False, skip_init=False, skip_reset=False):
     """plot sends the pathlist to the device (real or dummy) and computes the
        bounding box of the pathlist, which is returned.
 
@@ -1506,6 +1506,10 @@ Alternatively, you can add yourself to group 'lp' and logout/login.""" % (self.h
        endposition: Default 'below': The media is moved to a position below the actual cut (so another
                 can be started without additional steps, also good for using the cross-cutter).
                 'start': The media is returned to the position where the cut started.
+       regsearchx, regsearchy: [mm] The automatic registration mark search starts
+                10 mm before the marks (regoriginx/y - 10 from the machine origin).
+                These move the start further in, to the right and down, without
+                moving the cut: on a mat the sheet's edge can be past the default start.
        Example: The letter Y (20mm tall, 9mm wide) can be generated with
                 pathlist=[[(0,0),(4.5,10),(4.5,20)],[(9,0),(4.5,10)]]
     """
@@ -1568,11 +1572,13 @@ Alternatively, you can add yourself to group 'lp' and logout/login.""" % (self.h
 
       if regsearch:
         # automatic regmark test
-        # add a search range of 10mm
+        # add a search range of 10mm, moved further in by regsearchx/y
+        search_top = max(regoriginy - 10 + regsearchy, 0)
+        search_left = max(regoriginx - 10 + regsearchx, 0)
         if quadregmarks:
-          self.send_command(self.automatic_quad_regmark_test_mm_cmd(reglength, regwidth, max(regoriginy - 10, 0), max(regoriginx - 10, 0)))
+          self.send_command(self.automatic_quad_regmark_test_mm_cmd(reglength, regwidth, search_top, search_left))
         else:
-          self.send_command(self.automatic_regmark_test_mm_cmd(reglength, regwidth, max(regoriginy - 10, 0), max(regoriginx - 10, 0)))
+          self.send_command(self.automatic_regmark_test_mm_cmd(reglength, regwidth, search_top, search_left))
       else:
         # manual regmark
         self.send_command(self.manual_regmark_mm_cmd(reglength, regwidth))
