@@ -24,6 +24,8 @@ mkdir -p $tmp
 rm -rf "$root"
 
 (cd files && make install PREFIX=/usr DESTDIR="$root") || { echo "make install error"; exit 1; }
+find "$root" -name __pycache__ -type d -prune -exec rm -rf {} +
+find "$root" -name '*.pyc' -delete
 
 mkdir -p "$root/usr/share/doc/$name"
 cp files/README files/LICENSE* "$root/usr/share/doc/$name/"
