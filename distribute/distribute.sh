@@ -6,7 +6,7 @@ VERSION=$( python3 ../sendto_silhouette.py --version )
 INX_VERSION=$( xpath -q -e '//*[@name="about_version"]/text()' ../sendto_silhouette.inx | sed -e 's/^version //i' ) # grep Version ../*.inx
 echo "Source version is: \"$VERSION\""
 echo "INX version is: \"$INX_VERSION\""
-test "$VERSION" = "$INX_VERSION" || ( echo "Error: python source and .inx version differ" && exit 1 )
+test "$VERSION" = "$INX_VERSION" || { echo "Error: python source and .inx version differ"; exit 1; }
 
 
 
