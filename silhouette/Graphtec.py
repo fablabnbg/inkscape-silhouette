@@ -269,28 +269,28 @@ DEVICE = [
 
 
 # Bluetooth cutters do not expose USB vendor/product ids. Instead they identify
-# themselves via the advertised BLE name and the firmware version query (FG),
-# e.g. "CAMEO 5 ALPHA V1.02". Map those model names to the USB product id so a
-# Bluetooth connection resolves to the same hardware definition (and therefore
-# the same command behaviour) as the equivalent USB device.
+# themselves by model name, both in the advertised Bluetooth name
+# ("CAMEO 5 ALPHA-000000", "Portrait2-000000", "Portrait4") and in the version
+# query (FG, "CAMEO 5 ALPHA V1.02", "Portrait 4 V1.05"). Map those model names
+# to the USB product id so a Bluetooth connection resolves to the same hardware
+# definition (and therefore the same command behaviour) as the equivalent USB
+# device.
 #
-# The names are regular expressions, searched in the upper-cased model string.
-# Order matters: more specific names must come first so that e.g.
-# "CAMEO 5 ALPHA PLUS" is matched before "CAMEO 5 ALPHA" before "CAMEO 5".
-BLUETOOTH_NAME_TO_PRODUCT_ID = [
-  ("CAMEO 5 ALPHA PLUS", PRODUCT_ID_SILHOUETTE_CAMEO5ALPHA_PLUS),
-  ("CAMEO 5 ALPHA",      PRODUCT_ID_SILHOUETTE_CAMEO5ALPHA),
-  ("CAMEO 5 PLUS",       PRODUCT_ID_SILHOUETTE_CAMEO5PLUS),
-  ("CAMEO 5",            PRODUCT_ID_SILHOUETTE_CAMEO5),
-  ("CAMEO PRO MARK2",    PRODUCT_ID_SILHOUETTE_CAMEO_PRO_MK_II),
-  ("CAMEO 4 PLUS",       PRODUCT_ID_SILHOUETTE_CAMEO4PLUS),
-  ("CAMEO 4 PRO",        PRODUCT_ID_SILHOUETTE_CAMEO4PRO),
-  (r"CAMEO ?4",          PRODUCT_ID_SILHOUETTE_CAMEO4),
-  (r"CAMEO ?3",          PRODUCT_ID_SILHOUETTE_CAMEO3),     # FG reply "CAMEO 3 V1.60"
-  (r"PORTRAIT ?4",       PRODUCT_ID_SILHOUETTE_PORTRAIT4),  # FG reply "Portrait 4 V1.05", BLE name "Portrait4"
-  (r"PORTRAIT ?3",       PRODUCT_ID_SILHOUETTE_PORTRAIT3),
-  (r"PORTRAIT ?2",       PRODUCT_ID_SILHOUETTE_PORTRAIT2),  # FG reply "Portrait 2 V1.20", BLE name "Portrait2-..."
-]
+# Keys are the model names in upper case without spaces, see _bluetooth_model().
+BLUETOOTH_NAME_TO_PRODUCT_ID = {
+  "CAMEO3":          PRODUCT_ID_SILHOUETTE_CAMEO3,
+  "CAMEO4":          PRODUCT_ID_SILHOUETTE_CAMEO4,
+  "CAMEO4PLUS":      PRODUCT_ID_SILHOUETTE_CAMEO4PLUS,
+  "CAMEO4PRO":       PRODUCT_ID_SILHOUETTE_CAMEO4PRO,
+  "CAMEO5":          PRODUCT_ID_SILHOUETTE_CAMEO5,
+  "CAMEO5PLUS":      PRODUCT_ID_SILHOUETTE_CAMEO5PLUS,
+  "CAMEO5ALPHA":     PRODUCT_ID_SILHOUETTE_CAMEO5ALPHA,
+  "CAMEO5ALPHAPLUS": PRODUCT_ID_SILHOUETTE_CAMEO5ALPHA_PLUS,
+  "CAMEOPROMARK2":   PRODUCT_ID_SILHOUETTE_CAMEO_PRO_MK_II,
+  "PORTRAIT2":       PRODUCT_ID_SILHOUETTE_PORTRAIT2,
+  "PORTRAIT3":       PRODUCT_ID_SILHOUETTE_PORTRAIT3,
+  "PORTRAIT4":       PRODUCT_ID_SILHOUETTE_PORTRAIT4,
+}
 
 
 def _hardware_by_product_id(product_id):
@@ -299,6 +299,18 @@ def _hardware_by_product_id(product_id):
     if hardware.get('product_id') == product_id:
       return hardware
   return None
+
+
+def _bluetooth_model(model_string):
+  """Reduce a Bluetooth name or FG response to its model name key.
+
+  Drops a "-<serial>" suffix of the Bluetooth name and a " V<version>" suffix
+  of the FG response, then removes spaces and upper-cases, e.g.
+  "CAMEO 5 ALPHA-000000" and "Cameo 5 Alpha V1.02" both become "CAMEO5ALPHA".
+  """
+  model = model_string.strip().upper().split('-')[0]
+  model = re.sub(r'\s+V[\d.]*$', '', model)
+  return model.replace(' ', '')
 
 
 def _match_bluetooth_hardware(model_string):
@@ -310,11 +322,10 @@ def _match_bluetooth_hardware(model_string):
   """
   if not model_string:
     return None
-  needle = model_string.strip().upper()
-  for name, product_id in BLUETOOTH_NAME_TO_PRODUCT_ID:
-    if re.search(name, needle):
-      return _hardware_by_product_id(product_id)
-  return None
+  product_id = BLUETOOTH_NAME_TO_PRODUCT_ID.get(_bluetooth_model(model_string))
+  if product_id is None:
+    return None
+  return _hardware_by_product_id(product_id)
 
 
 def _bbox_extend(bb, x, y):
