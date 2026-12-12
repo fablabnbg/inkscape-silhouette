@@ -1169,7 +1169,15 @@ class SendtoSilhouette(EffectExtension):
             extraText = None
             if self.options.regmark:
                 extraText = f"Registration mark to origin distance: Left={self.reg_origin_X}mm, Top={self.reg_origin_Y}mm;\n Registration mark to mark distance: X={self.reg_width}mm, Y={self.reg_length}mm;"
-            if silhouette.read_dump.show_plotcuts(cut, buttons=True, extraText=extraText) > 0:
+            preview = silhouette.read_dump.show_plotcuts(cut, buttons=True, extraText=extraText)
+            if preview == 2:
+                self.report(
+                    "Preview needs matplotlib, which is not installed. "
+                    "Nothing has been sent to the cutter. Untick Preview "
+                    "to cut without it.",
+                    'error')
+                return
+            if preview > 0:
                 self.report("Preview aborted.", 'log')
                 return
 
