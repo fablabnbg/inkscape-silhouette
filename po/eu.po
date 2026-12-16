@@ -1,0 +1,541 @@
+# This file is distributed under the same license as the PACKAGE package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-03-12 12:18+0100\n"
+"PO-Revision-Date: 2026-12-11 00:00+0100\n"
+"Last-Translator: jokinzengotita\n"
+"Language-Team: Basque\n"
+"Language: eu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: sendto_silhouette.inx:3
+msgid "Send to Silhouette"
+msgstr "Bidali Silhouettera"
+
+#: sendto_silhouette.inx:11
+msgid "Cutting Mat"
+msgstr "Ebaketa-oinarria"
+
+#: sendto_silhouette.inx:17
+msgid "None"
+msgstr "Bat ere ez"
+
+#: sendto_silhouette.inx:19
+msgid "Tool Holder"
+msgstr "Tresna-euskarria"
+
+#: sendto_silhouette.inx:20
+msgid "Red (left tool)"
+msgstr "Gorria (ezkerreko tresna)"
+
+#: sendto_silhouette.inx:21
+msgid "Blue (right tool)"
+msgstr "Urdina (eskuineko tresna)"
+
+#: sendto_silhouette.inx:23
+msgid "Tool"
+msgstr "Tresna"
+
+#: sendto_silhouette.inx:24
+msgid "Media default"
+msgstr "Material lehenetsia"
+
+#: sendto_silhouette.inx:25
+msgid "Pen"
+msgstr "Boligrafoa"
+
+#: sendto_silhouette.inx:26
+msgid "Cut"
+msgstr "Ebaki"
+
+#: sendto_silhouette.inx:27
+msgid "AutoBlade"
+msgstr "AutoBlade"
+
+#: sendto_silhouette.inx:29
+msgid "'pen' executes the strokes exactly as sent, 'cut' adds small serifs to help the knive find its orientation at corners."
+msgstr "'pen' aukerak trazuak bidali bezala exekutatzen ditu; 'cut' aukerak serif txikiak gehitzen ditu, labanak izkinetan orientazioa aurki dezan."
+
+#: sendto_silhouette.inx:31
+msgid "Media"
+msgstr "Materiala"
+
+#: sendto_silhouette.inx:32
+msgid "[P>0 S>0 D>=0] Custom: use non-zero Pressure and Speed below"
+msgstr "[P>0 S>0 D>=0] Pertsonalizatua: erabili behean zero ez diren Presioa eta Abiadura"
+
+#: sendto_silhouette.inx:33
+msgid "[P=27,S=10,D=1] SCard without Craft Paper Backing"
+msgstr "[P=27,S=10,D=1] Txartela, kraft paperezko atzealderik gabe"
+
+#: sendto_silhouette.inx:34
+msgid "[P=27,S=10,D=1] Card with Craft Paper Backing"
+msgstr "[P=27,S=10,D=1] Txartela, kraft paperezko atzealdearekin"
+
+#: sendto_silhouette.inx:35
+msgid "[P=10,S= 5,D=1] Vinyl Sticker"
+msgstr "[P=10,S= 5,D=1] Binilozko eranskailua"
+
+#: sendto_silhouette.inx:36
+msgid "[P=14,S=10,D=1] Film Labels"
+msgstr "[P=14,S=10,D=1] Filmezko etiketak"
+
+#: sendto_silhouette.inx:37
+msgid "[P=27,S=10,D=1] Thick Media"
+msgstr "[P=27,S=10,D=1] Material lodia"
+
+#: sendto_silhouette.inx:38
+msgid "[P= 2,S=10,D=1] Thin Media"
+msgstr "[P= 2,S=10,D=1] Material mehea"
+
+#: sendto_silhouette.inx:39
+msgid "[P=18,S=10,D=0] Pen"
+msgstr "[P=18,S=10,D=0] Boligrafoa"
+
+#: sendto_silhouette.inx:40
+msgid "[P=30,S=10,D=1] Bond Paper 13-28 lbs (105g)"
+msgstr "[P=30,S=10,D=1] Bond papera, 105g (13-28 libra)"
+
+#: sendto_silhouette.inx:41
+msgid "[P=30,S=10,D=1] Bristol Paper 57-67 lbs (145g)"
+msgstr "[P=30,S=10,D=1] Bristol papera, 145g (57-67 libra)"
+
+#: sendto_silhouette.inx:42
+msgid "[P=30,S=10,D=1] Cardstock 40-60 lbs (90g)"
+msgstr "[P=30,S=10,D=1] Kartolina, 90g (40-60 libra)"
+
+#: sendto_silhouette.inx:43
+msgid "[P=30,S=10,D=1] Cover 40-60 lbs (170g)"
+msgstr "[P=30,S=10,D=1] Azaletarako kartolina, 170g (40-60 libra)"
+
+#: sendto_silhouette.inx:44
+msgid "[P= 1,S=10,D=1] Film, Double Matte Translucent"
+msgstr "[P= 1,S=10,D=1] Filma, mate bikoitz zeharrargia"
+
+#: sendto_silhouette.inx:45
+msgid "[P= 1,S=10,D=1] Film, Vinyl With Adhesive Back"
+msgstr "[P= 1,S=10,D=1] Filma, binilozkoa atzealde itsasgarriarekin"
+
+#: sendto_silhouette.inx:46
+msgid "[P= 1,S=10,D=1] Film, Window With Kling Adhesive"
+msgstr "[P= 1,S=10,D=1] Filma, leihoetarakoa itsasgarri estatikoarekin"
+
+#: sendto_silhouette.inx:47
+msgid "[P=30,S=10,D=1] Index 90 lbs (165g)"
+msgstr "[P=30,S=10,D=1] Index, 165g (90 libra)"
+
+#: sendto_silhouette.inx:48
+msgid "[P=20,S=10,D=1] Inkjet Photo Paper 28-44 lbs (70g)"
+msgstr "[P=20,S=10,D=1] Tinta-injekziorako argazki-papera, 70g (28-44 libra)"
+
+#: sendto_silhouette.inx:49
+msgid "[P=27,S=10,D=1] Inkjet Photo Paper 45-75 lbs (110g)"
+msgstr "[P=27,S=10,D=1] Tinta-injekziorako argazki-papera, 110g (45-75 libra)"
+
+#: sendto_silhouette.inx:50
+msgid "[P=30,S= 3,D=1] Magnetic Sheet"
+msgstr "[P=30,S= 3,D=1] Xafla magnetikoa"
+
+#: sendto_silhouette.inx:51
+msgid "[P=30,S=10,D=1] Offset 24-60 lbs (90g)"
+msgstr "[P=30,S=10,D=1] Offset, 90g (24-60 libra)"
+
+#: sendto_silhouette.inx:52
+msgid "[P= 5,S=10,D=1] Print Paper Light Weight"
+msgstr "[P= 5,S=10,D=1] Gramatura txikiko inprimatzeko papera"
+
+#: sendto_silhouette.inx:53
+msgid "[P=25,S=10,D=1] Print Paper Medium Weight"
+msgstr "[P=25,S=10,D=1] Gramatura ertaineko inprimatzeko papera"
+
+#: sendto_silhouette.inx:54
+msgid "[P=20,S=10,D=1] Sticker Sheet"
+msgstr "[P=20,S=10,D=1] Eranskailu-orria"
+
+#: sendto_silhouette.inx:55
+msgid "[P=20,S=10,D=1] Tag 100 lbs (275g)"
+msgstr "[P=20,S=10,D=1] Etiketa, 275g (100 libra)"
+
+#: sendto_silhouette.inx:56
+msgid "[P=30,S=10,D=1] Text Paper 24-70 lbs (105g)"
+msgstr "[P=30,S=10,D=1] Testu-papera, 105g (24-70 libra)"
+
+#: sendto_silhouette.inx:57
+msgid "[P=30,S=10,D=1] Vellum Bristol 57-67 lbs (145g)"
+msgstr "[P=30,S=10,D=1] Vellum Bristol kartolina, 145g (57-67 libra)"
+
+#: sendto_silhouette.inx:58
+msgid "[P=30,S=10,D=1] Writing Paper 24-70 lbs (105g)"
+msgstr "[P=30,S=10,D=1] Idazteko papera, 105g (24-70 libra)"
+
+#: sendto_silhouette.inx:60
+msgid "Speed"
+msgstr "Abiadura"
+
+#: sendto_silhouette.inx:61
+msgid "Pressure"
+msgstr "Presioa"
+
+#: sendto_silhouette.inx:62
+msgid "Blade Depth (for AutoBlade)"
+msgstr "Labanaren sakonera (AutoBladerako)"
+
+#: sendto_silhouette.inx:63
+msgid "Use speed=0, pressure=0, depth=-1 to take the media defaults. Pressure values of 19 or more could trigger the trackenhancing feature, which means a movement along the full media height before start. Beware."
+msgstr "Erabili speed=0, pressure=0, depth=-1 materialaren balio lehenetsiak hartzeko. 19ko edo gehiagoko presio-balioek trackenhancing funtzioa aktiba dezakete, hau da, hasi aurretik mugimendu bat egingo da materialaren altuera osoan zehar. Kontuz."
+
+#: sendto_silhouette.inx:64
+msgid "Preview: show cut pattern before sending"
+msgstr "Aurrebista: erakutsi ebaketa-eredua bidali aurretik"
+
+#: sendto_silhouette.inx:65
+msgid "Note that for Preview to operate, the `matplotlib' package for Python must be installed."
+msgstr "Aurrebistak funtziona dezan, Python-erako `matplotlib' paketea instalatuta egon behar da."
+
+#: sendto_silhouette.inx:67
+msgid "Options"
+msgstr "Aukerak"
+
+#: sendto_silhouette.inx:68
+msgid "Convert to dashes"
+msgstr "Bihurtu marra etenetara"
+
+#: sendto_silhouette.inx:68
+msgid "Convert paths with dashed strokes to separate subpaths for perforated cuts."
+msgstr "Marra etenezko trazua duten bideak azpibide bereizi bihurtzen ditu, ebaketa zulatuak egiteko."
+
+#: sendto_silhouette.inx:69
+msgid "Trim margins"
+msgstr "Kendu marjinak"
+
+#: sendto_silhouette.inx:69
+msgid "Shift to the top lefthand corner, then do offsets."
+msgstr "Eraman goiko ezkerreko izkinara, eta gero aplikatu desplazamenduak."
+
+#: sendto_silhouette.inx:70
+msgid "Draft Bounding Box Only"
+msgstr "Muga-koadroaren zirriborroa soilik"
+
+#: sendto_silhouette.inx:71
+msgid "To see the used area, tick the checkmark above and use pressure=1 (or better remove tool)"
+msgstr "Erabilitako eremua ikusteko, markatu goiko laukia eta erabili pressure=1 (edo, hobe, kendu tresna)"
+
+#: sendto_silhouette.inx:72
+msgid "Repeat each stroke"
+msgstr "Errepikatu trazu bakoitza"
+
+#: sendto_silhouette.inx:73
+msgid "Cut in opposite direction(s)"
+msgstr "Ebaki kontrako norabidean"
+
+#: sendto_silhouette.inx:74
+msgid "Position After Cutting"
+msgstr "Posizioa ebaki ondoren"
+
+#: sendto_silhouette.inx:75
+msgid "Start Position"
+msgstr "Hasierako posizioa"
+
+#: sendto_silhouette.inx:76
+msgid "Below Cut-Out"
+msgstr "Ebakiduraren azpian"
+
+#: sendto_silhouette.inx:78
+msgid "Choose position of blade relative to the media after cutting. \"Below Cut-Out\" is ideal for using cross-cutter."
+msgstr "Aukeratu labanak materialarekiko izango duen posizioa ebaki ondoren. \"Ebakiduraren azpian\" aproposa da zeharkako ebakigailua erabiltzeko."
+
+#: sendto_silhouette.inx:79
+msgid "End Position Offset [mm]"
+msgstr "Amaierako posizioaren desplazamendua [mm]"
+
+#: sendto_silhouette.inx:80
+msgid "Adjusts the final position selected above; currently only implemented for \"Below Cut-Out\". Allows you to leave space between cuts (or with a negative value, position above the bottom of the cut, which can reduce wasted material for repeating certain patterns)."
+msgstr "Goian hautatutako amaierako posizioa doitzen du; oraingoz \"Ebakiduraren azpian\" aukerarako soilik dago inplementatuta. Ebakien artean tartea uzteko aukera ematen du (edo, balio negatibo batekin, ebakiaren behealdetik gorago kokatzeko; horrek material-hondakinak murritz ditzake eredu jakin batzuk errepikatzean)."
+
+#: sendto_silhouette.inx:83
+msgid "Regmarks"
+msgstr "Erregistro-markak"
+
+#: sendto_silhouette.inx:84
+msgid "The document has registration marks"
+msgstr "Dokumentuak erregistro-markak ditu"
+
+#: sendto_silhouette.inx:85
+msgid "The document contains printed registration marks"
+msgstr "Dokumentuak erregistro-marka inprimatuak ditu"
+
+#: sendto_silhouette.inx:86
+msgid "Search for the registration marks automatically"
+msgstr "Bilatu erregistro-markak automatikoki"
+
+#: sendto_silhouette.inx:87
+msgid "Search for the registration marks automatically. Seems on some devices there is another mode, where you can set the references manually."
+msgstr "Bilatu erregistro-markak automatikoki. Badirudi gailu batzuetan beste modu bat dagoela, erreferentziak eskuz ezartzeko aukera ematen duena."
+
+#: sendto_silhouette.inx:88
+msgid "X mark distance [mm]"
+msgstr "X markaren distantzia [mm]"
+
+#: sendto_silhouette.inx:89
+msgid "Y mark distance [mm]"
+msgstr "Y markaren distantzia [mm]"
+
+#: sendto_silhouette.inx:90
+msgid "Position of regmark from document left [mm]"
+msgstr "Erregistro-markaren posizioa dokumentuaren ezkerraldetik [mm]"
+
+#: sendto_silhouette.inx:91
+msgid "Position of regmark from document top [mm]"
+msgstr "Erregistro-markaren posizioa dokumentuaren goialdetik [mm]"
+
+#: sendto_silhouette.inx:92
+msgid "Distance of the registration mark edges"
+msgstr "Erregistro-markaren ertzen distantzia"
+
+#: sendto_silhouette.inx:95
+msgid "Advanced"
+msgstr "Aurreratua"
+
+#: sendto_silhouette.inx:96
+msgid "Wait til done, after all data is sent"
+msgstr "Itxaron amaitu arte, datu guztiak bidali ondoren"
+
+#: sendto_silhouette.inx:97
+msgid "Keep dialog open until device becomes idle again."
+msgstr "Mantendu elkarrizketa-koadroa irekita gailua berriro inaktibo egon arte."
+
+#: sendto_silhouette.inx:98
+msgid "Sharpen Corners"
+msgstr "Izkina zorrotzak"
+
+#: sendto_silhouette.inx:98
+msgid "Lift head at sharp corners"
+msgstr "Altxatu burua izkina zorrotzetan"
+
+#: sendto_silhouette.inx:99
+msgid "Sharpen Corners - Start Ext. [mm]"
+msgstr "Izkina zorrotzak - Hasierako luzapena [mm]"
+
+#: sendto_silhouette.inx:100
+msgid "Sharpen Corners - End Ext. [mm]"
+msgstr "Izkina zorrotzak - Amaierako luzapena [mm]"
+
+#: sendto_silhouette.inx:101
+msgid "Overcut on closed paths [mm]"
+msgstr "Gain-ebakia bide itxietan [mm]"
+
+#: sendto_silhouette.inx:102
+msgid "Cutting Strategy"
+msgstr "Ebaketa-estrategia"
+
+#: sendto_silhouette.inx:103
+msgid "Z-Order"
+msgstr "Z ordena"
+
+#: sendto_silhouette.inx:104
+msgid "Without mat"
+msgstr "Ebaketa-oinarririk gabe"
+
+#: sendto_silhouette.inx:105
+msgid "Minimized Traveling"
+msgstr "Ibilbide minimoa"
+
+#: sendto_silhouette.inx:106
+msgid "Minimized Traveling (fully optimized)"
+msgstr "Ibilbide minimoa (guztiz optimizatua)"
+
+#: sendto_silhouette.inx:107
+msgid "Minimized Traveling (no reverse)"
+msgstr "Ibilbide minimoa (alderantzikatu gabe)"
+
+#: sendto_silhouette.inx:109
+msgid ""
+"\n"
+"Z-Order: Leaf cut order as defined in input svg.\n"
+"Without mat: Subdivide, sort, and choose cut directions, so that a cutting mat is not needed in most cases.\n"
+"Minimal Traveling: Find the nearest startpoint to minimize travel movements\n"
+"Minimal Traveling (fully optimized): Additionally search startpoints in closed paths\n"
+"Minimal Traveling (no reverse): Like fully optimized but respect original orientations of paths"
+msgstr "\nZ ordena: utzi ebaketa-ordena sarrerako SVGan definitutako moduan.\nEbaketa-oinarririk gabe: zatitu, ordenatu eta aukeratu ebaketa-norabideak, kasu gehienetan ebaketa-oinarririk behar ez izateko.\nIbilbide minimoa: bilatu hasiera-puntu hurbilena, joan-etorriak minimizatzeko\nIbilbide minimoa (guztiz optimizatua): bilatu hasiera-puntuak bide itxietan ere\nIbilbide minimoa (alderantzikatu gabe): guztiz optimizatua bezala, baina bideen jatorrizko orientazioak errespetatuz"
+
+#: sendto_silhouette.inx:115
+msgid "Pre-orient paths"
+msgstr "Aurreorientatu bideak"
+
+#: sendto_silhouette.inx:116
+msgid "As in SVG"
+msgstr "SVGan bezala"
+
+#: sendto_silhouette.inx:117
+msgid "Descending Y (pull through tool)"
+msgstr "Y beheranzkoa (tresnan zehar tiratuz)"
+
+#: sendto_silhouette.inx:118
+msgid "Ascending Y (push into tool)"
+msgstr "Y goranzkoa (tresnarantz bultzatuz)"
+
+#: sendto_silhouette.inx:119
+msgid "Descending X (right to left)"
+msgstr "X beheranzkoa (eskuinetik ezkerrera)"
+
+#: sendto_silhouette.inx:120
+msgid "Ascending X (left to right)"
+msgstr "X goranzkoa (ezkerretik eskuinera)"
+
+#: sendto_silhouette.inx:122
+msgid "Note: Some strategies like \"Without Mat\" may reverse some path orientations, so final cut may not strictly obey orientation chosen above."
+msgstr "Oharra: estrategia batzuek, \"Ebaketa-oinarririk gabe\" bezalakoek, bide batzuen orientazioa alderantzika dezakete; beraz, baliteke azken ebakiak goian aukeratutako orientazioa zehatz-mehatz ez betetzea."
+
+#: sendto_silhouette.inx:123
+msgid "Fuse coincident paths"
+msgstr "Batu bat datozen bideak"
+
+#: sendto_silhouette.inx:124
+msgid "Merges consecutive paths that end and start with same point to minimize tool lifting. (Most effective with the Min Travel strategies.)"
+msgstr "Puntu berean amaitu eta hasten diren ondoz ondoko bideak batzen ditu, tresna ahalik eta gutxien altxatzeko. (Eraginkorragoa da ibilbide minimoko estrategiekin.)"
+
+#: sendto_silhouette.inx:125
+msgid "Enable Software Clipping"
+msgstr "Gaitu software bidezko mozketa"
+
+#: sendto_silhouette.inx:128
+msgid "Log and Dump"
+msgstr "Erregistroa eta iraulketa"
+
+#: sendto_silhouette.inx:129
+msgid "Save log messages in file"
+msgstr "Gorde erregistro-mezuak fitxategian"
+
+#: sendto_silhouette.inx:130
+msgid "Include final cut paths in log (for debugging)"
+msgstr "Sartu azken ebaketa-bideak erregistroan (arazketarako)"
+
+#: sendto_silhouette.inx:131
+msgid "Append to log/dump files rather than overwriting"
+msgstr "Gehitu erregistro-/iraulketa-fitxategien amaieran, gainidatzi beharrean"
+
+#: sendto_silhouette.inx:132
+msgid "Transcribe cutter commands to file"
+msgstr "Transkribatu ebakigailuaren komandoak fitxategi batera"
+
+#: sendto_silhouette.inx:133
+msgid "Include cutter queries in command transcript"
+msgstr "Sartu ebakigailuari egindako kontsultak komandoen transkripzioan"
+
+#: sendto_silhouette.inx:134
+msgid "Dry Run: do not send commands to device"
+msgstr "Simulazioa: ez bidali komandorik gailura"
+
+#: sendto_silhouette.inx:136
+msgid "Override cutter model"
+msgstr "Behartu ebakigailuaren modeloa"
+
+#: sendto_silhouette.inx:137
+msgid "-- as detected --"
+msgstr "-- detektatu bezala --"
+
+#: sendto_silhouette.inx:152
+msgid "Using any setting other than `as detected' is not recommended except when performing a dry run."
+msgstr "Ez da gomendatzen `detektatu bezala' ez den beste ezarpenik erabiltzea, simulazio bat egitean izan ezik."
+
+#: sendto_silhouette.inx:155
+msgid "Blade Setting"
+msgstr "Labanaren ezarpena"
+
+#: sendto_silhouette.inx:156
+msgid ""
+"\n"
+"Always use the least amount of blade possible.\n"
+"\n"
+"1) Take a sheet of the media you are trying to cut and fold it in half.\n"
+"\n"
+"2) Take the blade out of the machine, set it to 1 and hold it in your hand as you would a pen but held vertically as it would be in the machine.\n"
+"\n"
+"3) Get your folded media and with your blade held like a pen but kept vertically press firmly down on the media and 'draw' a line.\n"
+"\n"
+"4) Next have a look at the media; with the correct setting you should have just cut a line through the top layer of the folded card without cutting in to the back layer. If you have not cut through the media, increase the blade by 1 position and repeat from step 3.\n"
+"\n"
+"5) Keep doing this until you reach the correct setting to cut the top layer without cutting the back.\n"
+"\n"
+"6) Once this is done the blade can be put back in to the machine.\n"
+"      "
+msgstr "\nErabili beti ahalik eta laban gutxien.\n\n1) Hartu ebaki nahi duzun materialaren orri bat eta tolestu erditik.\n\n2) Atera labana makinatik, ezarri 1ean eta heldu eskuan boligrafo bati bezala, baina bertikalean, makinan egongo litzatekeen bezala.\n\n3) Hartu tolestutako materiala eta, labana boligrafo bat bezala baina bertikalean helduta, sakatu irmo materialaren gainean eta 'marraztu' lerro bat.\n\n4) Ondoren, begiratu materialari: ezarpen zuzenarekin, tolestutako txartelaren goiko geruza soilik ebaki beharko zenuke, atzeko geruza ebaki gabe. Materiala ebaki ez baduzu, handitu labana posizio bat eta errepikatu 3. urratsetik.\n\n5) Jarraitu horrela goiko geruza atzekoa ebaki gabe mozteko ezarpen zuzena aurkitu arte.\n\n6) Hori egindakoan, labana makinan jar dezakezu berriro.\n      "
+
+#: sendto_silhouette.inx:171
+msgid "Diameter of the used blade type [mm]"
+msgstr "Erabilitako laban motaren diametroa [mm]"
+
+#: sendto_silhouette.inx:172
+msgid "Correct value for the silhouette blade is 0.9mm"
+msgstr "Silhouette labanaren balio zuzena 0,9 mm da"
+
+#: sendto_silhouette.inx:174
+msgid "About"
+msgstr "Honi buruz"
+
+#: sendto_silhouette.inx:186 silhouette_multi.inx:29
+msgid "Export"
+msgstr "Esportatu"
+
+#: silhouette_multi.inx:3
+msgid "Silhouette Multiple Actions"
+msgstr "Silhouette ekintza anitzak"
+
+#: silhouette_multi.inx:10
+msgid "Debugging Settings"
+msgstr "Arazketa-ezarpenak"
+
+#: silhouette_multi.inx:13
+msgid "For normal use you may leave these options unchecked."
+msgstr "Erabilera arruntean, aukera hauek markatu gabe utz ditzakezu."
+
+#: silhouette_multi.inx:14
+msgid "Dry run: only show commands"
+msgstr "Simulazioa: erakutsi komandoak soilik"
+
+#: silhouette_multi.inx:15
+msgid "Wait for cutter to finish before returning to Inkscape"
+msgstr "Itxaron ebakigailuak amaitu arte Inkscapera itzuli aurretik"
+
+#: silhouette_multi.inx:16
+msgid "Verbose output"
+msgstr "Irteera xehatua"
+
+#: silhouette_multi.inx:23
+msgid "Cutting settings appear in the next step."
+msgstr "Ebaketa-ezarpenak hurrengo urratsean agertzen dira."
+
+#: sendto_silhouette.py:861
+msgid "Warning: unable to draw text; please convert it to a path first. Or consider using the Hershey Text extension which can be installed in the 'Render' category of extensions."
+msgstr "Abisua: ezin da testua marraztu; bihurtu bide lehenik. Bestela, erabili Hershey Text hedapena, hedapenen 'Render' kategorian instala daitekeena."
+
+#: sendto_silhouette.py:871
+msgid "Warning: unable to draw bitmap images; please convert them to line art first.  Consider using the 'Trace bitmap...' tool of the 'Path' menu.  Mac users please note that some X11 settings may cause cut-and-paste operations to paste in bitmap copies."
+msgstr "Abisua: ezin dira bit-mapa irudiak marraztu; bihurtu lerro-marrazki lehenik.  Erabili 'Path' menuko 'Trace bitmap...' tresna.  Mac erabiltzaileek kontuan izan X11 ezarpen batzuen ondorioz ebaki eta itsatsi eragiketek bit-mapa kopiak itsats ditzaketela."
+
+#: sendto_silhouette.py:909
+msgid "Warning: unable to draw <{str(t[-1])}> object,"
+msgstr "Abisua: ezin da <{str(t[-1])}> objektua marraztu,"
+
+
+#: sendto_silhouette.inx:169
+msgid "Bluetooth MAC address"
+msgstr "Bluetooth MAC helbidea"
+
+#: sendto_silhouette.inx:170
+msgid "Scan for Bluetooth devices (list, then stop)"
+msgstr "Bilatu Bluetooth gailuak (zerrendatu eta gelditu)"
+
+#: sendto_silhouette.inx:171
+msgid "Connect over Bluetooth instead of USB (e.g. 00:1B:41:33:44:55); tick the scan above to discover the address. Leave empty for USB; pair the cutter with your operating system first."
+msgstr "Konektatu Bluetooth bidez USB beharrean (adib. 00:1B:41:33:44:55); markatu goiko bilaketa helbidea aurkitzeko. Utzi hutsik USB bidez konektatzeko; lehenik, parekatu ebakigailua zure sistema eragilearekin."
+
+#: sendto_silhouette.inx:172
+msgid "The cutter model is detected from its firmware. If it is not recognised, set it with 'Override cutter model' on the Log and Dump tab."
+msgstr "Ebakigailuaren modeloa bere firmwaretik detektatzen da. Ezagutzen ez bada, ezarri 'Behartu ebakigailuaren modeloa' aukerarekin, 'Erregistroa eta iraulketa' fitxan."

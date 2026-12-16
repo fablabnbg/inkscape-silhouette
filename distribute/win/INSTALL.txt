@@ -1,9 +1,19 @@
-1. Install zadig (https://zadig.akeo.ie/)
-2. Run zadig
-3. Check "Options" > "List all devices"
-4. Select "USB Printing Support" (DE:"USB-Druckerunterstützung") in main window dropdown
-5. In selectbox select "libusb-win32"
-6. Click "replace driver"; After installation close zadig
-# No more needed with 1.22: 7. Enter "pyusb-1.0.2" and copy folder "usb" to C:\Progams\Inkscape\lib\python2.7\site-packages"
-8. Copy all files in "inkscape-silhouette-main" to C:\Programs\Inkscape\share\extensions
-9. Run inkscape; The extension can be found under "Extensions" > "Export" > "Send to Silhouette"
+Installing inkscape-silhouette on Windows
+
+Driver (with the cutter plugged in to USB):
+1. Run zadig-2.4.exe from this zip, or a newer version from https://zadig.akeo.ie/
+2. Select "Options" > "List all devices"
+3. Select "USB Printing Support" (German: "USB-Druckerunterstützung") in the dropdown,
+   and check that the USB ID starts with 0B4D
+4. Select the driver "libusb-win32" and click "Replace Driver"
+
+Extension:
+5. Copy the contents of the folder "inkscape-silhouette" in this zip to one of:
+   - %APPDATA%\inkscape\extensions (for your user only, no admin rights needed)
+   - C:\Program Files\Inkscape\share\inkscape\extensions (for all users)
+6. Restart Inkscape. The extension is under "Extensions" > "Export" > "Send to Silhouette".
+
+Preview needs matplotlib, which the Python bundled with Inkscape does not include.
+Untick "Preview" in the extension's dialog, or install matplotlib.
+
+See https://github.com/fablabnbg/inkscape-silhouette#windows for details.
