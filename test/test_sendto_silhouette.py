@@ -218,8 +218,13 @@ class PreviewTest(SendtoSilhouetteTest):
     def test_missing_matplotlib_says_nothing_was_sent(self, show_plotcuts, cameo):
         logfile = os.path.join(self.tempdir, "preview.log")
         with Capture("stderr") as stderr:
-            self.e.run(["--preview=true", f"--logfile={logfile}",
-                        self.data_file(self.source_file)])
+            try:
+                self.e.run(["--preview=true", f"--logfile={logfile}",
+                            self.data_file(self.source_file)])
+            finally:
+                # Windows cannot remove the temporary directory while
+                # the log file is open.
+                self.e.log.close()
 
         show_plotcuts.assert_called_once()
         cameo.assert_not_called()
