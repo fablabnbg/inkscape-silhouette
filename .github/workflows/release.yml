@@ -8,6 +8,8 @@ on:
 jobs:
   release-please:
     name: Maintain the release PR, create the release
+    # Forks that sync main should not get release PRs or releases.
+    if: github.repository == 'fablabnbg/inkscape-silhouette'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
