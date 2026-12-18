@@ -542,3 +542,19 @@ msgstr ""
 #: sendto_silhouette.inx:172
 msgid "The cutter model is detected from its firmware. If it is not recognised, set it with 'Override cutter model' on the Log and Dump tab."
 msgstr ""
+
+#: sendto_silhouette.inx:97
+msgid "Start mark search further from left [mm]"
+msgstr ""
+
+#: sendto_silhouette.inx:98
+msgid "Start mark search further from top [mm]"
+msgstr ""
+
+#: sendto_silhouette.inx:99
+msgid "The automatic search starts 10 mm before the marks. If it gives up before reaching them (for example, a sheet on a cutting mat starts past the mat's border), move the start further in. The cut does not move."
+msgstr ""
+
+#: sendto_silhouette.inx:100
+msgid "For several jobs on one loaded sheet, set \"Position After Cutting\" to \"Start Position\": \"Below Cut-Out\" moves the origin to the bottom of each cut, and the next search starts that much further in."
+msgstr ""
