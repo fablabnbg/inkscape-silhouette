@@ -210,6 +210,29 @@ class ParameterTest(SendtoSilhouetteTest):
         dev.transport.close.assert_called_once_with()
 
 
+class PreviewTest(SendtoSilhouetteTest):
+    source_file = "plus_with_duplicate.svg"
+
+    @mock.patch("sendto_silhouette.SilhouetteCameo")
+    @mock.patch("silhouette.read_dump.show_plotcuts", return_value=2)
+    def test_missing_matplotlib_says_nothing_was_sent(self, show_plotcuts, cameo):
+        logfile = os.path.join(self.tempdir, "preview.log")
+        with Capture("stderr") as stderr:
+            try:
+                self.e.run(["--preview=true", f"--logfile={logfile}",
+                            self.data_file(self.source_file)])
+            finally:
+                # Windows cannot remove the temporary directory while
+                # the log file is open.
+                self.e.log.close()
+
+        show_plotcuts.assert_called_once()
+        cameo.assert_not_called()
+        message = stderr.getvalue()
+        self.assertIn("Nothing has been sent to the cutter", message)
+        self.assertIn("Preview", message)
+
+
 class PlusTest(SendtoSilhouetteTest):
     source_file = "plus_with_duplicate.svg"
 
