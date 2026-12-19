@@ -6,3 +6,6 @@
 # Test artifact locally
 silhouette.log
 testcut_square_triangle_o.cmd
+autoblade.cmd
+regmark.cmd
+testcut.cmd
