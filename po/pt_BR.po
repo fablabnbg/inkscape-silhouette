@@ -670,3 +670,23 @@ msgstr "Conectar via Bluetooth em vez de USB (por ex. 00:1B:41:33:44:55); marque
 #: sendto_silhouette.inx:172
 msgid "The cutter model is detected from its firmware. If it is not recognised, set it with 'Override cutter model' on the Log and Dump tab."
 msgstr "O modelo da ferramenta de corte é detectado a partir de seu firmware. Se não for reconhecido, defina-o com 'Sobrepor modelo da ferramenta de corte' na aba 'Registro e Despejo'."
+
+# Machine-generated translation; needs review.
+#: sendto_silhouette.inx:97
+msgid "Start mark search further from left [mm]"
+msgstr "Iniciar a busca das marcas mais longe da esquerda [mm]"
+
+# Machine-generated translation; needs review.
+#: sendto_silhouette.inx:98
+msgid "Start mark search further from top [mm]"
+msgstr "Iniciar a busca das marcas mais longe do topo [mm]"
+
+# Machine-generated translation; needs review.
+#: sendto_silhouette.inx:99
+msgid "The automatic search starts 10 mm before the marks. If it gives up before reaching them (for example, a sheet on a cutting mat starts past the mat's border), move the start further in. The cut does not move."
+msgstr "A busca automática começa 10 mm antes das marcas. Se ela desistir antes de alcançá-las (por exemplo, uma folha sobre uma base de corte começa depois da borda da base), mova o início mais para dentro. O corte não se move."
+
+# Machine-generated translation; needs review.
+#: sendto_silhouette.inx:100
+msgid "For several jobs on one loaded sheet, set \"Position After Cutting\" to \"Start Position\": \"Below Cut-Out\" moves the origin to the bottom of each cut, and the next search starts that much further in."
+msgstr "Para vários trabalhos em uma mesma folha carregada, defina \"Posição após o Corte\" como \"Posição Inicial\": \"Abaixo do Recorte\" move a origem para a parte de baixo de cada corte, e a busca seguinte começa essa distância mais para dentro."

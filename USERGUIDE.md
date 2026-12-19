@@ -83,6 +83,10 @@ Note: You have the option of using the provided template at `examples/registrati
 On some devices have an offset between the search optics and the cutting knife.
 For enhanced precision, you may have to set an offset on **X-Offset** and/or **Y-Offset** on the **Silhouette** tab to compensate.
 
+If the search fails with "Couldn't find registration marks" and the head stops before it reaches the first mark, the search started too close to the edge. It starts 10 mm before the marks, measured from where the machine loaded the media, so a sheet on a cutting mat can begin past that point. Increase **Start mark search further from top** (and from left if needed), for example to *20*. This moves only the search; the cut stays where it was. Loading the media twice (load, switch off and on, load again) has the same effect ([#128](https://github.com/fablabnbg/inkscape-silhouette/issues/128)).
+
+To cut several jobs on one loaded sheet, set **Position After Cutting** to **Start Position**. With **Below Cut-Out**, each job moves the origin to the bottom of its cut, so the next search starts that much further in and misses the marks.
+
 ---
 
 ## Connecting over Bluetooth

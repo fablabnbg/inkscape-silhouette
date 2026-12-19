@@ -660,3 +660,23 @@ msgid ""
 "The cutter model is detected from its firmware. If it is not recognised, set "
 "it with 'Override cutter model' on the Log and Dump tab."
 msgstr "El modelo de la cortadora se detecta a partir de su firmware. Si no se reconoce, configúralo mediante la opción \"Forzar modelo de cortadora\" en la pestaña \"LOG y Dump\"."
+
+# Machine-generated translation; needs review.
+#: sendto_silhouette.inx:97
+msgid "Start mark search further from left [mm]"
+msgstr "Empezar la búsqueda de marcas más lejos de la izquierda [mm]"
+
+# Machine-generated translation; needs review.
+#: sendto_silhouette.inx:98
+msgid "Start mark search further from top [mm]"
+msgstr "Empezar la búsqueda de marcas más lejos de arriba [mm]"
+
+# Machine-generated translation; needs review.
+#: sendto_silhouette.inx:99
+msgid "The automatic search starts 10 mm before the marks. If it gives up before reaching them (for example, a sheet on a cutting mat starts past the mat's border), move the start further in. The cut does not move."
+msgstr "La búsqueda automática empieza 10 mm antes de las marcas. Si se detiene antes de alcanzarlas (por ejemplo, si una hoja sobre una base de corte empieza más allá del borde de la base), mueve el inicio más hacia dentro. El corte no se mueve."
+
+# Machine-generated translation; needs review.
+#: sendto_silhouette.inx:100
+msgid "For several jobs on one loaded sheet, set \"Position After Cutting\" to \"Start Position\": \"Below Cut-Out\" moves the origin to the bottom of each cut, and the next search starts that much further in."
+msgstr "Para varios trabajos en una misma hoja cargada, ajusta \"Posición después de cortar\" a \"Posición de inicio\": \"Debajo del recorte\" mueve el origen al final de cada corte, y la siguiente búsqueda empieza esa distancia más hacia dentro."

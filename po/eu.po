@@ -539,3 +539,23 @@ msgstr "Konektatu Bluetooth bidez USB beharrean (adib. 00:1B:41:33:44:55); marka
 #: sendto_silhouette.inx:172
 msgid "The cutter model is detected from its firmware. If it is not recognised, set it with 'Override cutter model' on the Log and Dump tab."
 msgstr "Ebakigailuaren modeloa bere firmwaretik detektatzen da. Ezagutzen ez bada, ezarri 'Behartu ebakigailuaren modeloa' aukerarekin, 'Erregistroa eta iraulketa' fitxan."
+
+# Machine-generated translation; needs review.
+#: sendto_silhouette.inx:97
+msgid "Start mark search further from left [mm]"
+msgstr "Hasi marken bilaketa ezkerraldetik urrunago [mm]"
+
+# Machine-generated translation; needs review.
+#: sendto_silhouette.inx:98
+msgid "Start mark search further from top [mm]"
+msgstr "Hasi marken bilaketa goialdetik urrunago [mm]"
+
+# Machine-generated translation; needs review.
+#: sendto_silhouette.inx:99
+msgid "The automatic search starts 10 mm before the marks. If it gives up before reaching them (for example, a sheet on a cutting mat starts past the mat's border), move the start further in. The cut does not move."
+msgstr "Bilaketa automatikoa markak baino 10 mm lehenago hasten da. Markak iritsi aurretik amore ematen badu (adibidez, ebaketa-tapete bateko orria tapetearen ertzetik haratago hasten bada), eraman hasiera barrurago. Ebakidura ez da mugitzen."
+
+# Machine-generated translation; needs review.
+#: sendto_silhouette.inx:100
+msgid "For several jobs on one loaded sheet, set \"Position After Cutting\" to \"Start Position\": \"Below Cut-Out\" moves the origin to the bottom of each cut, and the next search starts that much further in."
+msgstr "Kargatutako orri bakarrean hainbat lan egiteko, ezarri \"Posizioa ebaki ondoren\" \"Hasierako posizioa\" aukeran: \"Ebakiduraren azpian\" aukerak jatorria ebaki bakoitzaren behealdera eramaten du, eta hurrengo bilaketa hainbeste barrurago hasten da."
