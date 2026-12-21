@@ -179,17 +179,18 @@ Finally, load the file with:
 <details>
 <summary>Click to get steps</summary>
 
-* Install prerequisites:
-  * Install homebrew http://brew.sh/
-  * `brew install libusb`
-  * Install Inkscape
-      * Either with homebrew: `brew install inkscape`
-      * Or manually from their [website](https://inkscape.org/)
+* Install `libusb` prerequisite:
+  * Either using Homebrew http://brew.sh/ `brew install libusb`,
+  * or MacPorts https://www.macports.org/ `port install libusb`.
+* Install Inkscape
+    * Either with homebrew: `brew install inkscape`
+    * Or manually from their [website](https://inkscape.org/)
 * Install the extension:
   * `./install_osx.sh`
-  * Add the suggested python interpreter for user extensions in `~/Library/Application Support/org.inkscape.Inkscape/config/inkscape/preferences.xml` on `<group id="extensions" python-interpreter="/..." />`. For details on selecting a specific interpreter version see [Inkscape Wiki - Extension Interpreters](https://inkscape.gitlab.io/extensions/documentation/authors/interpreters.html):
-    * e.g. `python-interpreter="/Users/username/.local/share/venvs/inkscape/bin/python3"`
-  * The installer includes `bleak`, which provides Bluetooth Low Energy support. On the first BLE scan, macOS may ask for Bluetooth permission for Inkscape; allow it to discover and connect to the cutter.
+
+The installer includes `bleak` Python library, which provides Bluetooth Low Energy support. 
+On the first BLE scan, macOS may ask for Bluetooth permission for Inkscape; allow it to discover and connect to the cutter. 
+If it doesn't, add Inkscape manually under **System Settings → Privacy & Security → Bluetooth**.
 
 </details>
 
