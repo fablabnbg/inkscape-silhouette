@@ -18,16 +18,4 @@ else
     exit -1
 fi
 
-echo "Removing old venv (if any)..."
-rm -rf "$VENV"
-mkdir -p "$(dirname "$VENV")"
-
-echo "Creating new venv (inherits Inkscape's packages)..."
-"$INK_PY" -m venv --system-site-packages "$VENV"
-
-echo "Activating and chaining up to second stage install"
-source "$VENV/bin/activate"
-python -m ensurepip -U || true
-pip install --upgrade pip
-
-./install_osx_stage2.py
+./install_osx_stage2.py "$INK_PY"
