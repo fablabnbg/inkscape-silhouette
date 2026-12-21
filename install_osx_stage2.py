@@ -75,9 +75,11 @@ def install_prerequisites():
         try:
             return_code = subprocess.call(pip_cmd, shell=True)
             if return_code > 0:
-                raise OSError("command returned code {}, try running again using sudo".format(return_code))
+                raise OSError(
+                    f"command returned code {return_code}"
+                )
         except OSError:
-            logger.error("unable to install module. Try running '%s' manually", prerequisite)
+            logger.error("unable to install module. Try running '%s' manually", pip_cmd)
             raise
 
 
