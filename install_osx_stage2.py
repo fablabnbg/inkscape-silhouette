@@ -10,16 +10,21 @@ between inscape upgrades.
 @contact: brian at bustin.us
 '''
 import os, sys, shutil, logging, subprocess
+import platform
+import re
+from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
 prerequisites = ["cssselect", "xmltodict", "lxml", "pyusb", "libusb1",
-                 "numpy", "tinycss2", "matplotlib", "wxPython", "bleak"]
+                 "numpy", "tinycss2", "matplotlib", "wxPython", "bleak", "async-timeout"]
 extensions_dir = os.path.join(os.path.expanduser("~"), "Library","Application Support","org.inkscape.Inkscape","config","inkscape","extensions")
 extension_files = ["sendto_silhouette.inx", "sendto_silhouette.py",
                    "silhouette_multi.inx",  "silhouette_multi.py",
                    "render_silhouette_regmarks.inx", "render_silhouette_regmarks.py",
                    "silhouette"]
+
+inkscape_python_version = "3.10"
 
 
 def install_inkscape_silhouette():
@@ -37,12 +42,17 @@ def install_inkscape_silhouette():
         if not os.path.isdir(extensions_dir):
             logger.info("creating extensions dir %s", extensions_dir)
             os.makedirs(extensions_dir)
-
+        py_path = Path(sys.argv[1])
+        ink_py = py_path.name.replace("python", "")
+        if re.match(r"3\.[0-9]+", ink_py):
+            logger.info("detected inkscape python version: %s", ink_py)
+            global inkscape_python_version
+            inkscape_python_version = ink_py
+        else:
+            logger.info("could not detect inkscape python version from path %s", py_path)
         install_prerequisites()
         install_extension()
-        check_libusb()
         logger.info("inkscape_silhouette extension install ended")
-        logger.info("\x1b[31;20mDon't forget\x1b[0m to add 'python-interpreter=\"%s\"' to your extension preference file.", subprocess.check_output(["which", "python3"]).decode("utf-8").replace("\n", ""))
     except Exception as ex:
         logger.warning("inkscape_silhouette install was unsuccessful. Please check previous messages for the cause. Details: %s", ex)
 
@@ -51,12 +61,23 @@ def install_prerequisites():
     logger.info("installing inkscape_silhouette prerequisites")
     for prerequisite in prerequisites:
         logger.debug("installing %s", prerequisite)
+        impl = "cp"
+        abi = impl + inkscape_python_version.replace('.', '')
+        machine = platform.machine()
+        # we are not allowed to execute inkscape's python3 from shell anymore
+        # https://gitlab.com/inkscape/inkscape/-/work_items/6047
+        # therefore we use system pip3 to install into extensions directory
+        # with specific platform compatibility tags
+        pip_cmd = f"pip3 install --target '{extensions_dir}' " \
+                  f"--python-version {inkscape_python_version} --implementation {impl} --abi {abi} " \
+                  f"--platform macosx_11_0_{machine} --only-binary=:all: " \
+                  f"--upgrade {prerequisite}"
         try:
-            return_code = subprocess.call("pip3 install {}".format(prerequisite), shell=True)
+            return_code = subprocess.call(pip_cmd, shell=True)
             if return_code > 0:
                 raise OSError("command returned code {}, try running again using sudo".format(return_code))
         except OSError:
-            logger.error("unable to install module. Try running 'pip3 install %s' manually", prerequisite)
+            logger.error("unable to install module. Try running '%s' manually", prerequisite)
             raise
 
 
@@ -117,10 +138,6 @@ if __name__ == "__main__":
     log_formatter = logging.Formatter('%(levelname)s: %(message)s')
     log_console.setFormatter(log_formatter)
     logger.addHandler(log_console)
-
-    if sys.prefix == sys.base_prefix:
-        logger.critical("The installer should be running in a virtual environment. \x1b[31;20mPlease run install_osx.sh\x1b[0m. Bailing out.")
-        sys.exit(-1)
 
     # run installer
     install_inkscape_silhouette()
