@@ -8,14 +8,30 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-03-12 12:18+0100\n"
+"POT-Creation-Date: 2026-12-22 13:13+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: render_silhouette_regmarks.inx:3
+msgid "Silhouette Regmarks"
+msgstr ""
+
+#: render_silhouette_regmarks.inx:6
+msgid "Registration mark style"
+msgstr ""
+
+#: render_silhouette_regmarks.inx:7
+msgid "Standard (square + two L-marks)"
+msgstr ""
+
+#: render_silhouette_regmarks.inx:8
+msgid "4 corner (four L-marks, e.g. Cameo 5 Alpha)"
+msgstr ""
 
 #: sendto_silhouette.inx:3
 msgid "Send to Silhouette"
@@ -189,8 +205,8 @@ msgstr ""
 msgid "Blade Depth (for AutoBlade)"
 msgstr ""
 
-#: sendto_silhouette.inx:63
-msgid "Use speed=0, pressure=0, depth=-1 to take the media defaults. Pressure values of 19 or more could trigger the trackenhancing feature, which means a movement along the full media height before start. Beware."
+#: sendto_silhouette.inx:64
+msgid "Use pressure=0, speed=0, depth=-1 to take the media defaults. Pressure values of 19 or more could trigger the trackenhancing feature, which means a movement along the full media height before start. Beware."
 msgstr ""
 
 #: sendto_silhouette.inx:64
@@ -227,6 +243,14 @@ msgstr ""
 
 #: sendto_silhouette.inx:71
 msgid "To see the used area, tick the checkmark above and use pressure=1 (or better remove tool)"
+msgstr ""
+
+#: sendto_silhouette.inx:73
+msgid "Test cut"
+msgstr ""
+
+#: sendto_silhouette.inx:74
+msgid "Cut a 10 mm square with a triangle inside instead of the document, to check pressure, speed and blade depth. It is cut 1.5 mm in from the position set by the X and Y offsets. Overcut does not apply."
 msgstr ""
 
 #: sendto_silhouette.inx:72
@@ -281,12 +305,12 @@ msgstr ""
 msgid "Search for the registration marks automatically. Seems on some devices there is another mode, where you can set the references manually."
 msgstr ""
 
-#: sendto_silhouette.inx:88
-msgid "X mark distance [mm]"
+#: sendto_silhouette.inx:91
+msgid "Use 4 registration marks"
 msgstr ""
 
-#: sendto_silhouette.inx:89
-msgid "Y mark distance [mm]"
+#: sendto_silhouette.inx:92
+msgid "On the Cameo 5α/plus and pro mk-ii, registration marks in 4 corners can be used. Has no effect on other devices."
 msgstr ""
 
 #: sendto_silhouette.inx:90
@@ -297,8 +321,44 @@ msgstr ""
 msgid "Position of regmark from document top [mm]"
 msgstr ""
 
+#: render_silhouette_regmarks.inx:12
+msgid "Spacing of the registration mark edges"
+msgstr ""
+
+#: render_silhouette_regmarks.inx:13 sendto_silhouette.inx:97
+msgid "X mark to mark distance [mm]"
+msgstr ""
+
+#: render_silhouette_regmarks.inx:14 sendto_silhouette.inx:98
+msgid "Y mark to mark distance [mm]"
+msgstr ""
+
+#: render_silhouette_regmarks.inx:15 sendto_silhouette.inx:99
+msgid "Distance between registration mark edges"
+msgstr ""
+
+#: render_silhouette_regmarks.inx:16
+msgid "Note: If width and length spacing is zero, then it is calculated from current document size."
+msgstr ""
+
+#: render_silhouette_regmarks.inx:17
+msgid "display verbose log messages"
+msgstr ""
+
+#: render_silhouette_regmarks.inx:21
+msgid "Render"
+msgstr ""
+
 #: sendto_silhouette.inx:92
 msgid "Distance of the registration mark edges"
+msgstr ""
+
+#: sendto_silhouette.inx:96
+msgid "Note: If mark offset from document top and left spacing is zero, then it is calculated from Regmark layer."
+msgstr ""
+
+#: sendto_silhouette.inx:100
+msgid "Note: If width and length spacing is zero, then it is calculated from Regmark layer or current document size."
 msgstr ""
 
 #: sendto_silhouette.inx:95
@@ -415,6 +475,10 @@ msgstr ""
 msgid "Save log messages in file"
 msgstr ""
 
+#: sendto_silhouette.inx:138
+msgid "Note: If path is empty, system default will be chosen."
+msgstr ""
+
 #: sendto_silhouette.inx:130
 msgid "Include final cut paths in log (for debugging)"
 msgstr ""
@@ -445,6 +509,34 @@ msgstr ""
 
 #: sendto_silhouette.inx:152
 msgid "Using any setting other than `as detected' is not recommended except when performing a dry run."
+msgstr ""
+
+#: sendto_silhouette.inx:170
+msgid "Bluetooth"
+msgstr ""
+
+#: sendto_silhouette.inx:171
+msgid "Connection type"
+msgstr ""
+
+#: sendto_silhouette.inx:172
+msgid "USB"
+msgstr ""
+
+#: sendto_silhouette.inx:173
+msgid "Bluetooth Classic (RFCOMM)"
+msgstr ""
+
+#: sendto_silhouette.inx:174
+msgid "Bluetooth Low Energy (BLE)"
+msgstr ""
+
+#: sendto_silhouette.inx:176
+msgid "Scan for nearby devices (list, then stop)"
+msgstr ""
+
+#: sendto_silhouette.inx:177
+msgid "Scanning lists every device visible through the selected Bluetooth transport. It is not limited to Silhouette cutters."
 msgstr ""
 
 #: sendto_silhouette.inx:155
@@ -503,6 +595,10 @@ msgid "Dry run: only show commands"
 msgstr ""
 
 #: silhouette_multi.inx:15
+msgid "Skip reading registration marks after the first action"
+msgstr ""
+
+#: silhouette_multi.inx:15
 msgid "Wait for cutter to finish before returning to Inkscape"
 msgstr ""
 
@@ -512,6 +608,30 @@ msgstr ""
 
 #: silhouette_multi.inx:23
 msgid "Cutting settings appear in the next step."
+msgstr ""
+
+#: render_silhouette_regmarks.py:184
+msgid "[INFO]: page width "
+msgstr ""
+
+#: render_silhouette_regmarks.py:185
+msgid "[INFO]: page height "
+msgstr ""
+
+#: render_silhouette_regmarks.py:186
+msgid "[INFO]: regmark from document left "
+msgstr ""
+
+#: render_silhouette_regmarks.py:187
+msgid "[INFO]: regmark from document top "
+msgstr ""
+
+#: render_silhouette_regmarks.py:188
+msgid "[INFO]: regmark to regmark spacing X "
+msgstr ""
+
+#: render_silhouette_regmarks.py:189
+msgid "[INFO]: regmark to regmark spacing Y "
 msgstr ""
 
 #: sendto_silhouette.py:861
@@ -526,17 +646,32 @@ msgstr ""
 msgid "Warning: unable to draw <{str(t[-1])}> object,"
 msgstr ""
 
-
 #: sendto_silhouette.inx:169
 msgid "Bluetooth MAC address"
 msgstr ""
 
-#: sendto_silhouette.inx:170
-msgid "Scan for Bluetooth devices (list, then stop)"
+#: sendto_silhouette.inx:179
+msgid "Bluetooth Classic only. Pair the cutter with the operating system, scan, then enter its MAC address."
 msgstr ""
 
-#: sendto_silhouette.inx:171
-msgid "Connect over Bluetooth instead of USB (e.g. 00:1B:41:33:44:55); tick the scan above to discover the address. Leave empty for USB; pair the cutter with your operating system first."
+#: sendto_silhouette.inx:180
+msgid "BLE advertised name"
+msgstr ""
+
+#: sendto_silhouette.inx:181
+msgid "Bluetooth LE only. Defaults to CAMEO. Prefer the advertised name because it works across operating systems."
+msgstr ""
+
+#: sendto_silhouette.inx:182
+msgid "BLE local identifier"
+msgstr ""
+
+#: sendto_silhouette.inx:183
+msgid "Optional BLE override. On macOS this is a computer-specific CoreBluetooth UUID, not a portable MAC address."
+msgstr ""
+
+#: sendto_silhouette.inx:184
+msgid "Setting this is usually faster than name-based discovery because scanning stops as soon as the exact identifier is found. Run a scan once to find the identifier, then paste it here."
 msgstr ""
 
 #: sendto_silhouette.inx:172
