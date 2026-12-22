@@ -62,7 +62,7 @@ msgid "AutoBlade"
 msgstr ""
 
 #: sendto_silhouette.inx:29
-msgid "'pen' executes the strokes exactly as sent, 'cut' adds small serifs to help the knive find its orientation at corners."
+msgid "'pen' executes the strokes exactly as sent, 'cut' adds small serifs to help the knife find its orientation at corners."
 msgstr ""
 
 #: sendto_silhouette.inx:31

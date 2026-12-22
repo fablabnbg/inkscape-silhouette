@@ -5,7 +5,7 @@
 # In order to support operation without a cutting mat, a strategic
 # rearrangement of cuts is helpful.
 # e.g.
-#  * With a knive, sharp turns are to be avoided. They easily rupture the paper.
+#  * With a knife, sharp turns are to be avoided. They easily rupture the paper.
 #  * With some pens, the paper may become unstable if soaked with too much ink.
 #    Avoid backwards or inwards strokes.
 #  * In general, cut paper is fragile. Do not move backwards and cut, where other cuts
@@ -161,7 +161,7 @@ class MatFree:
   def load(self, cut):
     """load a sequence of paths.
        Nodes are expected as tuples (x, y).
-       We extract points into a seperate list, with attributes as a third
+       We extract points into a separate list, with attributes as a third
        element to the tuple. Typical attributes to be added by other methods
        id, seg[] by method link_points(), sharp by method mark_sharp_segs(),
        ...
@@ -988,7 +988,7 @@ class MatFree:
     """Extrapolate path in the output list by the give travel at start and/or end
        Paths are extended linear, curves are not taken into accound.
        The intended effect is that interrupted cuts actually overlap at the
-       split point. The knive may otherwise leave some uncut material around
+       split point. The knife may otherwise leave some uncut material around
        the split point.
     """
     def extend_b(A,B,travel):

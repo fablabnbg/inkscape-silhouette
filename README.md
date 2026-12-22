@@ -313,7 +313,7 @@ This fails on win32/64 with 'module has no attribute 'version info' which then c
   so that most designs can be done without a cutting mat!
 * Coordinate system conforms to inkscape SVG.
 * Exact Margins. Can start at (0,0).
-* Pen mode used to avoid the precut movement of the knive.
+* Pen mode used to avoid the precut movement of the knife.
   Those movements are visible a) at the left hand side, when
   starting, b) at each sharp turn.
 * Bounding Box. Can optionally plot (or calculate only)

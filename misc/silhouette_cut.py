@@ -11,7 +11,7 @@ sys.path.extend(['..','.'])	# make it callable from top or misc directory.
 from silhouette.Graphtec import SilhouetteCameo
 
 ArgParser = argparse.ArgumentParser(description='Cut a dumpfile from sendto_silhouette without using inkscape.')
-ArgParser.add_argument('-P', '--pen', action='store_true', help="switch to pen mode. Default: knive mode")
+ArgParser.add_argument('-P', '--pen', action='store_true', help="switch to pen mode. Default: knife mode")
 ArgParser.add_argument('-b', '--bbox', action='store_true', help="Bounding box only. Default: entire design")
 ArgParser.add_argument('-x', '--xoff', type=float, default=0.0, help="Horizontal offset [mm]. Positive values point rightward")
 ArgParser.add_argument('-y', '--yoff', type=float, default=0.0, help="Vertical offset [mm]. Positive values point downward")

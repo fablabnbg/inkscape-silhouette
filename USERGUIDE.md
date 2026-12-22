@@ -10,7 +10,7 @@ This contains typical usage examples and workflow for users using this plugin.
 ### Adding Print and Cut Layers
 
 You are recommended to add a layer named `Print` and `Cut`.
-The `Print` layer in addition to `Regmarks` will be ignored by `Send to Silhouette` extention.
+The `Print` layer in addition to `Regmarks` will be ignored by `Send to Silhouette` extension.
 
 
 ### Add registration mark
@@ -22,7 +22,7 @@ If it locates the marks, they will serve as accurate reference and define the or
 Therefore it is necessary to set the correct offset values of the mark.
 As a result the cut will go precisely along the graphics.
 
-1. Extention > Render > Silhouette Regmarks
+1. Extensions > Render > Silhouette Regmarks
 1. For a Cameo 5 Alpha, select **4 corner (four L-marks, e.g. Cameo 5 Alpha)** as the registration mark style
 1. Check regmark from document left and top is set to desired value
 1. Set mark to mark distance or clear it to zero if autocalculating from document size

@@ -65,7 +65,7 @@ msgstr "AutoKlinge"
 #: sendto_silhouette.inx:29
 msgid ""
 "'pen' executes the strokes exactly as sent, 'cut' adds small serifs to help "
-"the knive find its orientation at corners."
+"the knife find its orientation at corners."
 msgstr ""
 "'Stift' führt die Linien exakt wie gesendet aus, 'Schneiden' fügt zur Hilfe "
 "kleine Serifen hinzu Das Messer richtet sich nach den Ecken aus."
