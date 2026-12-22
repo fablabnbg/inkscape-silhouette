@@ -33,7 +33,7 @@ capture or similar means. In the specification of the commands, all characters a
 (with for example ^C meaning Ctrl-C, i.e. ASCII 03, not the two characters ^ and C)
 except for lower case letter-sequences, brackets/parens that occur after the first character,
 and ellipses (...). Lower-case letter sequences stand for ASCII-encoded numeric values,
-brackets/parens were in the original spec and likely indicate optional elements, athough it's
+brackets/parens were in the original spec and likely indicate optional elements, although it's
 not clear if there is a difference between brackets and parens, and ellipses stand for arbitrary
 repetition of prior elements.
 
