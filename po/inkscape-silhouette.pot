@@ -33,6 +33,42 @@ msgstr ""
 msgid "4 corner (four L-marks, e.g. Cameo 5 Alpha)"
 msgstr ""
 
+#: render_silhouette_regmarks.inx:10 sendto_silhouette.inx:93
+msgid "Position of regmark from document left [mm]"
+msgstr ""
+
+#: render_silhouette_regmarks.inx:11 sendto_silhouette.inx:94
+msgid "Position of regmark from document top [mm]"
+msgstr ""
+
+#: render_silhouette_regmarks.inx:12
+msgid "Spacing of the registration mark edges"
+msgstr ""
+
+#: render_silhouette_regmarks.inx:13 sendto_silhouette.inx:97
+msgid "X mark to mark distance [mm]"
+msgstr ""
+
+#: render_silhouette_regmarks.inx:14 sendto_silhouette.inx:98
+msgid "Y mark to mark distance [mm]"
+msgstr ""
+
+#: render_silhouette_regmarks.inx:15 sendto_silhouette.inx:99
+msgid "Distance between registration mark edges"
+msgstr ""
+
+#: render_silhouette_regmarks.inx:16
+msgid "Note: If width and length spacing is zero, then it is calculated from current document size."
+msgstr ""
+
+#: render_silhouette_regmarks.inx:17
+msgid "display verbose log messages"
+msgstr ""
+
+#: render_silhouette_regmarks.inx:21
+msgid "Render"
+msgstr ""
+
 #: sendto_silhouette.inx:3
 msgid "Send to Silhouette"
 msgstr ""
@@ -193,12 +229,12 @@ msgstr ""
 msgid "[P=30,S=10,D=1] Writing Paper 24-70 lbs (105g)"
 msgstr ""
 
-#: sendto_silhouette.inx:62
-msgid "Speed"
-msgstr ""
-
 #: sendto_silhouette.inx:61
 msgid "Pressure"
+msgstr ""
+
+#: sendto_silhouette.inx:62
+msgid "Speed"
 msgstr ""
 
 #: sendto_silhouette.inx:63
@@ -311,42 +347,6 @@ msgstr ""
 
 #: sendto_silhouette.inx:92
 msgid "On the Cameo 5α/plus and pro mk-ii, registration marks in 4 corners can be used. Has no effect on other devices."
-msgstr ""
-
-#: render_silhouette_regmarks.inx:10 sendto_silhouette.inx:93
-msgid "Position of regmark from document left [mm]"
-msgstr ""
-
-#: render_silhouette_regmarks.inx:11 sendto_silhouette.inx:94
-msgid "Position of regmark from document top [mm]"
-msgstr ""
-
-#: render_silhouette_regmarks.inx:12
-msgid "Spacing of the registration mark edges"
-msgstr ""
-
-#: render_silhouette_regmarks.inx:13 sendto_silhouette.inx:97
-msgid "X mark to mark distance [mm]"
-msgstr ""
-
-#: render_silhouette_regmarks.inx:14 sendto_silhouette.inx:98
-msgid "Y mark to mark distance [mm]"
-msgstr ""
-
-#: render_silhouette_regmarks.inx:15 sendto_silhouette.inx:99
-msgid "Distance between registration mark edges"
-msgstr ""
-
-#: render_silhouette_regmarks.inx:16
-msgid "Note: If width and length spacing is zero, then it is calculated from current document size."
-msgstr ""
-
-#: render_silhouette_regmarks.inx:17
-msgid "display verbose log messages"
-msgstr ""
-
-#: render_silhouette_regmarks.inx:21
-msgid "Render"
 msgstr ""
 
 #: sendto_silhouette.inx:95
@@ -539,6 +539,38 @@ msgstr ""
 msgid "Scanning lists every device visible through the selected Bluetooth transport. It is not limited to Silhouette cutters."
 msgstr ""
 
+#: sendto_silhouette.inx:178
+msgid "Bluetooth MAC address"
+msgstr ""
+
+#: sendto_silhouette.inx:179
+msgid "Bluetooth Classic only. Pair the cutter with the operating system, scan, then enter its MAC address."
+msgstr ""
+
+#: sendto_silhouette.inx:180
+msgid "BLE advertised name"
+msgstr ""
+
+#: sendto_silhouette.inx:181
+msgid "Bluetooth LE only. Defaults to CAMEO. Prefer the advertised name because it works across operating systems."
+msgstr ""
+
+#: sendto_silhouette.inx:182
+msgid "BLE local identifier"
+msgstr ""
+
+#: sendto_silhouette.inx:183
+msgid "Optional BLE override. On macOS this is a computer-specific CoreBluetooth UUID, not a portable MAC address."
+msgstr ""
+
+#: sendto_silhouette.inx:184
+msgid "Setting this is usually faster than name-based discovery because scanning stops as soon as the exact identifier is found. Run a scan once to find the identifier, then paste it here."
+msgstr ""
+
+#: sendto_silhouette.inx:185
+msgid "The cutter model is detected from its firmware. If it is not recognised, set it with 'Override cutter model' on the Log and Dump tab."
+msgstr ""
+
 #: sendto_silhouette.inx:188
 msgid "Blade Setting"
 msgstr ""
@@ -644,36 +676,4 @@ msgstr ""
 
 #: sendto_silhouette.py:778
 msgid "Warning: unable to draw <{str(t[-1])}> object,"
-msgstr ""
-
-#: sendto_silhouette.inx:178
-msgid "Bluetooth MAC address"
-msgstr ""
-
-#: sendto_silhouette.inx:179
-msgid "Bluetooth Classic only. Pair the cutter with the operating system, scan, then enter its MAC address."
-msgstr ""
-
-#: sendto_silhouette.inx:180
-msgid "BLE advertised name"
-msgstr ""
-
-#: sendto_silhouette.inx:181
-msgid "Bluetooth LE only. Defaults to CAMEO. Prefer the advertised name because it works across operating systems."
-msgstr ""
-
-#: sendto_silhouette.inx:182
-msgid "BLE local identifier"
-msgstr ""
-
-#: sendto_silhouette.inx:183
-msgid "Optional BLE override. On macOS this is a computer-specific CoreBluetooth UUID, not a portable MAC address."
-msgstr ""
-
-#: sendto_silhouette.inx:184
-msgid "Setting this is usually faster than name-based discovery because scanning stops as soon as the exact identifier is found. Run a scan once to find the identifier, then paste it here."
-msgstr ""
-
-#: sendto_silhouette.inx:185
-msgid "The cutter model is detected from its firmware. If it is not recognised, set it with 'Override cutter model' on the Log and Dump tab."
 msgstr ""

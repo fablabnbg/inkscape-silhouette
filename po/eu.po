@@ -30,6 +30,47 @@ msgstr ""
 msgid "4 corner (four L-marks, e.g. Cameo 5 Alpha)"
 msgstr ""
 
+#: render_silhouette_regmarks.inx:10 sendto_silhouette.inx:93
+msgid "Position of regmark from document left [mm]"
+msgstr "Erregistro-markaren posizioa dokumentuaren ezkerraldetik [mm]"
+
+#: render_silhouette_regmarks.inx:11 sendto_silhouette.inx:94
+msgid "Position of regmark from document top [mm]"
+msgstr "Erregistro-markaren posizioa dokumentuaren goialdetik [mm]"
+
+#: render_silhouette_regmarks.inx:12
+#, fuzzy
+msgid "Spacing of the registration mark edges"
+msgstr "Erregistro-markaren ertzen distantzia"
+
+#: render_silhouette_regmarks.inx:13 sendto_silhouette.inx:97
+#, fuzzy
+msgid "X mark to mark distance [mm]"
+msgstr "X markaren distantzia [mm]"
+
+#: render_silhouette_regmarks.inx:14 sendto_silhouette.inx:98
+#, fuzzy
+msgid "Y mark to mark distance [mm]"
+msgstr "Y markaren distantzia [mm]"
+
+#: render_silhouette_regmarks.inx:15 sendto_silhouette.inx:99
+#, fuzzy
+msgid "Distance between registration mark edges"
+msgstr "Erregistro-markaren ertzen distantzia"
+
+#: render_silhouette_regmarks.inx:16
+msgid "Note: If width and length spacing is zero, then it is calculated from current document size."
+msgstr ""
+
+#: render_silhouette_regmarks.inx:17
+#, fuzzy
+msgid "display verbose log messages"
+msgstr "Gorde erregistro-mezuak fitxategian"
+
+#: render_silhouette_regmarks.inx:21
+msgid "Render"
+msgstr ""
+
 #: sendto_silhouette.inx:3
 msgid "Send to Silhouette"
 msgstr "Bidali Silhouettera"
@@ -190,13 +231,13 @@ msgstr "[P=30,S=10,D=1] Vellum Bristol kartolina, 145g (57-67 libra)"
 msgid "[P=30,S=10,D=1] Writing Paper 24-70 lbs (105g)"
 msgstr "[P=30,S=10,D=1] Idazteko papera, 105g (24-70 libra)"
 
-#: sendto_silhouette.inx:62
-msgid "Speed"
-msgstr "Abiadura"
-
 #: sendto_silhouette.inx:61
 msgid "Pressure"
 msgstr "Presioa"
+
+#: sendto_silhouette.inx:62
+msgid "Speed"
+msgstr "Abiadura"
 
 #: sendto_silhouette.inx:63
 msgid "Blade Depth (for AutoBlade)"
@@ -312,47 +353,6 @@ msgstr "Dokumentuak erregistro-markak ditu"
 msgid "On the Cameo 5α/plus and pro mk-ii, registration marks in 4 corners can be used. Has no effect on other devices."
 msgstr ""
 
-#: render_silhouette_regmarks.inx:10 sendto_silhouette.inx:93
-msgid "Position of regmark from document left [mm]"
-msgstr "Erregistro-markaren posizioa dokumentuaren ezkerraldetik [mm]"
-
-#: render_silhouette_regmarks.inx:11 sendto_silhouette.inx:94
-msgid "Position of regmark from document top [mm]"
-msgstr "Erregistro-markaren posizioa dokumentuaren goialdetik [mm]"
-
-#: render_silhouette_regmarks.inx:12
-#, fuzzy
-msgid "Spacing of the registration mark edges"
-msgstr "Erregistro-markaren ertzen distantzia"
-
-#: render_silhouette_regmarks.inx:13 sendto_silhouette.inx:97
-#, fuzzy
-msgid "X mark to mark distance [mm]"
-msgstr "X markaren distantzia [mm]"
-
-#: render_silhouette_regmarks.inx:14 sendto_silhouette.inx:98
-#, fuzzy
-msgid "Y mark to mark distance [mm]"
-msgstr "Y markaren distantzia [mm]"
-
-#: render_silhouette_regmarks.inx:15 sendto_silhouette.inx:99
-#, fuzzy
-msgid "Distance between registration mark edges"
-msgstr "Erregistro-markaren ertzen distantzia"
-
-#: render_silhouette_regmarks.inx:16
-msgid "Note: If width and length spacing is zero, then it is calculated from current document size."
-msgstr ""
-
-#: render_silhouette_regmarks.inx:17
-#, fuzzy
-msgid "display verbose log messages"
-msgstr "Gorde erregistro-mezuak fitxategian"
-
-#: render_silhouette_regmarks.inx:21
-msgid "Render"
-msgstr ""
-
 #: sendto_silhouette.inx:95
 msgid "Distance of the registration mark edges"
 msgstr "Erregistro-markaren ertzen distantzia"
@@ -429,7 +429,13 @@ msgid ""
 "Minimal Traveling: Find the nearest startpoint to minimize travel movements\n"
 "Minimal Traveling (fully optimized): Additionally search startpoints in closed paths\n"
 "Minimal Traveling (no reverse): Like fully optimized but respect original orientations of paths"
-msgstr "\nZ ordena: utzi ebaketa-ordena sarrerako SVGan definitutako moduan.\nEbaketa-oinarririk gabe: zatitu, ordenatu eta aukeratu ebaketa-norabideak, kasu gehienetan ebaketa-oinarririk behar ez izateko.\nIbilbide minimoa: bilatu hasiera-puntu hurbilena, joan-etorriak minimizatzeko\nIbilbide minimoa (guztiz optimizatua): bilatu hasiera-puntuak bide itxietan ere\nIbilbide minimoa (alderantzikatu gabe): guztiz optimizatua bezala, baina bideen jatorrizko orientazioak errespetatuz"
+msgstr ""
+"\n"
+"Z ordena: utzi ebaketa-ordena sarrerako SVGan definitutako moduan.\n"
+"Ebaketa-oinarririk gabe: zatitu, ordenatu eta aukeratu ebaketa-norabideak, kasu gehienetan ebaketa-oinarririk behar ez izateko.\n"
+"Ibilbide minimoa: bilatu hasiera-puntu hurbilena, joan-etorriak minimizatzeko\n"
+"Ibilbide minimoa (guztiz optimizatua): bilatu hasiera-puntuak bide itxietan ere\n"
+"Ibilbide minimoa (alderantzikatu gabe): guztiz optimizatua bezala, baina bideen jatorrizko orientazioak errespetatuz"
 
 #: sendto_silhouette.inx:123
 msgid "Pre-orient paths"
@@ -545,6 +551,38 @@ msgstr "Bilatu Bluetooth gailuak (zerrendatu eta gelditu)"
 msgid "Scanning lists every device visible through the selected Bluetooth transport. It is not limited to Silhouette cutters."
 msgstr ""
 
+#: sendto_silhouette.inx:178
+msgid "Bluetooth MAC address"
+msgstr "Bluetooth MAC helbidea"
+
+#: sendto_silhouette.inx:179
+msgid "Bluetooth Classic only. Pair the cutter with the operating system, scan, then enter its MAC address."
+msgstr ""
+
+#: sendto_silhouette.inx:180
+msgid "BLE advertised name"
+msgstr ""
+
+#: sendto_silhouette.inx:181
+msgid "Bluetooth LE only. Defaults to CAMEO. Prefer the advertised name because it works across operating systems."
+msgstr ""
+
+#: sendto_silhouette.inx:182
+msgid "BLE local identifier"
+msgstr ""
+
+#: sendto_silhouette.inx:183
+msgid "Optional BLE override. On macOS this is a computer-specific CoreBluetooth UUID, not a portable MAC address."
+msgstr ""
+
+#: sendto_silhouette.inx:184
+msgid "Setting this is usually faster than name-based discovery because scanning stops as soon as the exact identifier is found. Run a scan once to find the identifier, then paste it here."
+msgstr ""
+
+#: sendto_silhouette.inx:185
+msgid "The cutter model is detected from its firmware. If it is not recognised, set it with 'Override cutter model' on the Log and Dump tab."
+msgstr "Ebakigailuaren modeloa bere firmwaretik detektatzen da. Ezagutzen ez bada, ezarri 'Behartu ebakigailuaren modeloa' aukerarekin, 'Erregistroa eta iraulketa' fitxan."
+
 #: sendto_silhouette.inx:188
 msgid "Blade Setting"
 msgstr "Labanaren ezarpena"
@@ -566,7 +604,22 @@ msgid ""
 "\n"
 "6) Once this is done the blade can be put back in to the machine.\n"
 "      "
-msgstr "\nErabili beti ahalik eta laban gutxien.\n\n1) Hartu ebaki nahi duzun materialaren orri bat eta tolestu erditik.\n\n2) Atera labana makinatik, ezarri 1ean eta heldu eskuan boligrafo bati bezala, baina bertikalean, makinan egongo litzatekeen bezala.\n\n3) Hartu tolestutako materiala eta, labana boligrafo bat bezala baina bertikalean helduta, sakatu irmo materialaren gainean eta 'marraztu' lerro bat.\n\n4) Ondoren, begiratu materialari: ezarpen zuzenarekin, tolestutako txartelaren goiko geruza soilik ebaki beharko zenuke, atzeko geruza ebaki gabe. Materiala ebaki ez baduzu, handitu labana posizio bat eta errepikatu 3. urratsetik.\n\n5) Jarraitu horrela goiko geruza atzekoa ebaki gabe mozteko ezarpen zuzena aurkitu arte.\n\n6) Hori egindakoan, labana makinan jar dezakezu berriro.\n      "
+msgstr ""
+"\n"
+"Erabili beti ahalik eta laban gutxien.\n"
+"\n"
+"1) Hartu ebaki nahi duzun materialaren orri bat eta tolestu erditik.\n"
+"\n"
+"2) Atera labana makinatik, ezarri 1ean eta heldu eskuan boligrafo bati bezala, baina bertikalean, makinan egongo litzatekeen bezala.\n"
+"\n"
+"3) Hartu tolestutako materiala eta, labana boligrafo bat bezala baina bertikalean helduta, sakatu irmo materialaren gainean eta 'marraztu' lerro bat.\n"
+"\n"
+"4) Ondoren, begiratu materialari: ezarpen zuzenarekin, tolestutako txartelaren goiko geruza soilik ebaki beharko zenuke, atzeko geruza ebaki gabe. Materiala ebaki ez baduzu, handitu labana posizio bat eta errepikatu 3. urratsetik.\n"
+"\n"
+"5) Jarraitu horrela goiko geruza atzekoa ebaki gabe mozteko ezarpen zuzena aurkitu arte.\n"
+"\n"
+"6) Hori egindakoan, labana makinan jar dezakezu berriro.\n"
+"      "
 
 #: sendto_silhouette.inx:204
 msgid "Diameter of the used blade type [mm]"
@@ -653,38 +706,6 @@ msgstr "Abisua: ezin dira bit-mapa irudiak marraztu; bihurtu lerro-marrazki lehe
 #: sendto_silhouette.py:778
 msgid "Warning: unable to draw <{str(t[-1])}> object,"
 msgstr "Abisua: ezin da <{str(t[-1])}> objektua marraztu,"
-
-#: sendto_silhouette.inx:178
-msgid "Bluetooth MAC address"
-msgstr "Bluetooth MAC helbidea"
-
-#: sendto_silhouette.inx:179
-msgid "Bluetooth Classic only. Pair the cutter with the operating system, scan, then enter its MAC address."
-msgstr ""
-
-#: sendto_silhouette.inx:180
-msgid "BLE advertised name"
-msgstr ""
-
-#: sendto_silhouette.inx:181
-msgid "Bluetooth LE only. Defaults to CAMEO. Prefer the advertised name because it works across operating systems."
-msgstr ""
-
-#: sendto_silhouette.inx:182
-msgid "BLE local identifier"
-msgstr ""
-
-#: sendto_silhouette.inx:183
-msgid "Optional BLE override. On macOS this is a computer-specific CoreBluetooth UUID, not a portable MAC address."
-msgstr ""
-
-#: sendto_silhouette.inx:184
-msgid "Setting this is usually faster than name-based discovery because scanning stops as soon as the exact identifier is found. Run a scan once to find the identifier, then paste it here."
-msgstr ""
-
-#: sendto_silhouette.inx:185
-msgid "The cutter model is detected from its firmware. If it is not recognised, set it with 'Override cutter model' on the Log and Dump tab."
-msgstr "Ebakigailuaren modeloa bere firmwaretik detektatzen da. Ezagutzen ez bada, ezarri 'Behartu ebakigailuaren modeloa' aukerarekin, 'Erregistroa eta iraulketa' fitxan."
 
 #~ msgid "Connect over Bluetooth instead of USB (e.g. 00:1B:41:33:44:55); tick the scan above to discover the address. Leave empty for USB; pair the cutter with your operating system first."
 #~ msgstr "Konektatu Bluetooth bidez USB beharrean (adib. 00:1B:41:33:44:55); markatu goiko bilaketa helbidea aurkitzeko. Utzi hutsik USB bidez konektatzeko; lehenik, parekatu ebakigailua zure sistema eragilearekin."
