@@ -2,6 +2,7 @@
 # this script reads inkscape dumpfiles and shows the plotter path
 
 import sys
+import warnings
 try:
     import matplotlib.pyplot as plt
     from matplotlib.widgets import Button
@@ -42,6 +43,15 @@ def show_plotcuts(cuts, buttons=False, extraText=None):
     if cuts == []:
         print("Empty cut path", file=sys.stderr)
         return 3
+    # matplotlib 3.11.2 triggers this warning with PySide6, and Inkscape shows it
+    # to the user in a popup: https://github.com/matplotlib/matplotlib/issues/32454
+    # Set here, not at import time, because importing inkex resets the filters.
+    # Use `python -W default` or PYTHONWARNINGS to see the warning.
+    if not sys.warnoptions:
+        warnings.filterwarnings(
+            "ignore",
+            message=r"Enum value 'Qt::ApplicationAttribute\.AA_UseHighDpiPixmaps'",
+            category=DeprecationWarning)
     xy = sum(cuts, [])
     least = min(min(p[0],p[1]) for p in xy)
     greatest = max(max(p[0],p[1]) for p in xy)
