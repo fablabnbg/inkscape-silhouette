@@ -417,7 +417,7 @@ All command strings end with ETX (0x03) unless otherwise specified.
 </colgroup>
 <thead>
 <tr>
-<th scope="col" class="org-left">Occurance</th>
+<th scope="col" class="org-left">Occurrence</th>
 <th scope="col" class="org-left">Meaning</th>
 </tr>
 </thead>
@@ -507,7 +507,7 @@ Since an autoblade can only ever be in tool slot one, all pen numbers are always
 <thead>
 <tr>
 <th scope="col" class="org-left">Command</th>
-<th scope="col" class="org-left">Occurance</th>
+<th scope="col" class="org-left">Occurrence</th>
 <th scope="col" class="org-left">Meaning/Notes</th>
 </tr>
 </thead>
@@ -565,7 +565,7 @@ Since an autoblade can only ever be in tool slot one, all pen numbers are always
 <tr>
 <td class="org-left">FF1,0,1</td>
 <td class="org-left">First</td>
-<td class="org-left">Only on first autoblade initalization: Unknown</td>
+<td class="org-left">Only on first autoblade initialization: Unknown</td>
 </tr>
 
 
@@ -884,9 +884,9 @@ there are more than three characters, then the format is fixed with,
 padded on the left with blanks.
 
 <sup><a id="fn.2" href="#fnr.2">2</a></sup> These new commands use nothing but binary to express the
-drawing/cutting desired.  I have, as yet, been unable to decypher
+drawing/cutting desired.  I have, as yet, been unable to decipher
 them.  The old drawing commands appear to still work, so it's not
-essential that these be decyphered.
+essential that these be deciphered.
 
 <sup><a id="fn.3" href="#fnr.3">3</a></sup> The CAMEO 3 moves the selected pen to a special spot (A) in the
 machine, clicks it 10 times, then moves to a second special spot (B)
