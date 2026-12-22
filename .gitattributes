@@ -1,0 +1,6 @@
+# Use LF line endings for all text files, on every platform.
+* text=auto eol=lf
+
+# Binary data that must never be converted
+*.cmd     binary
+*.cPickle binary

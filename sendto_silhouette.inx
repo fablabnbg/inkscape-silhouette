@@ -27,7 +27,7 @@
         <option value="cut">Cut</option>
         <option value="autoblade">AutoBlade</option>
       </param>
-      <label indent="2">'pen' executes the strokes exactly as sent, 'cut' adds small serifs to help the knive find its orientation at corners.</label>
+      <label indent="2">'pen' executes the strokes exactly as sent, 'cut' adds small serifs to help the knife find its orientation at corners.</label>
       <!-- CAUTION: keep media list in sync with silhouette/Graphtec.py -->
       <param name="media" type="optiongroup" appearance="combo" gui-text="Media">
         <option value="300">[P>0 S>0 D>=0] Custom: use non-zero Pressure and Speed below</option>
@@ -208,8 +208,10 @@ Always use the least amount of blade possible.
       <label translatable="no">inkscape-silhouette extension</label>
       <label translatable="no" appearance="url" indent="1">https://github.com/fablabnbg/inkscape-silhouette</label>
       <label translatable="no">by Jürgen Weigert [juergen@fabmail.org] and contributors</label>
-      <!-- Keep in sync with sendto_silhouette.py line 7 __version__ = ... -->
-      <label name="about_version" translatable="no">Version 1.29</label>
+      <!-- release-please keeps this in sync with __version__ in sendto_silhouette.py -->
+      <!-- x-release-please-start-version -->
+      <label name="about_version" translatable="no">Version 1.29.0</label>
+      <!-- x-release-please-end -->
     </page>
   </param>
 

@@ -62,7 +62,7 @@ msgid "AutoBlade"
 msgstr "Lame Auto-ajustable"
 
 #: sendto_silhouette.inx:29
-msgid "'pen' executes the strokes exactly as sent, 'cut' adds small serifs to help the knive find its orientation at corners."
+msgid "'pen' executes the strokes exactly as sent, 'cut' adds small serifs to help the knife find its orientation at corners."
 msgstr "'Stylo' réalise les traits exactement comme envoyés, 'découpe' ajoute de petites empattements pour aider la lame à s’orienter aux coins."
 
 #: sendto_silhouette.inx:31

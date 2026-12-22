@@ -66,7 +66,7 @@ msgstr "AutoBlade"
 #: sendto_silhouette.inx:29
 msgid ""
 "'pen' executes the strokes exactly as sent, 'cut' adds small serifs to help "
-"the knive find its orientation at corners."
+"the knife find its orientation at corners."
 msgstr ""
 "'pen' ejecuta los trazos exactamente tal como se envían, 'cut' añade "
 "pequeños remates para ayudar a la cuchilla a encontrar su orientación en las "

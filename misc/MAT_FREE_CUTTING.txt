@@ -4,9 +4,9 @@ Goal:
  without crumpling the paper.
 
 Rationale:
- A cutting mat recommended, whenever the knive moves in a way so that the
+ A cutting mat recommended, whenever the knife moves in a way so that the
  paper becomes unstable due to the cuts. The cutting mat is sticky and keeps
- the paper in place, even if the knive moves through a piece of paper that was
+ the paper in place, even if the knife moves through a piece of paper that was
  disconnected from the sheet by previous cuts.
 
  After the design was cut, the paper needs to be peeled off the cutting mat.
@@ -17,17 +17,17 @@ Rationale:
  risk of breaking the paper without a cutting mat.
 
  The sheet is transported by two rollers at the left and right edge of the paper.
- As long as the paper is sufficiently stable, the cut force of the knive is
+ As long as the paper is sufficiently stable, the cut force of the knife is
  held by the traction of the transport rollers.
 
  To reliably cut (any design) without relying on the extra stability 
  of a cutting mat, the cuts must be organized in such a way, that always a sufficiently
- stable portion of the paper is beetween rollers and knive.
+ stable portion of the paper is between rollers and knife.
 
 Observations:
  * Cutting the paper only halfway through, is always safe. Cutting the same patch in 
    multiple strokes increases the depth until we finally cut the paper completly through.
-   With this technique, the force at the point of the knive can be minimized. 
+   With this technique, the force at the point of the knife can be minimized. 
  * The mechanics of a Silouhette Cameo allows to cut the same path multiple times. 
    There is no visible offset introduced by going back and forth a sheet multiple times.
    The machine also has a feature called Track Enhancement, to further reduce
@@ -41,7 +41,7 @@ Observations:
      of uncut paper end end the cut to meet another cut.
    - A narrow horizontally layed out serpentine path advancing downward the sheet 
      can be cut without much problems. We even introduce slight backwards movement, where
-     the knive cuts towards the nearest roller. 
+     the knife cuts towards the nearest roller. 
  * When interrupting a path, to cut something else, and resuming the path, we should
    create a slight overlap (1mm from the provios path segment, where we left off.)
 
