@@ -45,6 +45,12 @@ from inkex.transforms import Transform
 from inkex.units import convert_unit
 from inkex.bezier import subdiv
 
+# suppress deprecation warnings for users after export
+# developers run tests with `python -W default` or `PYTHONWARNINGS` to disable
+import warnings
+if not sys.warnoptions:
+    warnings.filterwarnings("ignore", category=DeprecationWarning)
+
 from gettext import gettext
 from optparse import SUPPRESS_HELP
 from tempfile import NamedTemporaryFile, gettempdir

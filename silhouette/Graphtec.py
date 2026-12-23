@@ -80,6 +80,20 @@ try:
 except NameError:
     pass # on OS X usb.version_info[0] will always fail as libusb1 is being used
 
+def find_usb(**kwargs):
+  """usb.core.find(), but without importing pyusb's unused legacy backends.
+
+  Left to itself, usb.core.find() imports the libusb0 backend even when it
+  goes on to use libusb1. On Python 3.14 that import emits
+  DeprecationWarnings (https://github.com/pyusb/pyusb/issues/535), which
+  Inkscape shows to the user in a popup.
+
+  libusb1 is pyusb's own first choice, so the selected backend is unchanged.
+  If it is not available, get_backend() returns None and usb.core.find()
+  falls back to its normal search, including libusb0."""
+  from usb.backend import libusb1
+  return usb.core.find(backend=libusb1.get_backend(), **kwargs)
+
 
 # taken from
 #  robocut/CutDialog.ui
@@ -527,13 +541,13 @@ class SilhouetteCameo:
       try:
         if sys_platform.startswith('win'):
           print("device lookup under windows not tested. Help adding code!", file=self.log)
-          dev = usb.core.find(idVendor=hardware['vendor_id'], idProduct=hardware['product_id'])
+          dev = find_usb(idVendor=hardware['vendor_id'], idProduct=hardware['product_id'])
 
         elif sys_platform.startswith('darwin'):
           dev = usb1ctx.openByVendorIDAndProductID(hardware['vendor_id'], hardware['product_id'])
 
         else:   # linux
-          dev = usb.core.find(idVendor=hardware['vendor_id'], idProduct=hardware['product_id'])
+          dev = find_usb(idVendor=hardware['vendor_id'], idProduct=hardware['product_id'])
       except usb.core.NoBackendError:
         dev = None
       if dev:
@@ -544,7 +558,7 @@ class SilhouetteCameo:
       try:
         if sys_platform.startswith('win'):
           print("device fallback under windows not tested. Help adding code!", file=self.log)
-          dev = usb.core.find(idVendor=VENDOR_ID_GRAPHTEC)
+          dev = find_usb(idVendor=VENDOR_ID_GRAPHTEC)
           self.hardware = { 'name': 'Unknown Graphtec device' }
           if dev:
             self.hardware['name'] += " 0x%04x" % dev.idProduct
@@ -555,7 +569,7 @@ class SilhouetteCameo:
           print("device fallback under macosx not implemented. Help adding code!", file=self.log)
 
         else:   # linux
-          dev = usb.core.find(idVendor=VENDOR_ID_GRAPHTEC)
+          dev = find_usb(idVendor=VENDOR_ID_GRAPHTEC)
           self.hardware = { 'name': 'Unknown Graphtec device ' }
           if dev:
             self.hardware['name'] += " 0x%04x" % dev.idProduct
@@ -573,7 +587,7 @@ class SilhouetteCameo:
       else:
         msg = ''
         try:
-            for dev in usb.core.find(find_all=True):
+            for dev in find_usb(find_all=True):
               msg += "(%04x,%04x) " % (dev.idVendor, dev.idProduct)
         except NameError:
             msg += "unable to list devices on OS X"
