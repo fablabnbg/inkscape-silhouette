@@ -1,0 +1,157 @@
+name: Cutter connection problem
+description: The cutter is not found, or cannot be reached over USB, Bluetooth Classic or Bluetooth Low Energy (BLE).
+title: "[Connection] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Check your error message first. This may already solve it:**
+
+        | Message | What it means | Try this first |
+        |---|---|---|
+        | `No backend available` | Inkscape's Python cannot load libusb. The search for the cutter has not started yet. | **Windows:** redo the [driver step](https://github.com/fablabnbg/inkscape-silhouette#windows) with Zadig 2.4 and libusb-win32 1.2.6. **Linux:** replace a Flatpak or Snap Inkscape with the apt/distribution package. **macOS:** `brew install libusb` |
+        | `No Graphtec Silhouette devices found` | libusb works, but no known cutter is visible on USB. | Check power and cable. On Windows, check that the driver was replaced for USB ID `0B4D` (Cameo 5 Alpha: `3844`). |
+        | `this might be a udev issue` | Linux refuses access to the USB device. | Add the udev rule shown in the message, then replug the cutter. |
+        | `requires the optional 'bleak' package` | BLE support is not installed. | [Install `bleak`](https://github.com/fablabnbg/inkscape-silhouette/blob/main/USERGUIDE.md#bluetooth-low-energy-ble) into the Python that Inkscape uses. |
+        | `Could not open Bluetooth ... connection` | The cutter was not found or did not accept the connection. | Follow [Connecting over Bluetooth](https://github.com/fablabnbg/inkscape-silhouette/blob/main/USERGUIDE.md#connecting-over-bluetooth) and run the scan. |
+
+        Still stuck? Please fill in the form. **One setup per issue:** if your system or connection type differs from an existing issue, open a new one, even if the message is the same.
+
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection type
+      description: As selected on the extension's **Bluetooth** tab. USB is the default.
+      options:
+        - USB
+        - Bluetooth Classic (RFCOMM)
+        - Bluetooth Low Energy (BLE)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: symptom
+    attributes:
+      label: Where does it fail?
+      options:
+        - "\"Send to Silhouette\" is missing from the Extensions > Export menu"
+        - "Error: No backend available"
+        - "Error: No Graphtec Silhouette devices found"
+        - "Permission or access denied"
+        - "Bluetooth scan does not list the cutter"
+        - "Bluetooth scan lists the cutter, but connecting fails"
+        - "Connects, then stops or disconnects during the job"
+        - "No error, but the cutter does nothing"
+        - "Something else (describe below)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: model
+    attributes:
+      label: Cutter model
+      options:
+        - Silhouette Cameo
+        - Silhouette Cameo 2
+        - Silhouette Cameo 3
+        - Silhouette Cameo 4
+        - Silhouette Cameo 4 Plus
+        - Silhouette Cameo 4 Pro
+        - Silhouette Cameo 5
+        - Silhouette Cameo 5 Plus
+        - Silhouette Cameo 5 Alpha
+        - Silhouette Cameo 5 Alpha Plus
+        - Silhouette Cameo Pro MK-II
+        - Silhouette Portrait
+        - Silhouette Portrait 2
+        - Silhouette Portrait 3
+        - Silhouette Portrait 4
+        - Silhouette Curio
+        - Silhouette Curio 2
+        - Silhouette SD 1
+        - Silhouette SD 2
+        - Craft Robo CC200-20
+        - Craft Robo CC300-20
+        - Other (name it below)
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and version
+      placeholder: "e.g. Windows 10 22H2, Ubuntu 24.04, macOS 15.2 (Apple Silicon)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: inkscape_source
+    attributes:
+      label: How was Inkscape installed?
+      description: Flatpak, Snap and Store versions run in a sandbox that can block access to libusb or to the cutter. "Software" apps on Linux often install the Flatpak or Snap version.
+      options:
+        - "Windows: installer or archive from inkscape.org"
+        - "Windows: Microsoft Store"
+        - "macOS: download from inkscape.org"
+        - "macOS: Homebrew or MacPorts"
+        - "Linux: apt, PPA or other distribution package"
+        - "Linux: Flatpak"
+        - "Linux: Snap"
+        - "Linux: AppImage"
+        - "Not sure"
+        - "Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens?
+      description: |
+        Include the full error message as text, how you installed the extension (.deb, Windows zip, `make install`, `install_osx.sh`, copied by hand), and what you have already tried.
+        Did it work before? If so, what changed? Does the cutter work over another connection type or in Silhouette Studio?
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Extension log
+      description: |
+        This is **not** Inkscape's `extension-errors.log`. The extension writes its own log, which already contains the Inkscape, extension and Python versions.
+
+        1. In **Send to Silhouette**, open the **Log and Dump** tab.
+        2. Under **Save log messages in file**, choose a file you will find again, then click **Apply** and let it fail.
+        3. Paste the whole file here.
+
+        With the field left empty, the log is `silhouette.log` in the temporary folder: `%TEMP%` on Windows, usually `/tmp` on Linux.
+        Remove anything private first, such as your user name in file paths or a Bluetooth address. If the menu entry is missing, write "no log".
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: usb_check
+    attributes:
+      label: "USB only: libusb check"
+      description: |
+        Run this with **the Python that Inkscape uses**: its path is in the `Python:` line of the log. Another Python can give a different result.
+
+        ```
+        python -c "import os; os.environ['PYUSB_DEBUG']='info'; import sys,struct,usb.core; print(sys.version, struct.calcsize('P')*8, 'bit'); print([(hex(d.idVendor), hex(d.idProduct)) for d in usb.core.find(find_all=True)])"
+        ```
+
+        - **Windows:** first run `cd "C:\Program Files\Inkscape\bin"`, then use `.\python.exe` instead of `python`. Also tell us the Zadig version and the driver version it installed.
+        - **Linux:** use the path from the log instead of `python`. For Flatpak, use `flatpak run --command=python3 org.inkscape.Inkscape`.
+        - **macOS:** skip the command. Tell us whether the cutter is listed under USB in the System Information app.
+      render: text
+
+  - type: textarea
+    id: bluetooth_check
+    attributes:
+      label: "Bluetooth only: scan result"
+      description: |
+        On the **Bluetooth** tab, select your connection type, tick **Scan for nearby devices** and click **Apply**. Paste the result here.
+        Also tell us whether the cutter is paired with the operating system (needed for Classic, not for BLE), and whether a phone or Silhouette Studio is connected to it at the same time.
+      render: text
