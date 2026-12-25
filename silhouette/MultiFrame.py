@@ -400,23 +400,23 @@ class MultiFrame(wx.Frame):
         this = self.selected
         prev = this - 1
 
+        self.actions.Select(this, False)
         self.colsep.colors[this], self.colsep.colors[prev] = (
             self.colsep.colors[prev], self.colsep.colors[this])
-        self.actions.Select(this, False)
         self.actions.Select(prev)
 
         self.refresh_actions()
 
     def move_down(self, event):
-        if self.selected is None or self.selected == len(self.colors) - 1:
+        if self.selected is None or self.selected == len(self.colsep.colors) - 1:
             return
 
         this = self.selected
         next = this + 1
 
+        self.actions.Select(this, False)
         self.colsep.colors[this], self.colsep.colors[next] = (
             self.colsep.colors[next], self.colsep.colors[this])
-        self.actions.Select(this, False)
         self.actions.Select(next)
 
         self.refresh_actions()
