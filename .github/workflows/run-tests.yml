@@ -79,8 +79,13 @@ jobs:
     - name: install requirements (macos)
       if: ${{ matrix.os == 'macos-latest' }}
       run: |
+        # This is to test the macOS installer script
         ./install_osx.sh
-        . "$HOME/.local/share/venvs/inkscape/bin/activate"
+        
+        # For testing the plugin itself:
+        # We cannot use Inkscape's python3.10 so we 
+        # need the requirements again in system python...
+        pip install $(python -c 'from install_osx_stage2 import prerequisites; print(*prerequisites, sep=" ")') 
         pip install pytest
     - name: install requirements (non-macos)
       if: ${{ matrix.os != 'macos-latest' }}
@@ -93,5 +98,4 @@ jobs:
       env:
         PYTHONWARNINGS: default
       run: |
-       [[ -e "$HOME/.local/share/venvs/inkscape/bin/activate" ]] && source "$HOME/.local/share/venvs/inkscape/bin/activate"
        pytest -s -vv test
