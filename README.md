@@ -41,7 +41,8 @@ This extension should work with the following devices:
 <details>
 <summary>Click to get steps</summary>
 
-WARNING: the Inkscape SNAP package may cause issues. Use the apt package as shown here.
+WARNING: do not use the Snap or Flatpak package of Inkscape, which is often what the software center installs.
+It may not be able to reach the cutter ("No backend available"). Uninstall it and use the apt package as shown here.
 
 #### Install Inkscape
 
@@ -91,7 +92,21 @@ and " ... -> Silhouette Multi Action".
 
 ### openSUSE
 
-* Same as "Ubuntu / Debian / Linux Mint from source", except install the usb package with `sudo zypper in python3-usb`
+<details>
+<summary>Click to get steps</summary>
+
+Install the necessary packages (names as in Leap 16 and Tumbleweed). Do not use the Flatpak package of Inkscape:
+
+```shell
+sudo zypper install inkscape git make gettext-tools python3-pyusb python3-wxPython python3-numpy python3-lxml \
+  python3-xmltodict python3-cssselect python3-tinycss2 python3-matplotlib
+git clone https://github.com/fablabnbg/inkscape-silhouette.git
+cd inkscape-silhouette
+```
+
+and then either `make install-local` to install just for your user account, or `sudo make install`
+
+</details>
 
 ### Arch Linux
 
@@ -99,7 +114,7 @@ and " ... -> Silhouette Multi Action".
 <summary>Click to get steps</summary>
 
 ```shell
-sudo pacman -S inkscape python-lxml python-pyusb python-tinycss2 python-matplotlib
+sudo pacman -S --needed inkscape git make gettext python-pyusb python-wxpython python-xmltodict python-matplotlib
 git clone https://github.com/fablabnbg/inkscape-silhouette.git
 cd inkscape-silhouette
 ```
@@ -113,8 +128,8 @@ and then either `make install-local` to install just for your user account, or `
 <details>
 <summary>Click to get steps</summary>
 
-Install the necessary packages:
-`sudo dnf install python3-pyusb python3-matplotlib make gettext`
+Install the necessary packages. Do not use the Flatpak package of Inkscape:
+`sudo dnf install inkscape git make gettext python3-pyusb python3-wxpython4 python3-xmltodict python3-matplotlib`
 
 Clone the inkscape-silhoutte repo and make/install the extension:
 ```shell
@@ -182,7 +197,9 @@ sudo make install   # OR: make install-local  # latter installs only for this us
 
 These steps must be done with Silhouette device plugged in to USB port.
 
-* Download newest Zadig from http://zadig.akeo.ie/
+* Run Zadig **2.4**: `zadig-2.4.exe` is in the `inkscape-silhouette-winpackage_*.zip` file (see below), or download it
+  from https://zadig.akeo.ie/downloads/. The newest version installs `libusb-win32` 1.4.0, which may not work
+  ("No backend available").
 * Go to menu options `List all devices`
 * Look for USB Printing Support in the dropdown list
 * Ensure USB ID is: `0B4D` (Graftek America)

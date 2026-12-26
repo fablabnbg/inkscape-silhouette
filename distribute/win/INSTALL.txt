@@ -1,7 +1,8 @@
 Installing inkscape-silhouette on Windows
 
 Driver (with the cutter plugged in to USB):
-1. Run zadig-2.4.exe from this zip, or a newer version from https://zadig.akeo.ie/
+1. Run zadig-2.4.exe from this zip. Newer versions install a newer libusb-win32 driver,
+   which may not work ("No backend available").
 2. Select "Options" > "List all devices"
 3. Select "USB Printing Support" (German: "USB-Druckerunterstützung") in the dropdown,
    and check that the USB ID starts with 0B4D
