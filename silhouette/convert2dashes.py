@@ -23,6 +23,7 @@ This extension converts a path into a dashed line using 'stroke-dasharray'
 It is a modification of the file addnodes.py
 """
 from inkex import bezier, CubicSuperPath
+from inkex.units import convert_unit
 
 
 def convert2dash(node):
@@ -30,8 +31,13 @@ def convert2dash(node):
         offset = 0
         style = node.style
         if 'stroke-dasharray' in style:
-            if style['stroke-dasharray'].find(',') > 0:
-                dashes = [float(dash) for dash in style['stroke-dasharray'].split(',')]
+            # values are separated by commas and/or white space, "none" means a solid line
+            if style['stroke-dasharray'] != 'none':
+                dashes = [convert_unit(dash, 'px') for dash in style['stroke-dasharray'].replace(',', ' ').split()]
+            if sum(dashes) <= 0:
+                return
+            if len(dashes) % 2:     # an odd list is repeated, so that dashes and gaps alternate
+                dashes *= 2
         if 'stroke-dashoffset' in style:
             offset = style['stroke-dashoffset']
         if not dashes:
