@@ -9,7 +9,7 @@ between inscape upgrades.
 @author: Brian Bustin
 @contact: brian at bustin.us
 '''
-import os, sys, shutil, logging, subprocess
+import os, sys, shutil, logging, subprocess, tempfile
 import platform
 import re
 from pathlib import Path
@@ -52,6 +52,7 @@ def install_inkscape_silhouette():
             logger.info("could not detect inkscape python version from path %s", py_path)
         install_prerequisites()
         install_extension()
+        install_translations()
         logger.info("inkscape_silhouette extension install ended")
     except Exception as ex:
         logger.warning("inkscape_silhouette install was unsuccessful. Please check previous messages for the cause. Details: %s", ex)
@@ -115,6 +116,36 @@ def install_extension():
                 shutil.rmtree(destination_dir)
             logger.debug("copying %s => %s", path, destination_dir)
             shutil.copytree(path, destination_dir)
+
+
+def install_translations():
+    """
+    Compile po/*.po to where Inkscape looks for the translations of a user
+    extension. Macs do not come with msgfmt, so this uses the Babel package,
+    which is only needed here and therefore goes to a temporary directory.
+    """
+    logger.info("installing translations")
+    with tempfile.TemporaryDirectory() as babel_dir:
+        try:
+            subprocess.check_call(["pip3", "install", "--quiet", "--target", babel_dir, "babel"])
+            sys.path.insert(0, babel_dir)
+            from babel.messages.mofile import write_mo
+            from babel.messages.pofile import read_po
+
+            for po_file in sorted(Path("po").glob("*.po")):
+                mo_file = Path(extensions_dir, "locale", po_file.stem, "LC_MESSAGES", "inkscape-silhouette.mo")
+                logger.debug("compiling %s => %s", po_file, mo_file)
+                with open(po_file, "rb") as po:
+                    catalog = read_po(po)
+                mo_file.parent.mkdir(parents=True, exist_ok=True)
+                with open(mo_file, "wb") as mo:
+                    write_mo(mo, catalog)
+        except Exception as ex:
+            # the extension works without them, in English
+            logger.warning("could not install the translations. Details: %s", ex)
+        finally:
+            if babel_dir in sys.path:
+                sys.path.remove(babel_dir)
 
 
 def uninstall_extension():
