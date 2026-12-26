@@ -162,6 +162,10 @@ class SilhouetteMulti(EffectExtension):
                 options=self.options)
             self.frame.Show()
             app.MainLoop()
+            # Only now is the log complete: run_multi() closes the frame before
+            # it writes the dry-run commands, and showing the log closes the file.
+            if self.options.unblock_inkscape:
+                show_log_as_dialog()
         else:
             self.color_separation.activate_preset('__LAST__', silent=True)
             self.run_multi(self.color_separation.generate_actions({}))
