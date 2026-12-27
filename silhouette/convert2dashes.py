@@ -34,7 +34,7 @@ def convert2dash(node):
             # values are separated by commas and/or white space, "none" means a solid line
             if style['stroke-dasharray'] != 'none':
                 dashes = [convert_unit(dash, 'px') for dash in style['stroke-dasharray'].replace(',', ' ').split()]
-            if sum(dashes) <= 0:
+            if sum(dashes) <= 0 or min(dashes) < 0:     # negative values are invalid
                 return
             if len(dashes) % 2:     # an odd list is repeated, so that dashes and gaps alternate
                 dashes *= 2
@@ -42,12 +42,13 @@ def convert2dash(node):
             offset = style['stroke-dashoffset']
         if not dashes:
             return
+        offset = convert_unit(offset, 'px') % sum(dashes)
         new = []
         for sub in node.path.to_superpath():
             idash = 0
             dash = dashes[0]
-            length = float(offset)
-            while dash < length:
+            length = offset
+            while dash <= length:
                 length = length - dash
                 idash = (idash + 1) % len(dashes)
                 dash = dashes[idash]

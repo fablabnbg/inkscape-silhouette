@@ -535,9 +535,10 @@ class DashesTest(SendtoSilhouetteTest):
 class DashPatternTest(TestCase):
     """The dash pattern follows the SVG rules for 'stroke-dasharray'."""
 
-    def dashes(self, dasharray):
+    def dashes(self, dasharray, dashoffset="0"):
         node = PathElement.new("M 0,0 H 30")
         node.style["stroke-dasharray"] = dasharray
+        node.style["stroke-dashoffset"] = dashoffset
         convert2dash(node)
         # a gap leaves a single point behind, only longer subpaths are cut
         return [(round(sub[0][1][0], 1), round(sub[-1][1][0], 1)) for sub in node.path.to_superpath() if len(sub) > 1]
@@ -553,9 +554,15 @@ class DashPatternTest(TestCase):
         self.assertEqual(self.dashes("5,3,2"), [(0, 5), (8, 10), (15, 18), (20, 25), (28, 30)])
 
     def test_solid_line(self):
-        for dasharray in ("none", "0,0", "0"):
+        for dasharray in ("none", "0,0", "0", "5 -3"):
             with self.subTest(dasharray=dasharray):
                 self.assertEqual(self.dashes(dasharray), [(0, 30)])
+
+    def test_offset(self):
+        for dashoffset in ("6", "6px", "-2", "-2px", "14"):
+            with self.subTest(dashoffset=dashoffset):
+                self.assertEqual(self.dashes("5 3", dashoffset), [(2, 7), (10, 15), (18, 23), (26, 30)])
+        self.assertEqual(self.dashes("5", "5px"), [(5, 10), (15, 20), (25, 30)])
 
 
 # @mark.xfail(__inkex_version__[0:3] < '1.2', reason="earlier versions generate different curves")
