@@ -23,6 +23,7 @@
 # 2021-06-05  Allow commands to be transcribed to file, for later (re-)sending
 # 2025-06-30  Add Portrait4 and matching 8.5x12 cutting mat definition
 
+import ctypes
 import os
 import re
 import socket
@@ -80,6 +81,54 @@ try:
 except NameError:
     pass # on OS X usb.version_info[0] will always fail as libusb1 is being used
 
+class WindowsDllFinder:
+  """Find libusb DLLs on PATH for pyusb, skipping those that do not load.
+
+  pyusb takes the first file that matches one of its candidate names and gives
+  up if that file does not load. An unrelated usb.dll, or a 32-bit
+  libusb0.dll in SysWOW64 when Python is 64-bit, then hides a working
+  libusb0.dll (https://github.com/fablabnbg/inkscape-silhouette/issues/349)."""
+
+  def __init__(self):
+    self.failed = {}    # path of each DLL that did not load: error
+
+  def __call__(self, name):
+    if name == 'usb':   # a Unix library name; libusb is never usb.dll on Windows
+      return None
+    for directory in os.environ.get('PATH', '').split(os.pathsep):
+      path = os.path.join(directory, name + '.dll')
+      if not os.path.isfile(path):
+        continue
+      try:
+        ctypes.CDLL(path)
+      except OSError as e:
+        self.failed[path] = e
+      else:
+        return path
+    return None
+
+
+def no_backend_message(failed_dlls=None):
+  """Explain pyusb's "No backend available" to the user."""
+  msg = ("No backend available: the libusb library could not be loaded, "
+         "so the cutter could not be searched for.\n")
+  if sys_platform.startswith('win'):
+    bits = 64 if sys.maxsize > 2**32 else 32
+    if failed_dlls:
+      msg += "These files do not work with Inkscape's %d-bit Python:\n" % bits
+      msg += "".join("  %s: %s\n" % item for item in failed_dlls.items())
+    else:
+      msg += "No libusb0.dll or libusb-1.0.dll was found on PATH.\n"
+    msg += ("Install the USB driver as described in "
+            "https://github.com/fablabnbg/inkscape-silhouette#windows")
+  elif sys_platform.startswith('darwin'):
+    msg += "Install it with: brew install libusb"
+  else:
+    msg += ("Install libusb 1.0 with your package manager. If Inkscape is a Flatpak "
+            "or Snap, use your distribution's Inkscape package instead.")
+  return msg
+
+
 def find_usb(**kwargs):
   """usb.core.find(), but without importing pyusb's unused legacy backends.
 
@@ -89,10 +138,24 @@ def find_usb(**kwargs):
   Inkscape shows to the user in a popup.
 
   libusb1 is pyusb's own first choice, so the selected backend is unchanged.
-  If it is not available, get_backend() returns None and usb.core.find()
-  falls back to its normal search, including libusb0."""
+  If it is not available, libusb0 is tried on Windows, with the same DLL
+  lookup. Elsewhere usb.core.find() falls back to its normal search.
+
+  Raises usb.core.NoBackendError with an explanation if there is no backend."""
   from usb.backend import libusb1
-  return usb.core.find(backend=libusb1.get_backend(), **kwargs)
+  if sys_platform.startswith('win'):
+    find_dll = WindowsDllFinder()
+    backend = libusb1.get_backend(find_library=find_dll)
+    if backend is None:
+      from usb.backend import libusb0
+      backend = libusb0.get_backend(find_library=find_dll)
+    if backend is None:
+      raise usb.core.NoBackendError(no_backend_message(find_dll.failed))
+    return usb.core.find(backend=backend, **kwargs)
+  try:
+    return usb.core.find(backend=libusb1.get_backend(), **kwargs)
+  except usb.core.NoBackendError as e:
+    raise usb.core.NoBackendError(no_backend_message()) from e
 
 
 # taken from
