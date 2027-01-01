@@ -362,11 +362,11 @@ class MultiFrame(wx.Frame):
         self.preset_chooser.SetItems(preset_names)
 
     def _load_preset(self, preset_name, silent=False):
+        if self.selected is not None:
+            self.actions.Select(self.selected, False)
         preset = self.colsep.activate_preset(preset_name, silent)
         if not preset:
             return
-        if self.selected:
-            self.actions.Select(self.selected, False)
         self.refresh_actions()
 
         return preset
