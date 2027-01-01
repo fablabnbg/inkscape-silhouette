@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.30.1](https://github.com/fablabnbg/inkscape-silhouette/compare/v1.30.0...v1.30.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* apply a loaded preset to the selected row in Multi Action ([2fedd6a](https://github.com/fablabnbg/inkscape-silhouette/commit/2fedd6a1921e8c5bebb170fafe82941fb66e62a8))
+* follow the SVG rules for dash patterns in perforated cuts ([#442](https://github.com/fablabnbg/inkscape-silhouette/issues/442)) ([dbf325a](https://github.com/fablabnbg/inkscape-silhouette/commit/dbf325afb8dc7db5e77c96d3dba4756f859ce1da))
+* install the translations on macOS ([f8e879d](https://github.com/fablabnbg/inkscape-silhouette/commit/f8e879d1840e6c8e76f50c9e42c8729a1cd84d42)), refs [#357](https://github.com/fablabnbg/inkscape-silhouette/issues/357)
+* keep unsaved edits and the selected row when using presets ([929cb38](https://github.com/fablabnbg/inkscape-silhouette/commit/929cb38ff20ee68b57154cae57dad9375eb9f6bc))
+* make Multi Action cut on Windows ([554c675](https://github.com/fablabnbg/inkscape-silhouette/commit/554c67555a4375a2b2ca1899103d726b92d16798))
+* make the up and down buttons work in Multi Action ([b0e1935](https://github.com/fablabnbg/inkscape-silhouette/commit/b0e193508d89e5dbb91313f9fd96c44f49ee1bcd))
+* remove call to missing function with unblock_inkscape ([843f131](https://github.com/fablabnbg/inkscape-silhouette/commit/843f1310470ed69440c1709ddf4ea90019cb84bf))
+* show Multi Action errors raised before the window opens ([f8a5093](https://github.com/fablabnbg/inkscape-silhouette/commit/f8a509367c653e8d842bf1cdcff46161000221f3))
+* show Multi Action log after the window closes ([91e032f](https://github.com/fablabnbg/inkscape-silhouette/commit/91e032fbc4fec75e6b408a8bccc75064bce554c2))
+* update Linux and Windows instructions for current systems. ([a991f3b](https://github.com/fablabnbg/inkscape-silhouette/commit/a991f3b4f07c669d2a252af00ccf2a40ef94c3b4))
+
 ## [1.30.0](https://github.com/fablabnbg/inkscape-silhouette/compare/v1.29.0...v1.30.0) (2026-12-23)
 
 
