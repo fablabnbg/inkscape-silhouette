@@ -313,8 +313,9 @@ class MultiFrame(wx.Frame):
         if not preset_name:
             return
 
-        if not overwrite and self.load_preset(preset_name):
+        if not overwrite and self.colsep.read_preset(preset_name):
             Dialog.info(None, 'Preset "%s" already exists.  Please use another name or press "Overwrite"' % preset_name, caption='Preset')
+            return
 
         self.save_color_settings()
         self.colsep.save_preset(
@@ -362,12 +363,23 @@ class MultiFrame(wx.Frame):
         self.preset_chooser.SetItems(preset_names)
 
     def _load_preset(self, preset_name, silent=False):
-        if self.selected is not None:
-            self.actions.Select(self.selected, False)
-        preset = self.colsep.activate_preset(preset_name, silent)
-        if not preset:
+        if not self.colsep.read_preset(preset_name):
             return
+
+        # Deselecting a row saves the settings tabs into it, so this has to
+        # happen before the preset replaces the settings and color order.
+        selected_color = None
+        if self.selected is not None:
+            selected_color = self.colsep.colors[self.selected]
+            self.actions.Select(self.selected, False)
+
+        preset = self.colsep.activate_preset(preset_name, silent)
         self.refresh_actions()
+
+        # Reselect the same color, which may have moved to another row, so
+        # that the tabs show the settings that were just loaded.
+        if selected_color is not None:
+            self.actions.Select(self.colsep.colors.index(selected_color))
 
         return preset
 
