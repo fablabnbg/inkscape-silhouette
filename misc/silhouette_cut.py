@@ -3,7 +3,7 @@
 # simple demo program to cut with the silhouette cameo.
 # (C) 2015 juewei@fabmail.org
 #
-# Requires: python-usb  # from Factory
+# Requires: python3-usb
 
 import re,time,sys,string,argparse
 

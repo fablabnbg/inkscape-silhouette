@@ -99,3 +99,13 @@ jobs:
         PYTHONWARNINGS: default
       run: |
        pytest -s -vv test
+    # The tests above use a separate Python with requirements.txt installed. Most users on Windows have
+    # only the Python that comes with Inkscape. In Inkscape 1.1, it is too old for the included pyusb.
+    - name: 🗖 start the extension with Inkscape's own Python
+      if: ${{ matrix.os == 'windows-latest' && matrix.inkscape-version != '1.1' }}
+      shell: bash
+      run: |
+        mkdir winpackage
+        cp -r silhouette ./*silhouette*.py winpackage
+        python distribute/add_pyusb.py winpackage
+        "/c/Program Files/Inkscape/bin/python.exe" winpackage/sendto_silhouette.py --version

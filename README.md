@@ -36,6 +36,16 @@ This extension should work with the following devices:
 
 ## Installation
 
+### Python versions
+
+Only [Python versions that are still maintained](https://endoflife.date/python) are supported. In December 2026, these are
+Python 3.11 to 3.15. Other versions may work, but problems with them will not be fixed.
+
+Inkscape for Windows and macOS comes with its own Python, so there the Inkscape version decides:
+
+* Windows: use Inkscape 1.3.2 or newer. With Inkscape 1.1 or older, the extension does not start.
+* macOS: Inkscape 1.4.4 still comes with Python 3.10, which is no longer maintained. The extension works with it for now.
+
 ### Ubuntu 24.04, Debian 12, Linux Mint 22 and newer
 
 <details>
@@ -173,16 +183,19 @@ If it doesn't, add Inkscape manually under **System Settings → Privacy & Secur
 <details>
 <summary>Click to get steps</summary>
 
-Note the recipe here specifies `py39-libusb1`. In case this is out of date, you need to choose
-the usb package appropriate to the version of python that runs by default as `python3`.
+```shell
+# Inkscape, the tools for the install, and the python packages the extension needs.
+# The names with a "/" select the package for FreeBSD's default python version.
+sudo pkg install inkscape python3 gettext-tools devel/py-pyusb math/py-matplotlib
+# Only for "Silhouette Multi Action":
+sudo pkg install devel/py-xmltodict x11-toolkits/py-wxpython
 
-```
-sudo pkg install inkscape py39-libusb1
 cd /tmp
-wget -c "https://github.com/fablabnbg/inkscape-silhouette/archive/main.zip"
+fetch -o main.zip https://github.com/fablabnbg/inkscape-silhouette/archive/main.zip
 unzip main.zip
 cd inkscape-silhouette-main
-sudo make install   # OR: make install-local  # latter installs only for this user
+make install-local   # just for your user account
+# or: sudo make install PREFIX=/usr/local   # for all users
 ```
 
 </details>
@@ -223,8 +236,25 @@ To later undo:
   (for your user only), or to `C:\Program Files\Inkscape\share\inkscape\extensions` (for all users)
 * Restart inkscape
 
+Use this zip file, not GitHub's "Source code" downloads. Only this zip includes `pyusb`, which the extension needs
+and Inkscape's Python does not have. For a git clone, see [CONTRIBUTING](./CONTRIBUTING.md#python-packages-in-the-windows-package).
+
 "Send to Silhouette" now works with the Python that comes with Inkscape. You do not need to install any Python
 packages, but you must untick "Preview", because Inkscape's Python does not include `matplotlib`.
+
+#### Alternative: install with Inkscape's extension manager
+
+Instead of copying the files, you can let Inkscape's extension manager install them:
+
+* If you copied the extension to an extensions folder before, delete it there first. Otherwise you have it twice.
+* Download the `inkscape-silhouette-gallery_*.zip` file from the Assets section of the latest release:
+  https://github.com/fablabnbg/inkscape-silhouette/releases
+* In Inkscape, open "Extensions" > "Manage Extensions...", go to the tab "Install Packages", and select this zip file
+  with the folder button
+* Restart Inkscape
+
+The extension manager **cannot install the USB driver**. To connect by USB, you still need to do the [Driver](#driver) step once.
+To connect by Bluetooth, you do not need this driver, see [Connecting over Bluetooth](./USERGUIDE.md#connecting-over-bluetooth).
 
 #### Optional: Preview and Multi Action
 
@@ -287,6 +317,13 @@ The complete BLE flow has been verified with Inkscape 1.4.4 on macOS and a Silho
 
 ## Troubleshooting
 
+If you see `No module named 'usb'`, the Python that Inkscape uses has no `pyusb`:
+
+* Windows: install the extension from the `inkscape-silhouette-winpackage_*.zip` file, which includes it. See [Windows](#windows).
+* Other systems: install the usb package from the [installation steps](#installation) for your system.
+
+To check the USB connection, run these commands with the Python that Inkscape uses:
+
 ```python
 >>> import usb.core
 >>> usb.core.find()
@@ -294,15 +331,16 @@ The complete BLE flow has been verified with Inkscape 1.4.4 on macOS and a Silho
 >>>
 ```
 
-If this reports `no usb.core.Device` to you, please help troubleshoot.
+On Windows with Inkscape's own Python (`C:\Program Files\Inkscape\bin\python.exe`), first add the `pyusb` that comes with
+the extension. If you installed the extension for all users, use that folder instead. Up to version 1.30.0, the last
+folder is called `pyusb-1.0.2`:
 
 ```python
-python
->>> import usb.core
->>> usb.version_info[0]
+>>> import os, sys
+>>> sys.path.append(os.environ['APPDATA'] + '/inkscape/extensions/silhouette/pyusb')
 ```
 
-This fails on win32/64 with 'module has no attribute 'version info' which then causes Graphtec.py to error even though usb.core is installed.
+If this reports `no usb.core.Device` to you, please help troubleshoot.
 
 ## Features
 

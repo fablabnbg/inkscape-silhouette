@@ -1,4 +1,5 @@
 # a simple makefile to pull a tar ball.
+# Keep it compatible with both GNU make and BSD make: no $(foreach), $(wildcard) and similar.
 
 PREFIX?=/usr
 DISTNAME=inkscape-silhouette
@@ -50,7 +51,7 @@ install: mo # Install is used by dist or use this with this command `sudo make i
 	mkdir -p $(LOCALE)
 	cp -r locale/* $(LOCALE) #Fixed to copy only the files and subfolders, not the entire folder
 	mkdir -p $(UDEV)/rules.d
-	install -m 644 -T silhouette-udev.rules $(UDEV)/rules.d/40-silhouette-udev.rules
+	install -m 644 silhouette-udev.rules $(UDEV)/rules.d/40-silhouette-udev.rules
 	install -m 644 silhouette-icon.png $(UDEV)
 	install -m 644 silhouette-udev-notify.sh $(UDEV)
 	mkdir -p $(INKSCAPE_TEMPLATES)
@@ -96,15 +97,17 @@ generate_pot: # Updates Portable Object Template
 
 .PHONY: update_po
 update_po: # Updates localised translation/internationalisation with any new UI language entries from the main Portable Object Template file ./po/inkscape-silhouette.pot
-	$(foreach po, $(wildcard po/*.po), \
-		msgmerge -q --update --no-wrap $(po) po/inkscape-silhouette.pot; )
+	for po in po/*.po; do \
+		msgmerge -q --update --no-wrap $$po po/inkscape-silhouette.pot || exit 1; \
+	done
 
 .PHONY: mo
 mo: # Compile transations for different human languages into binary .mo file for internationalisation and localisation purposes. (e.g. ./po/de.po)
-	mkdir -p locale
-	$(foreach po, $(wildcard po/*.po), \
-		mkdir -p locale/$(basename $(notdir $(po)))/LC_MESSAGES; \
-		msgfmt -c -o locale/$(basename $(notdir $(po)))/LC_MESSAGES/inkscape-silhouette.mo $(po); )
+	for po in po/*.po; do \
+		[ -e "$$po" ] || continue; \
+		dir=locale/$$(basename "$$po" .po)/LC_MESSAGES; \
+		mkdir -p $$dir && msgfmt -c -o $$dir/inkscape-silhouette.mo $$po || exit 1; \
+	done
 
 .PHONY: test
 test: # Run local test (Must have umockdev installed)

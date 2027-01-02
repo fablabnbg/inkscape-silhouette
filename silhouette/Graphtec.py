@@ -34,29 +34,33 @@ from silhouette.BLETransport import BLETransport
 
 usb_reset_needed = False  # https://github.com/fablabnbg/inkscape-silhouette/issues/10
 
-sys.path.append(os.path.dirname(os.path.abspath(__file__)) + '/pyusb-1.0.2')      # have a pyusb fallback
+# Only the Windows package has this folder, see distribute/add_pyusb.py.
+# It is last in the search path, so an installed pyusb is used first.
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pyusb'))
 
 sys_platform = sys.platform.lower()
-if sys_platform.startswith('win'):
+try:
+  if sys_platform.startswith('darwin'):
+    import usb1
   import usb.core
-elif sys_platform.startswith('darwin'):
-  import usb1, usb.core
+except ImportError:
+  print("The python module 'pyusb' could not be found. Try", file=sys.stderr)
+  if sys_platform.startswith('win'):
+    print("\t the inkscape-silhouette-winpackage zip file, which includes it:", file=sys.stderr)
+    print("\t https://github.com/fablabnbg/inkscape-silhouette/releases", file=sys.stderr)
+  elif sys_platform.startswith('darwin'):
+    print("\t ./install_osx.sh", file=sys.stderr)
+  else:
+    print("\t sudo apt install python3-usb \t\t# Ubuntu, Debian, Linux Mint", file=sys.stderr)
+    print("\t sudo zypper in python3-usb \t\t# openSUSE", file=sys.stderr)
+    print("\t sudo dnf install python3-pyusb \t\t# Fedora", file=sys.stderr)
+    print("\t sudo pacman -S python-pyusb \t\t# Arch Linux", file=sys.stderr)
+    print("\t sudo pkg install devel/py-pyusb \t# FreeBSD", file=sys.stderr)
+  print("", file=sys.stderr)
+  raise
+
+if sys_platform.startswith('darwin'):
   usb1ctx = usb1.USBContext()
-else:   # if sys_platform.startswith('linux'):
-  try:
-    import usb.core  # where???
-  except Exception as e:
-      try:
-          import libusb1 as usb
-      except Exception as e1:
-        try:
-          import usb
-        except Exception as e2:
-          print("The python usb module could not be found. Try", file=sys.stderr)
-          print("\t sudo zypper in python-usb \t\t# if you run SUSE", file=sys.stderr)
-          print("\t sudo apt-get install python-usb   \t\t# if you run Ubuntu", file=sys.stderr)
-          print("\n\n\n", file=sys.stderr)
-          raise e2
 
 try:
     try:

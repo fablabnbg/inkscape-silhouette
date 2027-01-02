@@ -3,7 +3,7 @@
 # simple demo program to feed paper in the silhouette cameo.
 # (C) 2015 juewei@fabmail.org
 #
-# Requires: python-usb  # from Factory
+# Requires: python3-usb
 
 import sys
 

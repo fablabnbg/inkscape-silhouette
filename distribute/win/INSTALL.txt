@@ -1,5 +1,7 @@
 Installing inkscape-silhouette on Windows
 
+You need Inkscape 1.3.2 or newer. Older versions come with a Python version that is no longer maintained.
+
 Driver (with the cutter plugged in to USB):
 1. Run zadig-2.4.exe from this zip. Newer versions install a newer libusb-win32 driver,
    which may not work ("No backend available").
@@ -12,7 +14,11 @@ Extension:
 5. Copy the contents of the folder "inkscape-silhouette" in this zip to one of:
    - %APPDATA%\inkscape\extensions (for your user only, no admin rights needed)
    - C:\Program Files\Inkscape\share\inkscape\extensions (for all users)
+   If you update from an older version, you can delete the folder "silhouette\pyusb-1.0.2" there.
 6. Restart Inkscape. The extension is under "Extensions" > "Export" > "Send to Silhouette".
+
+You do not need to install any Python packages: this zip includes pyusb, which Inkscape's Python does not have.
+The "Source code" downloads on GitHub do not include it.
 
 Preview needs matplotlib, which the Python bundled with Inkscape does not include.
 Untick "Preview" in the extension's dialog, or follow "Optional: Preview and Multi Action" in the README.

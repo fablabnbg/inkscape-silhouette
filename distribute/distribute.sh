@@ -26,13 +26,19 @@ cp -a ../templates $name/
 
 
 echo "****************************************************************"
-echo "Build Windows Version (Y/n)?"
+echo "Build Windows and Inkscape gallery Version (Y/n)?"
 read answer
 if [ "$answer" != "n" ]
 then
   mkdir -p out
+  python3 ./add_pyusb.py $name || { echo "Error: could not add pyusb"; exit 1; }
   zip -r out/$name-winpackage_$VERSION.zip $name --exclude \*.pyc \*__pycache__\*
   zip -j out/$name-winpackage_$VERSION.zip win/*
+  # For the Inkscape gallery and extension manager. It copies everything in the zip to the extensions
+  # folder, so leave out the driver tool and the templates. Never add setup.py: the manager then uses pip.
+  zip -r out/$name-gallery_$VERSION.zip $name --exclude \*.pyc \*__pycache__\* $name/templates/\*
+  # The Linux packages use the distribution's pyusb.
+  rm -rf $name/silhouette/pyusb
 fi
 
 

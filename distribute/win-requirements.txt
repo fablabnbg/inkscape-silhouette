@@ -1,0 +1,3 @@
+# Installed by add_pyusb.py. To change the version, update the hash too:
+# pip download --no-deps pyusb==X && pip hash pyusb-X*.whl
+pyusb==1.3.1 --hash=sha256:bf9b754557af4717fe80c2b07cc2b923a9151f5c08d17bdb5345dac09d6a0430

@@ -4,7 +4,7 @@
 # (C) 2013 jw@suse.de
 # (C) 2015 juewei@fabmail.org
 #
-# Requires: python-usb  # from Factory
+# Requires: python3-usb
 
 import time, sys, os
 sys.path.append(os.path.dirname(os.path.abspath(__file__)) + '/..')      # make it callable from anywhere

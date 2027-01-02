@@ -2,6 +2,8 @@
 *.mo
 /distribute/deb/files/
 /distribute/out/
+# from distribute/add_pyusb.py
+/silhouette/pyusb/
 
 # Test artifact locally
 silhouette.log

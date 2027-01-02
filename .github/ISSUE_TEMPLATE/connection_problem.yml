@@ -10,6 +10,7 @@ body:
 
         | Message | What it means | Try this first |
         |---|---|---|
+        | `No module named 'usb'` | Inkscape's Python has no `pyusb`. | **Windows:** install the extension from the [`winpackage` zip](https://github.com/fablabnbg/inkscape-silhouette#windows), not from the source code. **Other systems:** install the usb package from the [installation steps](https://github.com/fablabnbg/inkscape-silhouette#installation). |
         | `No backend available` | Inkscape's Python cannot load libusb. The search for the cutter has not started yet. | **Windows:** redo the [driver step](https://github.com/fablabnbg/inkscape-silhouette#windows) with Zadig 2.4 and libusb-win32 1.2.6. **Linux:** replace a Flatpak or Snap Inkscape with the apt/distribution package. **macOS:** `brew install libusb` |
         | `No Graphtec Silhouette devices found` | libusb works, but no known cutter is visible on USB. | Check power and cable. On Windows, check that the driver was replaced for USB ID `0B4D` (Cameo 5 Alpha: `3844`). |
         | `this might be a udev issue` | Linux refuses access to the USB device. | Add the udev rule shown in the message, then replug the cutter. |
@@ -139,7 +140,7 @@ body:
         Run this with **the Python that Inkscape uses**: its path is in the `Python:` line of the log. Another Python can give a different result.
 
         ```
-        python -c "import os; os.environ['PYUSB_DEBUG']='info'; import sys,struct,usb.core; print(sys.version, struct.calcsize('P')*8, 'bit'); print([(hex(d.idVendor), hex(d.idProduct)) for d in usb.core.find(find_all=True)])"
+        python -c "import os; os.environ['PYUSB_DEBUG']='info'; import sys,struct; sys.path += [d+'/inkscape/extensions/silhouette/'+p for d in (os.environ.get('APPDATA',''), '../share') for p in ('pyusb', 'pyusb-1.0.2')]; import usb.core; print(sys.version, struct.calcsize('P')*8, 'bit'); print([(hex(d.idVendor), hex(d.idProduct)) for d in usb.core.find(find_all=True)])"
         ```
 
         - **Windows:** first run `cd "C:\Program Files\Inkscape\bin"`, then use `.\python.exe` instead of `python`. Also tell us the Zadig version and the driver version it installed.
